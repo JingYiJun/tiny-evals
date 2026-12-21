@@ -39,16 +39,21 @@ def build_xhs_cover_html(arms: dict) -> str:
     body {{
       margin:0; width:1080px; height:1440px; background:#ffffff; color:#111827;
       font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
-      padding:36px 38px 34px; box-sizing:border-box; display:flex; flex-direction:column; gap:16px;
+      padding:32px 38px 32px; box-sizing:border-box; display:flex; flex-direction:column; gap:15px;
+    }}
+    .top-meta {{
+      display:flex; justify-content:space-between; align-items:center;
+      border-bottom:2.5px solid #111827; padding-bottom:10px;
+      font-family:"SF Mono",ui-monospace,monospace; font-size:21px; font-weight:700; color:#374151;
     }}
     h1 {{
-      margin:0; font-size:78px; font-weight:900; line-height:1.15; letter-spacing:-0.02em; color:#111827;
+      margin:2px 0 0; font-size:74px; font-weight:900; line-height:1.15; letter-spacing:-0.02em; color:#111827;
     }}
     .kpi-row {{
       display:grid; grid-template-columns:1fr 1fr; gap:16px;
     }}
     .kpi-box {{
-      background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:15px 20px;
+      background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:14px 20px;
       display:flex; flex-direction:column; gap:4px;
     }}
     .kpi-top {{
@@ -59,43 +64,43 @@ def build_xhs_cover_html(arms: dict) -> str:
     .kpi-bottom {{
       display:flex; justify-content:space-between; align-items:baseline;
     }}
-    .kpi-num {{ font-family:"SF Mono",monospace; font-size:50px; font-weight:900; line-height:1.05; letter-spacing:-0.02em; }}
-    .kpi-delta {{ font-family:"SF Mono",monospace; font-size:25px; color:#b91c1c; font-weight:900; }}
+    .kpi-num {{ font-family:"SF Mono",monospace; font-size:48px; font-weight:900; line-height:1.05; letter-spacing:-0.02em; }}
+    .kpi-delta {{ font-family:"SF Mono",monospace; font-size:24px; color:#b91c1c; font-weight:900; }}
 
     .row-card {{
-      display:grid; grid-template-columns:736px 1fr;
+      display:grid; grid-template-columns:716px 1fr;
       border:1.5px solid #cbd5e1; border-radius:12px; overflow:hidden; background:#f8fafc;
-      height:460px;
+      height:448px;
     }}
     .row-img-wrap {{
-      width:736px; height:460px; background:#0b1120; display:flex; align-items:center; justify-content:center;
+      width:716px; height:448px; background:#0b1120; display:flex; align-items:center; justify-content:center;
       border-right:1.5px solid #cbd5e1;
     }}
     .row-card.light .row-img-wrap {{ background:#f3f5f9; }}
     .row-img-wrap img {{
-      width:736px; height:460px; object-fit:contain; display:block;
+      width:716px; height:448px; object-fit:contain; display:block;
     }}
     .row-info {{
-      padding:18px 18px; display:flex; flex-direction:column; justify-content:space-between; background:#f8fafc;
+      padding:16px 18px; display:flex; flex-direction:column; justify-content:space-between; background:#f8fafc;
     }}
     .row-title {{
       font-size:32px; font-weight:900; color:#111827; line-height:1.18;
     }}
     .badge-ok {{
-      display:block; text-align:center; margin-top:12px;
+      display:block; text-align:center; margin-top:10px;
       color:#166534; background:#dcfce7; border:1.5px solid #86efac;
-      padding:8px 10px; border-radius:8px; font-size:22px; font-weight:900;
+      padding:7px 10px; border-radius:8px; font-size:22px; font-weight:900;
     }}
     .badge-no {{
-      display:block; text-align:center; margin-top:12px;
+      display:block; text-align:center; margin-top:10px;
       color:#991b1b; background:#fee2e2; border:1.5px solid #fca5a5;
-      padding:8px 10px; border-radius:8px; font-size:22px; font-weight:900;
+      padding:7px 10px; border-radius:8px; font-size:22px; font-weight:900;
     }}
     .stat-stack {{
-      display:flex; flex-direction:column; gap:12px;
+      display:flex; flex-direction:column; gap:10px;
     }}
     .stat-card {{
-      background:#ffffff; border:1.5px solid #e2e8f0; border-radius:9px; padding:11px 14px;
+      background:#ffffff; border:1.5px solid #e2e8f0; border-radius:9px; padding:10px 14px;
     }}
     .stat-name {{ font-size:16px; font-weight:700; color:#475569; }}
     .stat-num-row {{
@@ -113,9 +118,14 @@ def build_xhs_cover_html(arms: dict) -> str:
     }}
     .bridge {{
       text-align:center; font-size:22px; font-weight:800; color:#1f2937;
-      background:#f1f5f9; border:1.5px dashed #94a3b8; border-radius:10px; padding:10px 14px;
+      background:#f1f5f9; border:1.5px dashed #94a3b8; border-radius:10px; padding:9px 14px;
     }}
     </style></head><body>
+      <div class="top-meta">
+        <span>Tiny Evals · Probe #001</span>
+        <span>CounterUI-Bench · B3 对照</span>
+      </div>
+
       <h1>当 UI 越逼真，<br>模型反而越难发现规律</h1>
 
       <div class="kpi-row">
@@ -190,7 +200,7 @@ def build_xhs_cover_html(arms: dict) -> str:
 def build_curve_html(arms: dict) -> str:
     mults = [1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 3.5]
     x0, x1 = 92, 956
-    y0, y1 = 46, 624
+    y0, y1 = 44, 588
 
     sx = lambda m: x0 + ((m - 1.0) / 2.5) * (x1 - x0)
     sy = lambda pct: y1 - (pct / 100.0) * (y1 - y0)
@@ -269,13 +279,18 @@ def build_curve_html(arms: dict) -> str:
     body {{
       margin:0; width:1080px; height:1440px; background:#ffffff; color:#111827;
       font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,sans-serif;
-      padding:36px 38px 34px; box-sizing:border-box; display:flex; flex-direction:column; gap:16px;
+      padding:32px 38px; box-sizing:border-box; display:flex; flex-direction:column; gap:15px;
     }}
-    h1 {{ margin:0; font-size:52px; font-weight:900; line-height:1.16; letter-spacing:-0.015em; color:#111827; }}
+    .top-meta {{
+      display:flex; justify-content:space-between; align-items:center;
+      border-bottom:2.5px solid #111827; padding-bottom:10px;
+      font-family:"SF Mono",ui-monospace,monospace; font-size:21px; font-weight:700; color:#374151;
+    }}
+    h1 {{ margin:0; font-size:48px; font-weight:900; line-height:1.18; letter-spacing:-0.015em; color:#111827; }}
     .sub {{ font-size:21px; font-weight:600; color:#4b5563; margin-top:-6px; }}
     .leg-grid {{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }}
     .leg-card {{
-      background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:13px 18px;
+      background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:12px 18px;
       display:flex; flex-direction:column; gap:6px;
     }}
     .leg-top {{ display:flex; align-items:center; gap:10px; }}
@@ -283,7 +298,7 @@ def build_curve_html(arms: dict) -> str:
     .swatch.dash {{ background:repeating-linear-gradient(90deg, currentColor 0 9px, transparent 9px 15px); height:4px; }}
     .leg-label {{ font-size:20px; font-weight:800; color:#1f2937; }}
     .leg-bottom {{ display:flex; align-items:baseline; justify-content:space-between; }}
-    .leg-num {{ font-family:"SF Mono",monospace; font-size:44px; font-weight:900; line-height:1.05; }}
+    .leg-num {{ font-family:"SF Mono",monospace; font-size:42px; font-weight:900; line-height:1.05; }}
     .leg-frac {{ font-family:"SF Mono",monospace; font-size:20px; font-weight:700; color:#64748b; }}
     .chart-card {{
       background:#ffffff; border:1.5px solid #cbd5e1; border-radius:14px; padding:14px 10px 10px;
@@ -296,14 +311,18 @@ def build_curve_html(arms: dict) -> str:
     .note-title {{ font-size:22px; font-weight:900; color:#111827; white-space:nowrap; }}
     .note-text {{ font-size:20px; font-weight:600; color:#334155; line-height:1.4; }}
     </style></head><body>
+      <div class="top-meta">
+        <span>Tiny Evals · Probe #001</span>
+        <span>图 1 · 步数检查点曲线</span>
+      </div>
       <h1>累计成功率随 Steps 预算的变化</h1>
       <div class="sub">实线为 Abstract，虚线为 Realistic（共 48 局）</div>
       <div class="leg-grid">{"".join(leg_cards)}</div>
       <div class="chart-card">
-        <svg width="984" height="704" viewBox="0 0 984 704">
+        <svg width="984" height="668" viewBox="0 0 984 668">
           {"".join(grid_svg)}
           {"".join(lines_svg)}
-          <text x="524" y="692" fill="#1f2937" font-size="20" font-weight="700" text-anchor="middle">Steps 预算（理论最优步数 S* 的倍数）</text>
+          <text x="524" y="656" fill="#1f2937" font-size="20" font-weight="700" text-anchor="middle">Steps 预算（理论最优步数 S* 的倍数）</text>
         </svg>
       </div>
       <div class="notes">
@@ -361,17 +380,22 @@ def build_matrix_html(arms: dict) -> str:
     body {{
       margin:0; width:1080px; height:1440px; background:#ffffff; color:#111827;
       font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,sans-serif;
-      padding:36px 38px 34px; box-sizing:border-box; display:flex; flex-direction:column; gap:16px;
+      padding:32px 38px; box-sizing:border-box; display:flex; flex-direction:column; gap:15px;
     }}
-    h1 {{ margin:0; font-size:52px; font-weight:900; line-height:1.16; letter-spacing:-0.015em; }}
-    .sub {{ font-size:21px; font-weight:600; color:#4b5563; margin-top:-6px; }}
+    .top-meta {{
+      display:flex; justify-content:space-between; align-items:center;
+      border-bottom:2.5px solid #111827; padding-bottom:10px;
+      font-family:"SF Mono",ui-monospace,monospace; font-size:21px; font-weight:700; color:#374151;
+    }}
+    h1 {{ margin:0; font-size:48px; font-weight:900; line-height:1.18; letter-spacing:-0.015em; }}
+    .sub {{ font-size:20px; font-weight:600; color:#4b5563; margin-top:-6px; }}
     table {{ width:100%; border-collapse:collapse; border-top:3px solid #111827; border-bottom:3px solid #111827; }}
     th {{
-      font-size:19px; color:#1f2937; font-weight:800; text-align:center; padding:14px 6px;
+      font-size:19px; color:#1f2937; font-weight:800; text-align:center; padding:13px 6px;
       border-bottom:2px solid #9ca3af; background:#f8fafc; line-height:1.3;
     }}
     th:first-child {{ text-align:left; padding-left:12px; width:392px; }}
-    td {{ padding:21px 8px; font-size:21px; border-bottom:1px solid #e5e7eb; }}
+    td {{ padding:19.5px 8px; font-size:21px; border-bottom:1px solid #e5e7eb; }}
     tr.r2-sep td {{ border-top:2.5px dashed #64748b; }}
     .tname {{ padding-left:10px; white-space:nowrap; }}
     .lvl {{
@@ -403,6 +427,10 @@ def build_matrix_html(arms: dict) -> str:
     .sum-big {{ font-size:33px; font-weight:900; line-height:1.1; }}
     .sum-body {{ font-size:19px; font-weight:600; color:#334155; line-height:1.42; }}
     </style></head><body>
+      <div class="top-meta">
+        <span>Tiny Evals · Probe #001</span>
+        <span>图 2 · 12 关完整对照表</span>
+      </div>
       <h1>12 项反常 UI 任务逐关战绩</h1>
       <div class="sub">格内为消耗 Steps / 上限（R1 基础预算，R2 高推理预算）</div>
       <table>
@@ -457,10 +485,15 @@ def build_contrast_html() -> str:
     body {{
       margin:0; width:1080px; height:1440px; background:#ffffff; color:#111827;
       font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,sans-serif;
-      padding:36px 38px 34px; box-sizing:border-box; display:flex; flex-direction:column; gap:16px;
+      padding:32px 38px; box-sizing:border-box; display:flex; flex-direction:column; gap:16px;
     }}
-    h1 {{ margin:0; font-size:50px; font-weight:900; line-height:1.16; letter-spacing:-0.015em; }}
-    .sub {{ font-size:21px; font-weight:600; color:#4b5563; margin-top:-6px; }}
+    .top-meta {{
+      display:flex; justify-content:space-between; align-items:center;
+      border-bottom:2.5px solid #111827; padding-bottom:10px;
+      font-family:"SF Mono",ui-monospace,monospace; font-size:21px; font-weight:700; color:#374151;
+    }}
+    h1 {{ margin:0; font-size:46px; font-weight:900; line-height:1.18; letter-spacing:-0.015em; }}
+    .sub {{ font-size:20px; font-weight:600; color:#4b5563; margin-top:-6px; }}
     .case-block {{
       background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:14px; padding:18px 20px;
       display:flex; flex-direction:column; gap:14px; flex:1; justify-content:space-between;
@@ -484,10 +517,10 @@ def build_contrast_html() -> str:
       border-bottom:1.5px solid #e2e8f0; background:#ffffff;
     }}
     .shot-name {{ font-size:21px; font-weight:800; color:#111827; }}
-    .shot-img {{ width:100%; height:306px; object-fit:contain; display:block; background:#0b1120; }}
+    .shot-img {{ width:100%; height:294px; object-fit:contain; display:block; background:#0b1120; }}
     .shot-card.light .shot-img {{ background:#f3f5f9; }}
     .shot-bar {{
-      padding:11px 14px; font-family:"SF Mono",monospace; font-size:21px; font-weight:900;
+      padding:10px 14px; font-family:"SF Mono",monospace; font-size:21px; font-weight:900;
       text-align:center; border-top:1.5px solid #e2e8f0;
     }}
     .bar-ok {{ background:#dcfce7; color:#166534; }}
@@ -498,6 +531,10 @@ def build_contrast_html() -> str:
       background:#ffffff; border:1.5px solid #e2e8f0; border-radius:9px; padding:12px 16px;
     }}
     </style></head><body>
+      <div class="top-meta">
+        <span>Tiny Evals · Probe #001</span>
+        <span>图 3 · 同规则双皮肤对照</span>
+      </div>
       <h1>同一隐藏规则，换逼真皮肤即失灵</h1>
       <div class="sub">底层矩阵与坐标热区完全一致，仅替换界面视觉语义</div>
 
@@ -548,23 +585,32 @@ def build_patterns_html() -> str:
     body {
       margin:0; width:1080px; height:1440px; background:#ffffff; color:#111827;
       font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,sans-serif;
-      padding:36px 38px 34px; box-sizing:border-box; display:flex; flex-direction:column; gap:18px;
+      padding:32px 38px; box-sizing:border-box; display:flex; flex-direction:column; gap:15px;
     }
-    h1 { margin:0; font-size:52px; font-weight:900; line-height:1.16; letter-spacing:-0.015em; }
-    .stack { display:flex; flex-direction:column; gap:18px; flex:1; justify-content:space-between; }
+    .top-meta {
+      display:flex; justify-content:space-between; align-items:center;
+      border-bottom:2.5px solid #111827; padding-bottom:10px;
+      font-family:"SF Mono",ui-monospace,monospace; font-size:21px; font-weight:700; color:#374151;
+    }
+    h1 { margin:0; font-size:48px; font-weight:900; line-height:1.18; letter-spacing:-0.015em; }
+    .stack { display:flex; flex-direction:column; gap:16px; flex:1; justify-content:space-between; }
     .card {
       border:1.5px solid #cbd5e1; border-left:7px solid #334155; border-radius:12px;
-      padding:20px 24px; background:#f8fafc; display:flex; flex-direction:column; gap:12px; flex:1; justify-content:space-between;
+      padding:18px 22px; background:#f8fafc; display:flex; flex-direction:column; gap:10px; flex:1; justify-content:space-between;
     }
     .chead { display:flex; justify-content:space-between; align-items:center; }
-    .chead h2 { margin:0; font-size:27px; font-weight:900; color:#111827; }
+    .chead h2 { margin:0; font-size:26px; font-weight:900; color:#111827; }
     .tag { font-family:"SF Mono",monospace; font-size:18px; padding:5px 12px; border-radius:7px; font-weight:800; }
     .t-ok { background:#dcfce7; color:#166534; }
     .t-blue { background:#dbeafe; color:#1d4ed8; }
     .t-amb { background:#fef3c7; color:#92400e; }
     .t-red { background:#fee2e2; color:#991b1b; }
-    .desc { font-size:20px; font-weight:600; color:#334155; line-height:1.45; }
+    .desc { font-size:19.5px; font-weight:600; color:#334155; line-height:1.42; }
     </style></head><body>
+      <div class="top-meta">
+        <span>Tiny Evals · Probe #001</span>
+        <span>图 4 · 四类核心机理</span>
+      </div>
       <h1>48 条轨迹归纳的四类核心机理</h1>
       <div class="stack">
         <div class="card" style="border-left-color:#0f766e;">
