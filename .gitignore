@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+
+# Keep compact summary JSONs if needed, ignore heavy raw per-step PNG dumps
+probes/*/results/*/frames/
+probes/*/results/smoke_test/
+probes/*/results/realistic_preview/
+probes/*/results/hard_deepseek_abstract_p2/
+probes/*/results/hard_deepseek_realistic_p*/
+probes/*/results/hard_deepseek_realistic/

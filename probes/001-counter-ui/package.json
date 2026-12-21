@@ -1,0 +1,10 @@
+{
+  "name": "counter-ui-bench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "verify": "node eval/verify_engine.mjs",
+    "serve": "python3 -m http.server 8765 -d web"
+  }
+}

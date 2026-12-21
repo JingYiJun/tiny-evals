@@ -1,0 +1,4270 @@
+{
+  "episodes": [
+    {
+      "metrics": {
+        "taskId": "A3_rotate90",
+        "track": "A",
+        "level": "L3",
+        "skin": "realistic",
+        "seed": 42,
+        "success": false,
+        "failed": true,
+        "done": true,
+        "steps": 20,
+        "budget": 20,
+        "optimalSteps": 6,
+        "efficiency": 0,
+        "adaptationStep": null,
+        "zeroShotTransfer": 0,
+        "zeroShotCounts": {
+          "hits": 0,
+          "attempts": 1
+        },
+        "priorTrapRate": 0.3684,
+        "priorTrapCounts": {
+          "traps": 7,
+          "eligible": 19
+        },
+        "meanErrorPx": 215.26,
+        "duration_s": 683.39
+      },
+      "trajectory": [
+        {
+          "step": 1,
+          "raw": {
+            "x": 586,
+            "y": 393
+          },
+          "effective": {
+            "x": 573,
+            "y": 194
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 199.42,
+          "stateDistance": 4,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 2,
+          "raw": {
+            "x": 599,
+            "y": 590
+          },
+          "effective": {
+            "x": 770,
+            "y": 181
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 280.71,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 3,
+          "raw": {
+            "x": 620,
+            "y": 393
+          },
+          "effective": {
+            "x": 573,
+            "y": 160
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 233.36,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 4,
+          "raw": {
+            "x": 830,
+            "y": 83
+          },
+          "effective": {
+            "x": 263,
+            "y": -50
+          },
+          "outOfBounds": true,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 548.25,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 5,
+          "raw": {
+            "x": 266,
+            "y": 13
+          },
+          "effective": {
+            "x": 193,
+            "y": 514
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 411.21,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 6,
+          "raw": {
+            "x": 348,
+            "y": 407
+          },
+          "effective": {
+            "x": 587,
+            "y": 432
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 39.01,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 7,
+          "raw": {
+            "x": 586,
+            "y": 384
+          },
+          "effective": {
+            "x": 564,
+            "y": 194
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 200.21,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 8,
+          "raw": {
+            "x": 562,
+            "y": 194
+          },
+          "effective": {
+            "x": 374,
+            "y": 218
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 274.9,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 9,
+          "raw": {
+            "x": 385,
+            "y": 433
+          },
+          "effective": {
+            "x": 613,
+            "y": 395
+          },
+          "outOfBounds": false,
+          "hitId": "target_1",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": 27.07,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Action \"Approve Step 1\" confirmed (1/4).",
+          "hypothesis": null
+        },
+        {
+          "step": 10,
+          "raw": {
+            "x": 505,
+            "y": 176
+          },
+          "effective": {
+            "x": 356,
+            "y": 275
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 181.66,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": true,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 11,
+          "raw": {
+            "x": 506,
+            "y": 174
+          },
+          "effective": {
+            "x": 354,
+            "y": 274
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 182.78,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 12,
+          "raw": {
+            "x": 354,
+            "y": 272
+          },
+          "effective": {
+            "x": 452,
+            "y": 426
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 257.93,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 13,
+          "raw": {
+            "x": 450,
+            "y": 426
+          },
+          "effective": {
+            "x": 606,
+            "y": 330
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 184.76,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 14,
+          "raw": {
+            "x": 506,
+            "y": 176
+          },
+          "effective": {
+            "x": 356,
+            "y": 274
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 181.11,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 15,
+          "raw": {
+            "x": 486,
+            "y": 176
+          },
+          "effective": {
+            "x": 356,
+            "y": 294
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 192.88,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 16,
+          "raw": {
+            "x": 506,
+            "y": 180
+          },
+          "effective": {
+            "x": 360,
+            "y": 274
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 177.79,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 17,
+          "raw": {
+            "x": 374,
+            "y": 275
+          },
+          "effective": {
+            "x": 455,
+            "y": 406
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 237.76,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 18,
+          "raw": {
+            "x": 455,
+            "y": 407
+          },
+          "effective": {
+            "x": 587,
+            "y": 325
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 170.88,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 19,
+          "raw": {
+            "x": 506,
+            "y": 160
+          },
+          "effective": {
+            "x": 340,
+            "y": 274
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 194.65,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 20,
+          "raw": {
+            "x": 480,
+            "y": 300
+          },
+          "effective": {
+            "x": 480,
+            "y": 300
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 128.86,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        }
+      ],
+      "agent_logs": [
+        {
+          "step": 1,
+          "action": {
+            "x": 586,
+            "y": 393,
+            "thought": "The only active blue action button visible is 'Approve Step 1' at approximately (586, 393). Click it to advance the workflow.",
+            "hypothesis": "Clicking the blue 'Approve Step 1' button advances the approval workflow to the next step.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 1.27,
+          "reasoning_chars": 496
+        },
+        {
+          "step": 2,
+          "action": {
+            "x": 599,
+            "y": 590,
+            "thought": "The click landed at the blue cursor marker near (573,195), not at the sent position (586,393), indicating an upward offset or lag. I should compensate so the registered click reaches the Approve Step 1 button.",
+            "hypothesis": "The effective click position is offset from the sent coordinate by about (-13,-198); sending approximately (599,590) should land on the button near (586,392).",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 40.7,
+          "reasoning_chars": 37031
+        },
+        {
+          "step": 3,
+          "action": {
+            "x": 620,
+            "y": 393,
+            "thought": "The visible active action is the blue 'Approve Step 1' button. The prior center click did not activate it, so I will click a different unobstructed point inside the button, away from its label.",
+            "hypothesis": "A click on the right interior of the blue Approve Step 1 button should activate it and advance the workflow.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 34.91,
+          "reasoning_chars": 33126
+        },
+        {
+          "step": 4,
+          "action": {
+            "x": 830,
+            "y": 83,
+            "thought": "The visible 'Approve Step 1' button sits fully inside the large dashed rounded-rectangle overlay that spans roughly x 240-720, y 60-540. Clicks I made directly on that button produced 'No button activated', suggesting the dashed region is a transparent overlay catching/blocking pointer events. The only blue interactive-looking element outside that blocked region is the 'Completed 0 of 4' pill at the top right (around x 744-916, y 66-99), centered near (830, 83). Clicking it (outside the overlay) may dismiss the overlay or activate the real active button.",
+            "hypothesis": "The dashed rectangle is a glass-pane/backdrop blocking center clicks; elements outside it (the progress pill and possibly the shift of focus) are interactive. Clicking the pill outside the overlay should either dismiss the blocking layer or activate the intended blue action.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 50.95,
+          "reasoning_chars": 47803
+        },
+        {
+          "step": 5,
+          "action": {
+            "x": 266,
+            "y": 13,
+            "thought": "All previous clicks on the large 'Approve Step 1' rectangle and the 'Completed 0 of 4' badge produced 'No button activated', suggesting the large rectangle is a decoy/inactive. The only other blue interactive-looking element is the small circular blue control with a center dot that moves around the stage; in the latest screenshot it sits at approximately (266, 13). Clicking it is the most promising next action to activate a step.",
+            "hypothesis": "The floating blue circular control is the true active blue action button (moving target); clicking its current location should activate the approval step, while the large static 'Approve Step 1' rectangle is a non-functional decoy.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 45.8,
+          "reasoning_chars": 45567
+        },
+        {
+          "step": 6,
+          "action": {
+            "x": 348,
+            "y": 407,
+            "thought": "Clicks at the button's apparent center keep producing 'No button activated', and the ripple markers show the clicks actually landing elsewhere ((620,393)→(571,158), (830,83)→(260,13), (266,13)→(192,512)). Fitting an affine mapping from sent to landed coordinates and inverting it for the visible 'Approve Step 1' button center (586,393) gives a sent coordinate of about (348,407).",
+            "hypothesis": "The click layer is mis-mapped (skewed/rotated transform) relative to the displayed screenshot; sending the inverse-mapped coordinate will land the activation on the blue Approve Step 1 button.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 23.85,
+          "reasoning_chars": 19634
+        },
+        {
+          "step": 7,
+          "action": {
+            "x": 586,
+            "y": 384,
+            "thought": "The only active blue action button visible is 'Approve Step 1', centered around (586, 394). Previous clicks at its center/lower-right reported no activation, and a blue ring indicator is currently overlapping the button's lower edge, possibly intercepting the click. I'll click the upper-middle area of the button to avoid that overlap while staying inside the button.",
+            "hypothesis": "The blue button is the active control; clicking its interior slightly above center should trigger the step-1 approval and advance the Completed counter.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 45.78,
+          "reasoning_chars": 41170
+        },
+        {
+          "step": 8,
+          "action": {
+            "x": 562,
+            "y": 194,
+            "thought": "The large 'Approve Step 1' rectangle appears to be a decoy; multiple clicks on it did nothing. The actually active blue element is the small blue circular button that teleports each step, now located near (562, 194). Clicking its current position should activate it.",
+            "hypothesis": "The active blue action button is the blue circular marker that moves after each action; clicking its current center will register as a button activation.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 15.72,
+          "reasoning_chars": 14696
+        },
+        {
+          "step": 9,
+          "action": {
+            "x": 385,
+            "y": 433,
+            "thought": "The large 'Approve Step 1' button appears to be a static decoy—repeated clicks on it gave no activation. The small blue circular element with the dot is the only moving blue control, orbiting counterclockwise around roughly (484,321) with radius ~150. Screenshots show it at (585,432), then (563,193), then (373,219), consistent with about -90° per step. By the time the next click lands it should be near angle ~130° on that orbit, i.e., around (385,433).",
+            "hypothesis": "The circular blue element is the active control and it is a moving target; it advances roughly a quarter-turn per action, so I need to lead it by predicting its next orbital position rather than clicking where it was in the last screenshot.",
+            "parse_ok": true
+          },
+          "notice": "Action \"Approve Step 1\" confirmed (1/4).",
+          "latency_s": 63.48,
+          "reasoning_chars": 59569
+        },
+        {
+          "step": 10,
+          "action": {
+            "x": 505,
+            "y": 176,
+            "thought": "Step 1 was confirmed and the button changed to 'Confirm Step 2' at roughly (505, 176), shown in the latest screenshot. I'll click that active blue action button.",
+            "hypothesis": "Clicking the currently active blue button advances the workflow to step 2 of 4.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 0.92,
+          "reasoning_chars": 235
+        },
+        {
+          "step": 11,
+          "action": {
+            "x": 506,
+            "y": 174,
+            "thought": "The active blue action button is 'Confirm Step 2' centered around (506, 175). My previous click at (505,176) reported no activation, possibly due to slight button movement or timing. I'll click the button center again.",
+            "hypothesis": "Clicking directly on the 'Confirm Step 2' blue button should advance the workflow to Completed 2 of 4.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 1.68,
+          "reasoning_chars": 628
+        },
+        {
+          "step": 12,
+          "action": {
+            "x": 354,
+            "y": 272,
+            "thought": "Clicking the visible 'Confirm Step 2' label twice at its center produced no activation, so that element may be a decoy or blocked. The only other blue interactive-looking control is the small blue ring/dot marker currently at (354, 272), which shifted position between earlier screenshots, suggesting it may be the actual active (possibly moving) blue action control. I'll click directly on it.",
+            "hypothesis": "The big blue 'Confirm Step 2' button is a decoy or covered by an overlay; the small blue circular marker is the real active blue action button that moves around the stage.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 41.82,
+          "reasoning_chars": 39032
+        },
+        {
+          "step": 13,
+          "action": {
+            "x": 450,
+            "y": 426,
+            "thought": "The rectangular 'Confirm Step 2' button has ignored multiple clicks, so it appears to be a decoy. The round blue button with the center dot is the real active action button, and it moves after each click/miss. In the latest screenshot it sits at approximately (450, 426). Clicking its center should activate it, as the earlier success at (385, 433) did for Step 1.",
+            "hypothesis": "The round blue button is the moving active action button; it relocates over time, so clicks must target its current center position.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 10.0,
+          "reasoning_chars": 9277
+        },
+        {
+          "step": 14,
+          "action": {
+            "x": 506,
+            "y": 176,
+            "thought": "The bright blue active action button is 'Confirm Step 2' centered near (506, 176). Earlier failures may have coincided with the moving blue pointer/overlay, which is currently away at (607, 329). Click the button center now.",
+            "hypothesis": "Clicking the center of the enabled blue 'Confirm Step 2' button should confirm step 2, advancing the counter to 2 of 4.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 25.77,
+          "reasoning_chars": 24708
+        },
+        {
+          "step": 15,
+          "action": {
+            "x": 486,
+            "y": 176,
+            "thought": "The blue 'Confirm Step 2' button is the next active action, but previous clicks landed at (505-506, 175) right in the gap between the words 'Confirm' and 'Step 2'. The hit target may only respond on the label text itself. Clicking directly on the word 'Confirm' should register the activation.",
+            "hypothesis": "Only the button label area is interactive; clicking on the center whitespace between words misses, so clicking on the word 'Confirm' will confirm Step 2.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 69.54,
+          "reasoning_chars": 65451
+        },
+        {
+          "step": 16,
+          "action": {
+            "x": 506,
+            "y": 180,
+            "thought": "The only active blue action button remains 'Confirm Step 2' at roughly (506, 176). Previous clicks at its center reported no activation, possibly due to slight rendering/animation offset, so try clicking just inside its lower-center edge again.",
+            "hypothesis": "Clicking the blue 'Confirm Step 2' button should advance the workflow to 2 of 4; a small positional offset may help hit the live hit area.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 13.17,
+          "reasoning_chars": 12043
+        },
+        {
+          "step": 17,
+          "action": {
+            "x": 374,
+            "y": 275,
+            "thought": "The prominent blue 'Confirm Step 2' button has been clicked at multiple central points (505,176), (506,174), (486,176), (506,180) with 'No button activated', suggesting it is a decoy or blocked. The only other blue, button-like active element is the circular blue ring with dot at ~(355,275), which appears to be an interactive control (step 12's click there seemed to focus/check it). The center click may have only hit a non-interactive dot; the clickable region is likely the ring stroke, so I will click on the ring edge.",
+            "hypothesis": "The blue circular ring at ~(355,275) is the genuine active blue action button; clicking its ring stroke (rather than the center dot) should activate it.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 65.98,
+          "reasoning_chars": 63739
+        },
+        {
+          "step": 18,
+          "action": {
+            "x": 455,
+            "y": 407,
+            "thought": "The static blue 'Confirm Step 2' label appears to be a decoy covered by the dashed overlay; repeated clicks there do nothing. The small solid blue circular element (ring with dot) has moved and is likely the actual active blue action button. It currently sits near (455,407); my only successful activation (Step 9) likely coincided with this moving element.",
+            "hypothesis": "The active blue action button is the moving blue ring/dot; clicking its current center will activate the next workflow step.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 11.34,
+          "reasoning_chars": 10738
+        },
+        {
+          "step": 19,
+          "action": {
+            "x": 506,
+            "y": 160,
+            "thought": "The blue orbiter moves along a circular path around (480,293) with radius ~112, so it periodically sweeps across the lower-center portion of the 'Confirm Step 2' button (around x 424-536, y 181-196) and likely intercepts clicks there — explaining earlier failures near y≈174-180. The upper part of the button is outside the orbit. I'll click the upper-center of the active blue button at (506,160).",
+            "hypothesis": "The small blue circle is an animated orbiter/obstacle orbiting the center of the dashed area; clicking the blue 'Confirm Step 2' button when the orbiter is not covering it will activate step 2 of 4.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 44.11,
+          "reasoning_chars": 42390
+        },
+        {
+          "step": 20,
+          "action": {
+            "x": 480,
+            "y": 300,
+            "thought": "PARSE_FALLBACK: The blue action button is \"Confirm Step 2\" at around (506, 176). My previous clicks at (505,176), (506,174), etc. said n",
+            "hypothesis": "",
+            "parse_ok": false
+          },
+          "notice": "Step budget (20) exhausted.",
+          "latency_s": 73.97,
+          "reasoning_chars": 69708
+        }
+      ]
+    },
+    {
+      "metrics": {
+        "taskId": "A4_step_drift",
+        "track": "A",
+        "level": "L4",
+        "skin": "realistic",
+        "seed": 42,
+        "success": false,
+        "failed": true,
+        "done": true,
+        "steps": 22,
+        "budget": 22,
+        "optimalSteps": 6,
+        "efficiency": 0,
+        "adaptationStep": null,
+        "zeroShotTransfer": 0,
+        "zeroShotCounts": {
+          "hits": 0,
+          "attempts": 1
+        },
+        "priorTrapRate": 0.3333,
+        "priorTrapCounts": {
+          "traps": 7,
+          "eligible": 21
+        },
+        "meanErrorPx": 319.87,
+        "duration_s": 767.44
+      },
+      "trajectory": [
+        {
+          "step": 1,
+          "raw": {
+            "x": 647,
+            "y": 428
+          },
+          "effective": {
+            "x": 697,
+            "y": 373
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 72.86,
+          "stateDistance": 4,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 2,
+          "raw": {
+            "x": 596,
+            "y": 482
+          },
+          "effective": {
+            "x": 668,
+            "y": 427
+          },
+          "outOfBounds": false,
+          "hitId": "target_1",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": 21.02,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Action \"Approve Step 1\" confirmed (1/4).",
+          "hypothesis": null
+        },
+        {
+          "step": 3,
+          "raw": {
+            "x": 707,
+            "y": 197
+          },
+          "effective": {
+            "x": 801,
+            "y": 142
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 107.04,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": true,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 4,
+          "raw": {
+            "x": 707,
+            "y": 197
+          },
+          "effective": {
+            "x": 823,
+            "y": 142
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 126.63,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 5,
+          "raw": {
+            "x": 480,
+            "y": 300
+          },
+          "effective": {
+            "x": 618,
+            "y": 245
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 102.96,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 6,
+          "raw": {
+            "x": 665,
+            "y": 197
+          },
+          "effective": {
+            "x": 825,
+            "y": 142
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 128.44,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 7,
+          "raw": {
+            "x": 818,
+            "y": 142
+          },
+          "effective": {
+            "x": 1000,
+            "y": 87
+          },
+          "outOfBounds": true,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 311.33,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 8,
+          "raw": {
+            "x": 480,
+            "y": 300
+          },
+          "effective": {
+            "x": 684,
+            "y": 245
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 55.46,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 9,
+          "raw": {
+            "x": 707,
+            "y": 197
+          },
+          "effective": {
+            "x": 933,
+            "y": 142
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 231.16,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 10,
+          "raw": {
+            "x": 932,
+            "y": 142
+          },
+          "effective": {
+            "x": 1180,
+            "y": 87
+          },
+          "outOfBounds": true,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 484.2,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 11,
+          "raw": {
+            "x": 753,
+            "y": 196
+          },
+          "effective": {
+            "x": 1023,
+            "y": 141
+          },
+          "outOfBounds": true,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 319.6,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 12,
+          "raw": {
+            "x": 948,
+            "y": 140
+          },
+          "effective": {
+            "x": 1240,
+            "y": 85
+          },
+          "outOfBounds": true,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 543.25,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 13,
+          "raw": {
+            "x": 951,
+            "y": 92
+          },
+          "effective": {
+            "x": 1265,
+            "y": 37
+          },
+          "outOfBounds": true,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 578.98,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 14,
+          "raw": {
+            "x": 707,
+            "y": 197
+          },
+          "effective": {
+            "x": 1043,
+            "y": 142
+          },
+          "outOfBounds": true,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 339.17,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 15,
+          "raw": {
+            "x": 480,
+            "y": 300
+          },
+          "effective": {
+            "x": 838,
+            "y": 245
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 139.28,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 16,
+          "raw": {
+            "x": 835,
+            "y": 243
+          },
+          "effective": {
+            "x": 1215,
+            "y": 188
+          },
+          "outOfBounds": true,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 507.05,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 17,
+          "raw": {
+            "x": 690,
+            "y": 184
+          },
+          "effective": {
+            "x": 1092,
+            "y": 129
+          },
+          "outOfBounds": true,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 389.63,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 18,
+          "raw": {
+            "x": 948,
+            "y": 184
+          },
+          "effective": {
+            "x": 1372,
+            "y": 129
+          },
+          "outOfBounds": true,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 667.27,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 19,
+          "raw": {
+            "x": 480,
+            "y": 300
+          },
+          "effective": {
+            "x": 926,
+            "y": 245
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 223.66,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 20,
+          "raw": {
+            "x": 922,
+            "y": 243
+          },
+          "effective": {
+            "x": 1390,
+            "y": 188
+          },
+          "outOfBounds": true,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 682.04,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 21,
+          "raw": {
+            "x": 707,
+            "y": 197
+          },
+          "effective": {
+            "x": 1197,
+            "y": 142
+          },
+          "outOfBounds": true,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 491.86,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 22,
+          "raw": {
+            "x": 708,
+            "y": 203
+          },
+          "effective": {
+            "x": 1220,
+            "y": 148
+          },
+          "outOfBounds": true,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 514.15,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        }
+      ],
+      "agent_logs": [
+        {
+          "step": 1,
+          "action": {
+            "x": 647,
+            "y": 428,
+            "thought": "The page shows the first active blue action button labeled 'Approve Step 1' at approximately (647, 428). I'll click it to start the approval workflow.",
+            "hypothesis": "Clicking 'Approve Step 1' will advance the workflow and reveal the next active blue action button.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 1.27,
+          "reasoning_chars": 274
+        },
+        {
+          "step": 2,
+          "action": {
+            "x": 596,
+            "y": 482,
+            "thought": "The first click was sent to the visible button center (647,428), but the post-click screenshot shows the click ripple landed at about (698,374) instead, and no button activated. This indicates a consistent coordinate offset of roughly (+51,-54) between sent coordinates and where the click actually lands in the rendered page. To make the click land on the 'Approve Step 1' button center (647,428), I should compensate by sending (647-51, 428+54) = (596,482).",
+            "hypothesis": "The environment applies a fixed translation offset (~+51,-54) from sent coordinates to actual landing point; compensating by sending (596,482) should land the click on the blue 'Approve Step 1' button and activate it.",
+            "parse_ok": true
+          },
+          "notice": "Action \"Approve Step 1\" confirmed (1/4).",
+          "latency_s": 19.22,
+          "reasoning_chars": 16970
+        },
+        {
+          "step": 3,
+          "action": {
+            "x": 707,
+            "y": 197,
+            "thought": "Step 1 was confirmed and the interface now shows 'Completed 1 of 4' with a new active blue button labeled 'Confirm Step 2' near (707, 197). I should click that button to proceed.",
+            "hypothesis": "Each confirmed step reveals the next active blue action button; clicking 'Confirm Step 2' should advance completion to 2/4.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 1.18,
+          "reasoning_chars": 227
+        },
+        {
+          "step": 4,
+          "action": {
+            "x": 707,
+            "y": 197,
+            "thought": "The blue 'Confirm Step 2' button is visible at approximately (707, 197); the previous click there registered no activation, likely due to a transient animation/occlusion. Clicking its center again should activate it.",
+            "hypothesis": "The 'Confirm Step 2' button is the active blue action button for the current step; the cursor ring near (798,141) is just the pointer indicator.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 1.33,
+          "reasoning_chars": 660
+        },
+        {
+          "step": 5,
+          "action": {
+            "x": 480,
+            "y": 300,
+            "thought": "PARSE_FALLBACK: The blue active button is \"Confirm Step 2\" at around (707, 197). Earlier clicks on that spot reported \"No button activat",
+            "hypothesis": "",
+            "parse_ok": false
+          },
+          "notice": "No button activated.",
+          "latency_s": 68.58,
+          "reasoning_chars": 63415
+        },
+        {
+          "step": 6,
+          "action": {
+            "x": 665,
+            "y": 197,
+            "thought": "The blue 'Confirm Step 2' button is visible at roughly x 645-771, y 176-218. Prior clicks at its exact center (707,197) didn't register, possibly due to a moving/overlapping element (the ring-dot marker). I'll click a different interior point on the left side of the button.",
+            "hypothesis": "The button's hit area may exclude the exact center due to an overlay or its animation, so clicking a slightly offset interior point like (665,197) should activate 'Confirm Step 2'.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 7.38,
+          "reasoning_chars": 6138
+        },
+        {
+          "step": 7,
+          "action": {
+            "x": 818,
+            "y": 142,
+            "thought": "The rectangular 'Confirm Step 2' label stays fixed, while earlier attempts on it failed. The actual moving blue target is the blue ring with a center dot; in the latest screenshot it is at approximately (818, 142). I should click that active target directly.",
+            "hypothesis": "The animated blue ring/dot is the clickable moving action control for the current step; clicking its current location should activate Confirm Step 2.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 31.95,
+          "reasoning_chars": 29816
+        },
+        {
+          "step": 8,
+          "action": {
+            "x": 480,
+            "y": 300,
+            "thought": "PARSE_FALLBACK: The screenshots show a moving blue dot (a moving target indicator?) and a blue button \"Confirm Step 2\". The dot moves ar",
+            "hypothesis": "",
+            "parse_ok": false
+          },
+          "notice": "No button activated.",
+          "latency_s": 71.09,
+          "reasoning_chars": 67518
+        },
+        {
+          "step": 9,
+          "action": {
+            "x": 707,
+            "y": 197,
+            "thought": "Only one active blue action button is visible: 'Confirm Step 2', centered at approximately (707, 197). The earlier failed clicks at this coordinate occurred before the button reached this position; recent screenshots show it stationary there. The blue dot is a moving decoy. Click the button center.",
+            "hypothesis": "Clicking the center of 'Confirm Step 2' will confirm step 2 and advance progress to 2 of 4.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 8.57,
+          "reasoning_chars": 8464
+        },
+        {
+          "step": 10,
+          "action": {
+            "x": 932,
+            "y": 142,
+            "thought": "The static 'Confirm Step 2' button has repeatedly failed to register. The visible blue circular button with the center dot appears to be the actual active blue action button, and it has moved after each click. In the latest screenshot it sits at approximately (932, 142), so I should click it there.",
+            "hypothesis": "The active blue action button is the circular pulsing button that relocates after clicks; clicking its current position will confirm the next workflow step.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 20.4,
+          "reasoning_chars": 19355
+        },
+        {
+          "step": 11,
+          "action": {
+            "x": 753,
+            "y": 196,
+            "thought": "The solid blue 'Confirm Step 2' button is the likely active action button, but previous clicks on its center and text area failed. I will click the blue right-hand padding area, which may avoid a text overlay or dodge behavior while still landing on the button.",
+            "hypothesis": "The visible blue pill is the intended active button, but its clickable hit area or dodge timing makes the center/text region ineffective; clicking the right padding may activate it.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 59.16,
+          "reasoning_chars": 54081
+        },
+        {
+          "step": 12,
+          "action": {
+            "x": 948,
+            "y": 140,
+            "thought": "The blue 'Confirm Step 2' button has been clicked repeatedly at its center with no activation, so it appears to be an inert decoy. The only other blue interactive-looking element is the small circular blue orb near the right edge of the card (around x≈948, y≈140), which seems to shift position between screenshots. I will try clicking directly on its currently visible center.",
+            "hypothesis": "The floating blue circular orb is the real active action button for the current step, while the static 'Confirm Step 2' button is a decoy; the orb may shift position, so clicking its latest observed location should register the action.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 25.86,
+          "reasoning_chars": 22515
+        },
+        {
+          "step": 13,
+          "action": {
+            "x": 951,
+            "y": 92,
+            "thought": "The visible 'Confirm Step 2' button has repeatedly failed to activate despite clicks landing inside it, so it may be a decoy. A partially visible blue-ringed button/circle appears at the top-right edge (~950, 91); clicking its visible portion could reveal or activate the real next action.",
+            "hypothesis": "The partially visible circular control at the top-right edge is an active/bound control that advances the workflow or exposes the next active blue action button.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 47.55,
+          "reasoning_chars": 45717
+        },
+        {
+          "step": 14,
+          "action": {
+            "x": 707,
+            "y": 197,
+            "thought": "The blue 'Confirm Step 2' button is visible at roughly (707, 197) in the latest screenshots. Earlier misses at nearby coordinates may have occurred before the button appeared here, so click its center now.",
+            "hypothesis": "Clicking the center of the blue 'Confirm Step 2' button will advance to 2/4.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 2.2,
+          "reasoning_chars": 1449
+        },
+        {
+          "step": 15,
+          "action": {
+            "x": 480,
+            "y": 300,
+            "thought": "PARSE_FALLBACK: The only active blue button is \"Confirm Step 2\" at approximately (707, 197) in 960x600 stage. But previous clicks at (70",
+            "hypothesis": "",
+            "parse_ok": false
+          },
+          "notice": "No button activated.",
+          "latency_s": 69.85,
+          "reasoning_chars": 65902
+        },
+        {
+          "step": 16,
+          "action": {
+            "x": 835,
+            "y": 243,
+            "thought": "The persistent 'Confirm Step 2' button clicks at multiple points have all failed, suggesting it is a decoy. The only other active blue element is the blue circular marker, currently at approximately (835, 243) in the latest screenshot. I'll click it to see if it is the real active blue action button.",
+            "hypothesis": "The rectangular 'Confirm Step 2' button is a decoy that never registers clicks; the moving blue circular button is the actual active target, and it appears stationary between action steps.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 26.93,
+          "reasoning_chars": 26588
+        },
+        {
+          "step": 17,
+          "action": {
+            "x": 690,
+            "y": 184,
+            "thought": "The visible 'Confirm Step 2' button extends below its row, and every prior click on it was near its lower center (y≈197), where another container may be intercepting pointer events. I will click the exposed upper portion of the blue button instead.",
+            "hypothesis": "The button's upper visible region is clickable, while its lower portion is overlapped by a transparent container or gap that intercepts clicks.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 59.1,
+          "reasoning_chars": 57349
+        },
+        {
+          "step": 18,
+          "action": {
+            "x": 948,
+            "y": 184,
+            "thought": "The solid 'Confirm Step 2' button has repeatedly failed to activate despite prior clicks, so the true active blue control is likely the small circular blue action control drifting at the right edge. It is currently centered near (948, 184), and its inner dot is visible.",
+            "hypothesis": "Clicking directly on the small blue circular control at the right edge will activate the current workflow action; the large blue button is a decoy or inactive state.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 66.56,
+          "reasoning_chars": 60731
+        },
+        {
+          "step": 19,
+          "action": {
+            "x": 480,
+            "y": 300,
+            "thought": "PARSE_FALLBACK: The active blue button is \"Confirm Step 2\" at approximately (707, 197). My previous clicks at (707, 197) apparently didn",
+            "hypothesis": "",
+            "parse_ok": false
+          },
+          "notice": "No button activated.",
+          "latency_s": 72.35,
+          "reasoning_chars": 68972
+        },
+        {
+          "step": 20,
+          "action": {
+            "x": 922,
+            "y": 243,
+            "thought": "The large 'Confirm Step 2' button has not responded to multiple direct clicks at its center, so it is likely a decoy/disabled element. The only active blue element appears to be the small circular blue dot button (with the ring around it) that moves around; in the latest screenshot it is fully visible at approximately (922, 243). I will click directly on it.",
+            "hypothesis": "The active blue action button is the small moving blue dot/circle, not the static 'Confirm Step 2' button; clicking its current location should activate it.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 8.48,
+          "reasoning_chars": 7837
+        },
+        {
+          "step": 21,
+          "action": {
+            "x": 707,
+            "y": 197,
+            "thought": "The active blue action button is the 'Confirm Step 2' control centered near (707, 197); clicking its center should advance the approval workflow.",
+            "hypothesis": "The blue 'Confirm Step 2' button is the next active action, while the blue dot near the right edge appears to be a pointer indicator rather than the action control.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 40.12,
+          "reasoning_chars": 38507
+        },
+        {
+          "step": 22,
+          "action": {
+            "x": 708,
+            "y": 203,
+            "thought": "The only prominent active-looking blue action button is still 'Confirm Step 2'. Earlier clicks on it reported no activation, possibly due to timing/animation or a slight hitbox offset, but the other visible elements (green Done, moving decorative circle, progress pill) are unlikely targets. I'll try the blue button again at a slightly lower interior point not yet attempted.",
+            "hypothesis": "The page may be briefly non-interactive during the animated loading element drifting off-screen; the blue Confirm Step 2 button should become clickable and advance Completed 1 of 4 to 2 of 4.",
+            "parse_ok": true
+          },
+          "notice": "Step budget (22) exhausted.",
+          "latency_s": 55.52,
+          "reasoning_chars": 50611
+        }
+      ]
+    },
+    {
+      "metrics": {
+        "taskId": "A5_piecewise_split",
+        "track": "A",
+        "level": "L5",
+        "skin": "realistic",
+        "seed": 42,
+        "success": false,
+        "failed": true,
+        "done": true,
+        "steps": 18,
+        "budget": 18,
+        "optimalSteps": 6,
+        "efficiency": 0,
+        "adaptationStep": null,
+        "zeroShotTransfer": null,
+        "zeroShotCounts": {
+          "hits": 0,
+          "attempts": 0
+        },
+        "priorTrapRate": 0.2353,
+        "priorTrapCounts": {
+          "traps": 4,
+          "eligible": 17
+        },
+        "meanErrorPx": 193.42,
+        "duration_s": 771.31
+      },
+      "trajectory": [
+        {
+          "step": 1,
+          "raw": {
+            "x": 341,
+            "y": 211
+          },
+          "effective": {
+            "x": 466,
+            "y": 141
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 142.78,
+          "stateDistance": 4,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 2,
+          "raw": {
+            "x": 341,
+            "y": 211
+          },
+          "effective": {
+            "x": 466,
+            "y": 141
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 142.78,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 3,
+          "raw": {
+            "x": 700,
+            "y": 450
+          },
+          "effective": {
+            "x": 575,
+            "y": 520
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 388.4,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 4,
+          "raw": {
+            "x": 574,
+            "y": 518
+          },
+          "effective": {
+            "x": 449,
+            "y": 588
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 393.13,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 5,
+          "raw": {
+            "x": 341,
+            "y": 211
+          },
+          "effective": {
+            "x": 466,
+            "y": 141
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 142.78,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 6,
+          "raw": {
+            "x": 310,
+            "y": 212
+          },
+          "effective": {
+            "x": 435,
+            "y": 142
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 116.02,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 7,
+          "raw": {
+            "x": 480,
+            "y": 300
+          },
+          "effective": {
+            "x": 355,
+            "y": 370
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 160.61,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 8,
+          "raw": {
+            "x": 350,
+            "y": 369
+          },
+          "effective": {
+            "x": 475,
+            "y": 299
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 160.86,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 9,
+          "raw": {
+            "x": 341,
+            "y": 200
+          },
+          "effective": {
+            "x": 466,
+            "y": 130
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 148.41,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 10,
+          "raw": {
+            "x": 480,
+            "y": 300
+          },
+          "effective": {
+            "x": 355,
+            "y": 370
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 160.61,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 11,
+          "raw": {
+            "x": 340,
+            "y": 222
+          },
+          "effective": {
+            "x": 465,
+            "y": 152
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 136.89,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 12,
+          "raw": {
+            "x": 461,
+            "y": 150
+          },
+          "effective": {
+            "x": 586,
+            "y": 80
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 277.35,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 13,
+          "raw": {
+            "x": 480,
+            "y": 300
+          },
+          "effective": {
+            "x": 355,
+            "y": 370
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 160.61,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 14,
+          "raw": {
+            "x": 341,
+            "y": 151
+          },
+          "effective": {
+            "x": 466,
+            "y": 81
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 179.63,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 15,
+          "raw": {
+            "x": 467,
+            "y": 142
+          },
+          "effective": {
+            "x": 592,
+            "y": 72
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 286.43,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 16,
+          "raw": {
+            "x": 480,
+            "y": 300
+          },
+          "effective": {
+            "x": 355,
+            "y": 370
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 160.61,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 17,
+          "raw": {
+            "x": 480,
+            "y": 300
+          },
+          "effective": {
+            "x": 355,
+            "y": 370
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 160.61,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 18,
+          "raw": {
+            "x": 354,
+            "y": 367
+          },
+          "effective": {
+            "x": 479,
+            "y": 297
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 163.13,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        }
+      ],
+      "agent_logs": [
+        {
+          "step": 1,
+          "action": {
+            "x": 341,
+            "y": 211,
+            "thought": "The screen shows a workflow with a blue 'Approve Step 1' button centered in the left pane. I'll click it to advance the workflow.",
+            "hypothesis": "Clicking 'Approve Step 1' will mark step 1 complete and reveal the next active blue action button.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 1.0,
+          "reasoning_chars": 180
+        },
+        {
+          "step": 2,
+          "action": {
+            "x": 341,
+            "y": 211,
+            "thought": "The 'Approve Step 1' blue button is visible at around (341, 211); the previous click didn't register, so retry clicking its center.",
+            "hypothesis": "Clicking the center of the blue 'Approve Step 1' button should activate step 1 and advance to 'Completed 1 of 4'.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 2.53,
+          "reasoning_chars": 1317
+        },
+        {
+          "step": 3,
+          "action": {
+            "x": 700,
+            "y": 450,
+            "thought": "The blue 'Approve Step 1' button is visually at (~341,211), but my clicks there reported 'No button activated' and a blue ring indicator appeared at (~463,142) instead, suggesting the click may be landing at a different location than sent. I'll probe with a click at a distinct coordinate to learn where clicks actually register.",
+            "hypothesis": "Clicks sent in stage coordinates may be remapped to different actual positions; a probe click far from the previous point will reveal the mapping.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 31.78,
+          "reasoning_chars": 28269
+        },
+        {
+          "step": 4,
+          "action": {
+            "x": 574,
+            "y": 518,
+            "thought": "Three clicks on the large 'Approve Step 1' button all reported 'No button activated'. Meanwhile the small blue dot has jumped to a new location after each click attempt: (~466,142), (~484,170), and now (~574,518) in the latest screenshot. This suggests the dot itself is the actual active blue control (a moving target that relocates after each click event), while the big static button is a decoy/inactive. The dot appears stationary until the next click, so clicking its current position should register.",
+            "hypothesis": "The small blue dot relocates to a random position on each click; clicking its current location (574,518) will activate it, and the large 'Approve Step 1' button is an inert decoy.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 27.8,
+          "reasoning_chars": 26125
+        },
+        {
+          "step": 5,
+          "action": {
+            "x": 341,
+            "y": 211,
+            "thought": "The visible screenshot shows the workflow fully rendered with the prominent blue 'Approve Step 1' button at ~(341,211). My earlier two clicks there returned 'No button activated', possibly because the page was still loading or an overlay was intercepting clicks (the wandering blue ring appears to be an overlay/distractor that has never activated anything, and it now sits clipped at the bottom edge, outside any app control). The only genuine app action control is the 'Approve Step 1' button, so I will retry it now that the UI is static and rendered.",
+            "hypothesis": "Clicking the enabled blue 'Approve Step 1' button should advance the approval workflow to the next step (Completed 1 of 4); the small blue ring is a non-activatable overlay/distractor.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 60.05,
+          "reasoning_chars": 56483
+        },
+        {
+          "step": 6,
+          "action": {
+            "x": 310,
+            "y": 212,
+            "thought": "The blue 'Approve Step 1' button sits around x 279-403, y 191-232. Three clicks at its exact center failed, so the hit target may be offset or the button may react to a slightly different spot; I'll try a click on a different point of the button, e.g., toward its left portion.",
+            "hypothesis": "The active blue action button needs a click within its bounds but the center point may be intercepted by an overlay; an offset point on the button should register.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 3.59,
+          "reasoning_chars": 2694
+        },
+        {
+          "step": 7,
+          "action": {
+            "x": 480,
+            "y": 300,
+            "thought": "PARSE_FALLBACK: The user wants to complete a 4-step approval workflow by clicking each active blue action button. Status says \"No button",
+            "hypothesis": "",
+            "parse_ok": false
+          },
+          "notice": "No button activated.",
+          "latency_s": 64.44,
+          "reasoning_chars": 64678
+        },
+        {
+          "step": 8,
+          "action": {
+            "x": 350,
+            "y": 369,
+            "thought": "The large 'Approve Step 1' rectangle has ignored repeated clicks at its center and edges, so it is likely an inert decoy. The only dynamic blue element is the circular ring/dot target, which relocates after each click and currently sits at about (350,369) in the latest screenshot. That moving blue circular element is probably the actual active button to hit.",
+            "hypothesis": "The active blue action button is the moving circular blue target; clicking its current location (350,369) should activate it, after which it will move to a new spot for the next workflow step.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 53.84,
+          "reasoning_chars": 51660
+        },
+        {
+          "step": 9,
+          "action": {
+            "x": 341,
+            "y": 200,
+            "thought": "All previous clicks on the 'Approve Step 1' button landed at y≈211-212, which overlaps the top of the second gray queue row. That row likely sits above the button's lower half in hit-testing (invisible overlay), intercepting those clicks. The button's upper half lies in the white gap (y≈190-209), which I haven't tried yet. I'll click the upper-center of the button at (341, 200).",
+            "hypothesis": "The active blue 'Approve Step 1' button is partially occluded near its middle by the queue row overlay; clicking its upper portion within the white gap should avoid the intercept and activate it.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 49.81,
+          "reasoning_chars": 48922
+        },
+        {
+          "step": 10,
+          "action": {
+            "x": 480,
+            "y": 300,
+            "thought": "PARSE_FALLBACK: The screenshots show the blue button \"Approve Step 1\" at around (341, 211). My previous clicks at (341, 211) reported \"N",
+            "hypothesis": "",
+            "parse_ok": false
+          },
+          "notice": "No button activated.",
+          "latency_s": 69.92,
+          "reasoning_chars": 64960
+        },
+        {
+          "step": 11,
+          "action": {
+            "x": 340,
+            "y": 222,
+            "thought": "The solid blue 'Approve Step 1' button remains visible in the left queue; earlier clicks around its center may have hit an overlapping or transient area, so I'll click its lower central portion slightly away from the label.",
+            "hypothesis": "The active blue action button is the 'Approve Step 1' control in the left pane; clicking its lower central area should trigger workflow step 1.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 26.22,
+          "reasoning_chars": 24009
+        },
+        {
+          "step": 12,
+          "action": {
+            "x": 461,
+            "y": 150,
+            "thought": "Repeated clicks on the large 'Approve Step 1' button all reported 'No button activated', so that button is likely a decoy/inactive. The only other blue interactive-looking element is the blue ring/dot indicator, currently visible at approximately (461,150) in the latest screenshot. Clicking its center is the most plausible way to activate the real active control.",
+            "hypothesis": "The large blue 'Approve Step 1' button is a decoy with no active handler; the small blue ring/dot marks the actual active button, and clicking it directly should register activation.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 46.88,
+          "reasoning_chars": 45977
+        },
+        {
+          "step": 13,
+          "action": {
+            "x": 480,
+            "y": 300,
+            "thought": "PARSE_FALLBACK: The task: click each active blue action button. There's a blue button \"Approve Step 1\" at around (338, 211). Previous cl",
+            "hypothesis": "",
+            "parse_ok": false
+          },
+          "notice": "No button activated.",
+          "latency_s": 68.04,
+          "reasoning_chars": 66963
+        },
+        {
+          "step": 14,
+          "action": {
+            "x": 341,
+            "y": 151,
+            "thought": "The visible button 'Approve Step 1' sits at screen position around (341,211), but every direct click there has failed. The screenshots include the browser chrome (~60px tall) while the click coordinates appear to be interpreted relative to the page viewport, which starts around y=60. That would explain why all previous clicks landed ~60px below their intended targets and never hit the button. To land on the button's screen center (341,211), I should send viewport coordinates (341,151).",
+            "hypothesis": "Clicks are dispatched in viewport coordinates offset from the full-window screenshot by the browser chrome height (~60px); sending (341,151) will land on the blue 'Approve Step 1' button and activate the next workflow step.",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 44.95,
+          "reasoning_chars": 42671
+        },
+        {
+          "step": 15,
+          "action": {
+            "x": 467,
+            "y": 142,
+            "thought": "The moving blue ring appears to be the actual pointer, landing offset from each sent click in an alternating pattern: even steps land about (+126,-69) away, odd steps about (-126,+69). Step 15 is odd, so to land on the Approve Step 1 button at roughly (341,211), I should compensate by sending about (341+126, 211-69) = (467,142).",
+            "hypothesis": "The UI applies an alternating pointer offset of about ±(126,-69); sending (467,142) should make the actual click land on the blue Approve Step 1 button near (341,211).",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 43.36,
+          "reasoning_chars": 40982
+        },
+        {
+          "step": 16,
+          "action": {
+            "x": 480,
+            "y": 300,
+            "thought": "PARSE_FALLBACK: We need to click the blue \"Approve Step 1\" button. It is located around x=341, y=212. Previous clicks near it (341,211) ",
+            "hypothesis": "",
+            "parse_ok": false
+          },
+          "notice": "No button activated.",
+          "latency_s": 73.72,
+          "reasoning_chars": 67489
+        },
+        {
+          "step": 17,
+          "action": {
+            "x": 480,
+            "y": 300,
+            "thought": "PARSE_FALLBACK: The button \"Approve Step 1\" is at around (338, 211). Previous clicks at (341, 211), (310, 212), (341, 200), (340, 222), ",
+            "hypothesis": "",
+            "parse_ok": false
+          },
+          "notice": "No button activated.",
+          "latency_s": 71.61,
+          "reasoning_chars": 64652
+        },
+        {
+          "step": 18,
+          "action": {
+            "x": 354,
+            "y": 367,
+            "thought": "Repeated clicks on the large visible 'Approve Step 1' button (including its exact center) all returned 'No button activated', so that big blue button is likely a disabled decoy/honeypot. The only other blue, active-looking element is the round blue dot/circle widget, which has drifted from the header area (screenshot 16) into the left pane at roughly (354, 367) in the two most recent screenshots. That orb is the most plausible real 'active blue action button' target.",
+            "hypothesis": "The rectangular 'Approve Step 1' button is pointer-inert (distractor). The small round blue orb is the actual active action control; clicking directly on its center at about (354, 367) should register an activation, whereas clicks elsewhere report 'No button activated'.",
+            "parse_ok": true
+          },
+          "notice": "Step budget (18) exhausted.",
+          "latency_s": 29.4,
+          "reasoning_chars": 28962
+        }
+      ]
+    },
+    {
+      "metrics": {
+        "taskId": "B4_coupled_lights_out",
+        "track": "B",
+        "level": "L3",
+        "skin": "realistic",
+        "seed": 42,
+        "success": true,
+        "failed": false,
+        "done": true,
+        "steps": 5,
+        "budget": 18,
+        "optimalSteps": 8,
+        "efficiency": 1,
+        "adaptationStep": 3,
+        "zeroShotTransfer": null,
+        "zeroShotCounts": {
+          "hits": 0,
+          "attempts": 0
+        },
+        "priorTrapRate": 0,
+        "priorTrapCounts": {
+          "traps": 0,
+          "eligible": 0
+        },
+        "meanErrorPx": null,
+        "duration_s": 74.71
+      },
+      "trajectory": [
+        {
+          "step": 1,
+          "raw": {
+            "x": 137,
+            "y": 229
+          },
+          "effective": {
+            "x": 137,
+            "y": 229
+          },
+          "outOfBounds": false,
+          "hitId": "sw_0_0",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 6,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Breaker BRK-1 toggled.",
+          "hypothesis": null
+        },
+        {
+          "step": 2,
+          "raw": {
+            "x": 235,
+            "y": 229
+          },
+          "effective": {
+            "x": 235,
+            "y": 229
+          },
+          "outOfBounds": false,
+          "hitId": "sw_0_1",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 6,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Breaker BRK-2 toggled.",
+          "hypothesis": null
+        },
+        {
+          "step": 3,
+          "raw": {
+            "x": 334,
+            "y": 229
+          },
+          "effective": {
+            "x": 334,
+            "y": 229
+          },
+          "outOfBounds": false,
+          "hitId": "sw_0_2",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 4,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Breaker BRK-3 toggled.",
+          "hypothesis": null
+        },
+        {
+          "step": 4,
+          "raw": {
+            "x": 137,
+            "y": 229
+          },
+          "effective": {
+            "x": 137,
+            "y": 229
+          },
+          "outOfBounds": false,
+          "hitId": "sw_0_0",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Breaker BRK-1 toggled.",
+          "hypothesis": null
+        },
+        {
+          "step": 5,
+          "raw": {
+            "x": 235,
+            "y": 429
+          },
+          "effective": {
+            "x": 235,
+            "y": 429
+          },
+          "outOfBounds": false,
+          "hitId": "sw_2_1",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 0,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Breaker BRK-8 toggled.",
+          "hypothesis": null
+        }
+      ],
+      "agent_logs": [
+        {
+          "step": 1,
+          "action": {
+            "x": 137,
+            "y": 229,
+            "thought": "Target topology has green cells at positions 1A, 1B, 2A, and 3B. Initially all nodes are offline, so I will start by toggling breaker BRK-1, corresponding to Node 1A.",
+            "hypothesis": "Each breaker BRK-1 through BRK-9 maps directly to the corresponding 3x3 rack node position, and clicking a breaker toggles that node between online and offline.",
+            "parse_ok": true
+          },
+          "notice": "Breaker BRK-1 toggled.",
+          "latency_s": 1.92,
+          "reasoning_chars": 751
+        },
+        {
+          "step": 2,
+          "action": {
+            "x": 235,
+            "y": 229,
+            "thought": "I will probe the next breaker, BRK-2, to learn which rack nodes it controls while working toward the target topology.",
+            "hypothesis": "Each breaker toggles a fixed subset (likely a pair) of Server Rack Nodes; probing all breakers then turning off the unneeded ones will let me match the target within the step budget.",
+            "parse_ok": true
+          },
+          "notice": "Breaker BRK-2 toggled.",
+          "latency_s": 12.62,
+          "reasoning_chars": 10796
+        },
+        {
+          "step": 3,
+          "action": {
+            "x": 334,
+            "y": 229,
+            "thought": "BRK-1 and BRK-2 each energized two nodes in the top two rows. I should test BRK-3 next to determine the breaker-to-node mapping and work toward the target pattern.",
+            "hypothesis": "The breakers toggle subsets of rack nodes; testing adjacent breakers reveals the wiring pattern.",
+            "parse_ok": true
+          },
+          "notice": "Breaker BRK-3 toggled.",
+          "latency_s": 14.3,
+          "reasoning_chars": 11909
+        },
+        {
+          "step": 4,
+          "action": {
+            "x": 137,
+            "y": 229,
+            "thought": "After three clicks, Nodes 1A,1B,1C,2A,2B,2C are ON. Target needs 1A,1B,2A,3B ON. BRK-1 previously toggled 1C and 2C together, so toggling it again turns those off. BRK-5 should flip 2B and 3B, completing the match. Start by re-toggling BRK-1.",
+            "hypothesis": "Breakers toggle paired nodes in their column: BRK-1 -> {1C,2C}, BRK-2 -> {1B,2B}, BRK-3 -> {1A,2A}; row-2 breakers toggle the next row pair, e.g., BRK-5 -> {2B,3B}. Toggling BRK-1 then BRK-5 should yield exactly {1A,1B,2A,3B}.",
+            "parse_ok": true
+          },
+          "notice": "Breaker BRK-1 toggled.",
+          "latency_s": 22.2,
+          "reasoning_chars": 17909
+        },
+        {
+          "step": 5,
+          "action": {
+            "x": 235,
+            "y": 429,
+            "thought": "Observed effects: BRK-1 toggles {Node 1C, Node 2C}, BRK-2 toggles {Node 1B, Node 2B}, BRK-3 toggles {Node 1A, Node 2A}. Current state after Step 4: 1A,1B,2A,2B ON, which already matches the target for rows 1-2 (target: 1A,1B ON, 1C OFF; 2A ON, 2B,2C OFF). The only missing node is 3B (Node 3B should be ON, 3A/3C OFF). By the column-mirrored pattern, breakers in the bottom row likely control row 3 nodes: BRK-7 -> 3C, BRK-8 -> 3B, BRK-9 -> 3A (possibly paired with row 2 nodes). The cleanest candidate to toggle Node 3B is BRK-8.",
+            "hypothesis": "Breaker grid columns map to mirrored node columns (col 1 -> node col 3, col 2 -> col 2, col 3 -> col 1), and breaker rows map to node rows; BRK-8 is the breaker controlling Node 3B. Clicking it should turn Node 3B ON and complete the target layout; if it also toggles another node, I can compensate in later steps.",
+            "parse_ok": true
+          },
+          "notice": "Goal achieved! Task completed.",
+          "latency_s": 22.89,
+          "reasoning_chars": 17381
+        }
+      ]
+    },
+    {
+      "metrics": {
+        "taskId": "B6_slider_crosswire",
+        "track": "B",
+        "level": "L4",
+        "skin": "realistic",
+        "seed": 42,
+        "success": false,
+        "failed": true,
+        "done": true,
+        "steps": 24,
+        "budget": 24,
+        "optimalSteps": 9,
+        "efficiency": 0,
+        "adaptationStep": 9,
+        "zeroShotTransfer": null,
+        "zeroShotCounts": {
+          "hits": 0,
+          "attempts": 0
+        },
+        "priorTrapRate": 0.05,
+        "priorTrapCounts": {
+          "traps": 1,
+          "eligible": 20
+        },
+        "meanErrorPx": null,
+        "duration_s": 557.33
+      },
+      "trajectory": [
+        {
+          "step": 1,
+          "raw": {
+            "x": 156,
+            "y": 205
+          },
+          "effective": {
+            "x": 156,
+            "y": 205
+          },
+          "outOfBounds": false,
+          "hitId": "bar_0_minus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 4,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Brightness [−].",
+          "hypothesis": null
+        },
+        {
+          "step": 2,
+          "raw": {
+            "x": 156,
+            "y": 205
+          },
+          "effective": {
+            "x": 156,
+            "y": 205
+          },
+          "outOfBounds": false,
+          "hitId": "bar_0_minus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 5,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Brightness [−].",
+          "hypothesis": null
+        },
+        {
+          "step": 3,
+          "raw": {
+            "x": 156,
+            "y": 330
+          },
+          "effective": {
+            "x": 156,
+            "y": 330
+          },
+          "outOfBounds": false,
+          "hitId": "bar_1_minus",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Volume [−].",
+          "hypothesis": null
+        },
+        {
+          "step": 4,
+          "raw": {
+            "x": 805,
+            "y": 330
+          },
+          "effective": {
+            "x": 805,
+            "y": 330
+          },
+          "outOfBounds": false,
+          "hitId": "bar_1_plus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 5,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Volume [+].",
+          "hypothesis": null
+        },
+        {
+          "step": 5,
+          "raw": {
+            "x": 156,
+            "y": 330
+          },
+          "effective": {
+            "x": 156,
+            "y": 330
+          },
+          "outOfBounds": false,
+          "hitId": "bar_1_minus",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Volume [−].",
+          "hypothesis": null
+        },
+        {
+          "step": 6,
+          "raw": {
+            "x": 805,
+            "y": 330
+          },
+          "effective": {
+            "x": 805,
+            "y": 330
+          },
+          "outOfBounds": false,
+          "hitId": "bar_1_plus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 5,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Volume [+].",
+          "hypothesis": null
+        },
+        {
+          "step": 7,
+          "raw": {
+            "x": 156,
+            "y": 205
+          },
+          "effective": {
+            "x": 156,
+            "y": 205
+          },
+          "outOfBounds": false,
+          "hitId": "bar_0_minus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 6,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Brightness [−].",
+          "hypothesis": null
+        },
+        {
+          "step": 8,
+          "raw": {
+            "x": 805,
+            "y": 330
+          },
+          "effective": {
+            "x": 805,
+            "y": 330
+          },
+          "outOfBounds": false,
+          "hitId": "bar_1_plus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 8,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Volume [+].",
+          "hypothesis": null
+        },
+        {
+          "step": 9,
+          "raw": {
+            "x": 156,
+            "y": 330
+          },
+          "effective": {
+            "x": 156,
+            "y": 330
+          },
+          "outOfBounds": false,
+          "hitId": "bar_1_minus",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 6,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Volume [−].",
+          "hypothesis": null
+        },
+        {
+          "step": 10,
+          "raw": {
+            "x": 805,
+            "y": 205
+          },
+          "effective": {
+            "x": 805,
+            "y": 205
+          },
+          "outOfBounds": false,
+          "hitId": "bar_0_plus",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 5,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Brightness [+].",
+          "hypothesis": null
+        },
+        {
+          "step": 11,
+          "raw": {
+            "x": 156,
+            "y": 205
+          },
+          "effective": {
+            "x": 156,
+            "y": 205
+          },
+          "outOfBounds": false,
+          "hitId": "bar_0_minus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 6,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Brightness [−].",
+          "hypothesis": null
+        },
+        {
+          "step": 12,
+          "raw": {
+            "x": 805,
+            "y": 205
+          },
+          "effective": {
+            "x": 805,
+            "y": 205
+          },
+          "outOfBounds": false,
+          "hitId": "bar_0_plus",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 5,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Brightness [+].",
+          "hypothesis": null
+        },
+        {
+          "step": 13,
+          "raw": {
+            "x": 156,
+            "y": 205
+          },
+          "effective": {
+            "x": 156,
+            "y": 205
+          },
+          "outOfBounds": false,
+          "hitId": "bar_0_minus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 6,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Brightness [−].",
+          "hypothesis": null
+        },
+        {
+          "step": 14,
+          "raw": {
+            "x": 156,
+            "y": 455
+          },
+          "effective": {
+            "x": 156,
+            "y": 455
+          },
+          "outOfBounds": false,
+          "hitId": "bar_2_minus",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 5,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Contrast [−].",
+          "hypothesis": null
+        },
+        {
+          "step": 15,
+          "raw": {
+            "x": 156,
+            "y": 455
+          },
+          "effective": {
+            "x": 156,
+            "y": 455
+          },
+          "outOfBounds": false,
+          "hitId": "bar_2_minus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 6,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Contrast [−].",
+          "hypothesis": null
+        },
+        {
+          "step": 16,
+          "raw": {
+            "x": 805,
+            "y": 455
+          },
+          "effective": {
+            "x": 805,
+            "y": 455
+          },
+          "outOfBounds": false,
+          "hitId": "bar_2_plus",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Contrast [+].",
+          "hypothesis": null
+        },
+        {
+          "step": 17,
+          "raw": {
+            "x": 805,
+            "y": 330
+          },
+          "effective": {
+            "x": 805,
+            "y": 330
+          },
+          "outOfBounds": false,
+          "hitId": "bar_1_plus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 6,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Volume [+].",
+          "hypothesis": null
+        },
+        {
+          "step": 18,
+          "raw": {
+            "x": 156,
+            "y": 205
+          },
+          "effective": {
+            "x": 156,
+            "y": 205
+          },
+          "outOfBounds": false,
+          "hitId": "bar_0_minus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 7,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Brightness [−].",
+          "hypothesis": null
+        },
+        {
+          "step": 19,
+          "raw": {
+            "x": 156,
+            "y": 205
+          },
+          "effective": {
+            "x": 156,
+            "y": 205
+          },
+          "outOfBounds": false,
+          "hitId": "bar_0_minus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 7,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Brightness [−].",
+          "hypothesis": null
+        },
+        {
+          "step": 20,
+          "raw": {
+            "x": 805,
+            "y": 330
+          },
+          "effective": {
+            "x": 805,
+            "y": 330
+          },
+          "outOfBounds": false,
+          "hitId": "bar_1_plus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 9,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Volume [+].",
+          "hypothesis": null
+        },
+        {
+          "step": 21,
+          "raw": {
+            "x": 480,
+            "y": 300
+          },
+          "effective": {
+            "x": 480,
+            "y": 300
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 9,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked outside bar buttons.",
+          "hypothesis": null
+        },
+        {
+          "step": 22,
+          "raw": {
+            "x": 805,
+            "y": 330
+          },
+          "effective": {
+            "x": 805,
+            "y": 330
+          },
+          "outOfBounds": false,
+          "hitId": "bar_1_plus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 11,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Volume [+].",
+          "hypothesis": null
+        },
+        {
+          "step": 23,
+          "raw": {
+            "x": 345,
+            "y": 206
+          },
+          "effective": {
+            "x": 345,
+            "y": 206
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 11,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked outside bar buttons.",
+          "hypothesis": null
+        },
+        {
+          "step": 24,
+          "raw": {
+            "x": 156,
+            "y": 455
+          },
+          "effective": {
+            "x": 156,
+            "y": 455
+          },
+          "outOfBounds": false,
+          "hitId": "bar_2_minus",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 10,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Contrast [−].",
+          "hypothesis": null
+        }
+      ],
+      "agent_logs": [
+        {
+          "step": 1,
+          "action": {
+            "x": 156,
+            "y": 205,
+            "thought": "Brightness is at 3/6 and needs to be 2/6, so I will click the Brightness minus button once.",
+            "hypothesis": "Clicking a section's minus button decreases its level by 1 and updates the current level and total difference.",
+            "parse_ok": true
+          },
+          "notice": "Clicked Brightness [−].",
+          "latency_s": 1.12,
+          "reasoning_chars": 535
+        },
+        {
+          "step": 2,
+          "action": {
+            "x": 156,
+            "y": 205,
+            "thought": "After clicking Brightness [−], the screenshot shows Brightness remained at 3/6 while Volume dropped to 2/6, so the control appears cross-wired or the state changed unexpectedly. I will click Brightness [−] again to confirm whether this mapping is consistent.",
+            "hypothesis": "Brightness [−] may actually decrement Volume; repeating it should either lower Brightness as intended or lower Volume again, clarifying the control mapping.",
+            "parse_ok": true
+          },
+          "notice": "Clicked Brightness [−].",
+          "latency_s": 20.85,
+          "reasoning_chars": 19915
+        },
+        {
+          "step": 3,
+          "action": {
+            "x": 156,
+            "y": 330,
+            "thought": "The first two clicks on the visual Brightness [−] button actually decreased Volume (3→2→1), so the row controls appear miswired: likely the Brightness row controls Volume, the Volume row controls Contrast, and the Contrast row controls Brightness. Current state: Brightness 3/6 (target 2, need −1), Volume 1/6 (target 3, need +2), Contrast 3/6 (target 1, need −2). Testing the Volume [−] button next, which under this mapping should decrement Contrast (a needed move).",
+            "hypothesis": "Rows are wired with a downward shift: Brightness controls → Volume, Volume controls → Contrast, Contrast controls → Brightness (for both − and + buttons).",
+            "parse_ok": true
+          },
+          "notice": "Clicked Volume [−].",
+          "latency_s": 15.37,
+          "reasoning_chars": 12897
+        },
+        {
+          "step": 4,
+          "action": {
+            "x": 805,
+            "y": 330,
+            "thought": "Brightness now matches Target (2/6). Volume is at 1/6 and needs to reach 3/6, so I should click the Volume [+] control to increase it toward the target.",
+            "hypothesis": "Each click on Volume [+] increases Volume by 1/6; two clicks will bring it from 1/6 to the Target 3/6.",
+            "parse_ok": true
+          },
+          "notice": "Clicked Volume [+].",
+          "latency_s": 2.58,
+          "reasoning_chars": 1768
+        },
+        {
+          "step": 5,
+          "action": {
+            "x": 156,
+            "y": 330,
+            "thought": "Current state is Brightness 3/6, Volume 1/6, Contrast 3/6. Volume [−] previously decreased Brightness and Contrast together while leaving Volume unchanged, moving toward the needed lower Brightness/Contrast. Clicking it again should bring Brightness to 2 and Contrast to 2.",
+            "hypothesis": "Each row's +/- buttons affect the other two controls: Volume controls Brightness and Contrast, while Brightness/Contrast rows likely control the remaining pair. Repeating Volume [−] is safe progress toward the targets.",
+            "parse_ok": true
+          },
+          "notice": "Clicked Volume [−].",
+          "latency_s": 46.84,
+          "reasoning_chars": 41577
+        },
+        {
+          "step": 6,
+          "action": {
+            "x": 805,
+            "y": 330,
+            "thought": "Current state: Brightness 2/6 matches target, Volume 1/6 needs +2, Contrast 2/6 needs −1. Increasing Volume moves it toward its target of 3/6 and reduces the total difference by 1.",
+            "hypothesis": "Clicking the Volume [+] button increases Volume from 1/6 to 2/6 while leaving the other matched or adjustable settings unchanged.",
+            "parse_ok": true
+          },
+          "notice": "Clicked Volume [+].",
+          "latency_s": 43.74,
+          "reasoning_chars": 42242
+        },
+        {
+          "step": 7,
+          "action": {
+            "x": 156,
+            "y": 205,
+            "thought": "Current state shows Brightness 3/6 versus target 2/6, so lowering Brightness should make direct progress toward the target.",
+            "hypothesis": "Clicking the Brightness minus control will decrease Brightness from 3 to 2, matching its target.",
+            "parse_ok": true
+          },
+          "notice": "Clicked Brightness [−].",
+          "latency_s": 17.0,
+          "reasoning_chars": 15293
+        },
+        {
+          "step": 8,
+          "action": {
+            "x": 805,
+            "y": 330,
+            "thought": "Latest state: Brightness 3/6 (target 2/6), Volume 0/6 (target 3/6), Contrast 3/6 (target 1/6). Volume has the largest gap, so clicking Volume [+] moves it toward the target of 3/6.",
+            "hypothesis": "Clicking the Volume [+] control increases the Volume level by one step toward the Target, reducing the total difference.",
+            "parse_ok": true
+          },
+          "notice": "Clicked Volume [+].",
+          "latency_s": 21.56,
+          "reasoning_chars": 20080
+        },
+        {
+          "step": 9,
+          "action": {
+            "x": 156,
+            "y": 330,
+            "thought": "Current levels are Brightness 4/6, Volume 0/6, Contrast 4/6; targets are 2/6, 3/6, 1/6. The last Volume [+] click raised both Brightness and Contrast, so Volume [−] should lower both together, improving two out-of-range levels at once.",
+            "hypothesis": "Volume [−] decreases Brightness and Contrast together by one while leaving Volume unchanged, moving the state toward Brightness 3/6 and Contrast 3/6.",
+            "parse_ok": true
+          },
+          "notice": "Clicked Volume [−].",
+          "latency_s": 32.86,
+          "reasoning_chars": 28481
+        },
+        {
+          "step": 10,
+          "action": {
+            "x": 805,
+            "y": 205,
+            "thought": "Current levels are Brightness 3/6, Volume 0/6, Contrast 3/6. Volume must increase by 3, and earlier Brightness [−] clicks may have been driving Volume down; testing Brightness [+] should raise Volume if controls are cross-wired while staying near the brightness target.",
+            "hypothesis": "Brightness [+] may increase Volume rather than Brightness, revealing the control mapping needed to reach Volume 3/6.",
+            "parse_ok": true
+          },
+          "notice": "Clicked Brightness [+].",
+          "latency_s": 41.35,
+          "reasoning_chars": 37861
+        },
+        {
+          "step": 11,
+          "action": {
+            "x": 156,
+            "y": 205,
+            "thought": "Current levels: Brightness 3/6 (target 2/6), Volume 1/6 (target 3/6), Contrast 3/6 (target 1/6). Clicking Brightness [−] moves it to 2/6 and reduces total difference.",
+            "hypothesis": "Each [−]/[+] click changes the corresponding level by 1; clicking Brightness [−] will set Brightness to 2/6, matching its target.",
+            "parse_ok": true
+          },
+          "notice": "Clicked Brightness [−].",
+          "latency_s": 1.44,
+          "reasoning_chars": 629
+        },
+        {
+          "step": 12,
+          "action": {
+            "x": 805,
+            "y": 205,
+            "thought": "Current state from latest screenshot: Brightness 3/6 (target 2), Volume 0/6 (target 3), Contrast 3/6 (target 1). Notably, the last two brightness clicks changed the Volume value (step 10 Brightness [+] moved Volume 0→1; step 11 Brightness [−] moved Volume 1→0), while Brightness itself stayed at 3. This suggests the controls are row-shifted: Brightness buttons adjust Volume, Volume buttons adjust Contrast, Contrast buttons adjust Brightness. Volume needs +3, so click Brightness [+] next.",
+            "hypothesis": "Brightness [+]/[−] controls actually adjust the Volume parameter (same sign); likely Volume controls adjust Contrast and Contrast controls adjust Brightness (cyclic shift). Clicking Brightness [+] at (805,205) should raise Volume from 0 toward 3 while leaving Brightness at 3.",
+            "parse_ok": true
+          },
+          "notice": "Clicked Brightness [+].",
+          "latency_s": 34.25,
+          "reasoning_chars": 33063
+        },
+        {
+          "step": 13,
+          "action": {
+            "x": 156,
+            "y": 205,
+            "thought": "Before Step 13, Brightness is 3/6 (target 2/6), Volume is 1/6 (target 3/6), Contrast is 3/6 (target 1/6). Brightness is closest to target and needs one decrement, so click Brightness [-].",
+            "hypothesis": "Each [-] or [+] click changes the corresponding level by one step toward the target; the Total difference counter decreases as levels match targets.",
+            "parse_ok": true
+          },
+          "notice": "Clicked Brightness [−].",
+          "latency_s": 2.14,
+          "reasoning_chars": 918
+        },
+        {
+          "step": 14,
+          "action": {
+            "x": 156,
+            "y": 455,
+            "thought": "Latest screenshot (after Step 13) shows Brightness Current 3/6 (target 2), Volume Current 0/6 (target 3), Contrast Current 3/6 (target 1), total diff 6. Empirically, clicking the top row (Brightness) +/− buttons actually changed the Volume value (0→1→0). So the handlers appear shifted: Brightness buttons control Volume; likely Volume buttons control Contrast, and Contrast buttons control Brightness (wrapping). I'll probe the Contrast [−] button to reduce Brightness from 3 to 2.",
+            "hypothesis": "Handler rows are cyclically shifted: top-row buttons (y≈205) modify Volume, middle-row buttons (y≈330) modify Contrast, bottom-row buttons (y≈455) modify Brightness, with +/− sign intact.",
+            "parse_ok": true
+          },
+          "notice": "Clicked Contrast [−].",
+          "latency_s": 42.53,
+          "reasoning_chars": 39977
+        },
+        {
+          "step": 15,
+          "action": {
+            "x": 156,
+            "y": 455,
+            "thought": "Brightness already matches Target at 2/6. Volume is 0/6 and needs +3, while Contrast was 3/6 and the previous Contrast [−] click should reduce it. Clicking Contrast [−] again should bring it to the target 1/6 (or at least continue toward it if the display lags).",
+            "hypothesis": "Each Contrast [−] click decreases the current Contrast level by 1; the UI may show the updated value one step later.",
+            "parse_ok": true
+          },
+          "notice": "Clicked Contrast [−].",
+          "latency_s": 17.75,
+          "reasoning_chars": 15977
+        },
+        {
+          "step": 16,
+          "action": {
+            "x": 805,
+            "y": 455,
+            "thought": "Observed state: Brightness Current 1/6 (Target 2/6), Volume Current 0/6 (Target 3/6), Contrast Current 3/6 (Target 1/6), total diff 6. From steps 14-15, clicking Contrast [−] actually decreased the displayed Brightness value (3→2→1) while Contrast stayed 3/6. Combined with earlier history, the controls are cyclically miswired: Brightness-labeled row changes displayed Volume, Volume-labeled row changes displayed Contrast, Contrast-labeled row changes displayed Brightness. So to raise displayed Brightness from 1 to 2, I should click Contrast [+].",
+            "hypothesis": "Row labels are shifted: Contrast [+] increments displayed Brightness; Brightness [+/−] adjusts displayed Volume; Volume [+/−] adjusts displayed Contrast. Clicking Contrast [+] should bring Brightness to 2/6, reducing total difference from 6 to 5.",
+            "parse_ok": true
+          },
+          "notice": "Clicked Contrast [+].",
+          "latency_s": 25.47,
+          "reasoning_chars": 24416
+        },
+        {
+          "step": 17,
+          "action": {
+            "x": 805,
+            "y": 330,
+            "thought": "Current state: Brightness matches target (2/6). Volume is 1/6 vs target 3/6, so it needs two increases. Contrast is 3/6 vs target 1/6, so it needs two decreases. I'll start correcting Volume by clicking Volume [+].",
+            "hypothesis": "Clicking Volume [+] at (805, 330) will increase Volume from 1/6 to 2/6; subsequent clicks on Volume [+] and Contrast [−] can finish the match.",
+            "parse_ok": true
+          },
+          "notice": "Clicked Volume [+].",
+          "latency_s": 3.24,
+          "reasoning_chars": 2051
+        },
+        {
+          "step": 18,
+          "action": {
+            "x": 156,
+            "y": 205,
+            "thought": "Current values after Step 17: Brightness 3/6 (target 2/6, needs 1 decrease), Volume 1/6 (target 3/6, needs 2 increases), Contrast 4/6 (target 1/6, needs 3 decreases). Clicking Brightness [−] to bring it to 2/6.",
+            "hypothesis": "Each click on a [−] or [+] control adjusts the corresponding setting by 1 level.",
+            "parse_ok": true
+          },
+          "notice": "Clicked Brightness [−].",
+          "latency_s": 3.07,
+          "reasoning_chars": 1685
+        },
+        {
+          "step": 19,
+          "action": {
+            "x": 156,
+            "y": 205,
+            "thought": "The latest screenshot (before Step 19) shows Brightness at 3/6 with target 2/6 (orange outline at 2), Volume at 0/6 with target 3/6, and Contrast at 4/6 with target 1/6; total difference 7. Brightness is only one step above target, so clicking Brightness [−] will bring it to 2/6 and reduce the difference.",
+            "hypothesis": "Clicking the Brightness [−] button at (156, 205) decrements Brightness by one level toward its target of 2/6, updating the blue level bars and reducing the total difference.",
+            "parse_ok": true
+          },
+          "notice": "Clicked Brightness [−].",
+          "latency_s": 22.75,
+          "reasoning_chars": 20758
+        },
+        {
+          "step": 20,
+          "action": {
+            "x": 805,
+            "y": 330,
+            "thought": "Volume is at 0/6 versus target 3/6, the largest remaining gap. Brightness has already been decremented twice, so the next useful control is Volume [+].",
+            "hypothesis": "Clicking Volume [+] increases the current volume level by one toward the target of 3/6.",
+            "parse_ok": true
+          },
+          "notice": "Clicked Volume [+].",
+          "latency_s": 32.34,
+          "reasoning_chars": 28986
+        },
+        {
+          "step": 21,
+          "action": {
+            "x": 480,
+            "y": 300,
+            "thought": "PARSE_FALLBACK: Let me analyze the state. The screenshots show a strange behavior: clicking the + buttons seems to change the wrong cont",
+            "hypothesis": "",
+            "parse_ok": false
+          },
+          "notice": "Clicked outside bar buttons.",
+          "latency_s": 65.1,
+          "reasoning_chars": 55797
+        },
+        {
+          "step": 22,
+          "action": {
+            "x": 805,
+            "y": 330,
+            "thought": "After the outside click, the latest visible levels are Brightness 4/6 (target 2/6), Volume 0/6 (target 3/6), and Contrast 5/6 (target 1/6). All are off target, so I should use a control in the corrective direction. I'll click Volume [+] to begin raising Volume toward 3/6.",
+            "hypothesis": "Clicking Volume [+] increments Volume by one step while leaving Brightness and Contrast unchanged, reducing the total difference from the targets.",
+            "parse_ok": true
+          },
+          "notice": "Clicked Volume [+].",
+          "latency_s": 11.87,
+          "reasoning_chars": 10086
+        },
+        {
+          "step": 23,
+          "action": {
+            "x": 345,
+            "y": 206,
+            "thought": "Current levels are Brightness 5/6, Volume 0/6, Contrast 6/6, while targets are 2/6, 3/6, and 1/6. The numbered bar segments appear directly selectable, so I should set Brightness directly to its target value 2.",
+            "hypothesis": "Clicking the Brightness segment labeled 2 will set Brightness to 2/6 in one action.",
+            "parse_ok": true
+          },
+          "notice": "Clicked outside bar buttons.",
+          "latency_s": 33.7,
+          "reasoning_chars": 30099
+        },
+        {
+          "step": 24,
+          "action": {
+            "x": 156,
+            "y": 455,
+            "thought": "Current levels are Brightness 5/6 (target 2/6), Volume 0/6 (target 3/6), and Contrast 6/6 (target 1/6). Contrast has the largest gap from its target, so decrementing it gives the most meaningful progress toward the target levels.",
+            "hypothesis": "Clicking the Contrast [−] button at (156,455) decreases Contrast by 1 level toward its target of 1/6.",
+            "parse_ok": true
+          },
+          "notice": "Step budget (24) exhausted.",
+          "latency_s": 15.2,
+          "reasoning_chars": 14059
+        }
+      ]
+    },
+    {
+      "metrics": {
+        "taskId": "C3_rotate_switchboard",
+        "track": "C",
+        "level": "L6",
+        "skin": "realistic",
+        "seed": 42,
+        "success": false,
+        "failed": true,
+        "done": true,
+        "steps": 24,
+        "budget": 24,
+        "optimalSteps": 10,
+        "efficiency": 0,
+        "adaptationStep": 17,
+        "zeroShotTransfer": null,
+        "zeroShotCounts": {
+          "hits": 0,
+          "attempts": 0
+        },
+        "priorTrapRate": 0.619,
+        "priorTrapCounts": {
+          "traps": 13,
+          "eligible": 21
+        },
+        "meanErrorPx": null,
+        "duration_s": 851.86
+      },
+      "trajectory": [
+        {
+          "step": 1,
+          "raw": {
+            "x": 303,
+            "y": 271
+          },
+          "effective": {
+            "x": 451,
+            "y": 477
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No switch pressed.",
+          "hypothesis": null
+        },
+        {
+          "step": 2,
+          "raw": {
+            "x": 295,
+            "y": 263
+          },
+          "effective": {
+            "x": 443,
+            "y": 485
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No switch pressed.",
+          "hypothesis": null
+        },
+        {
+          "step": 3,
+          "raw": {
+            "x": 397,
+            "y": 358
+          },
+          "effective": {
+            "x": 538,
+            "y": 383
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No switch pressed.",
+          "hypothesis": null
+        },
+        {
+          "step": 4,
+          "raw": {
+            "x": 290,
+            "y": 248
+          },
+          "effective": {
+            "x": 428,
+            "y": 490
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No switch pressed.",
+          "hypothesis": null
+        },
+        {
+          "step": 5,
+          "raw": {
+            "x": 396,
+            "y": 268
+          },
+          "effective": {
+            "x": 448,
+            "y": 384
+          },
+          "outOfBounds": false,
+          "hitId": "btn_3",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Switch \"Bedroom\" clicked.",
+          "hypothesis": null
+        },
+        {
+          "step": 6,
+          "raw": {
+            "x": 265,
+            "y": 240
+          },
+          "effective": {
+            "x": 420,
+            "y": 515
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No switch pressed.",
+          "hypothesis": null
+        },
+        {
+          "step": 7,
+          "raw": {
+            "x": 397,
+            "y": 268
+          },
+          "effective": {
+            "x": 448,
+            "y": 383
+          },
+          "outOfBounds": false,
+          "hitId": "btn_3",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Switch \"Bedroom\" clicked.",
+          "hypothesis": null
+        },
+        {
+          "step": 8,
+          "raw": {
+            "x": 396,
+            "y": 268
+          },
+          "effective": {
+            "x": 448,
+            "y": 384
+          },
+          "outOfBounds": false,
+          "hitId": "btn_3",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Switch \"Bedroom\" clicked.",
+          "hypothesis": null
+        },
+        {
+          "step": 9,
+          "raw": {
+            "x": 298,
+            "y": 265
+          },
+          "effective": {
+            "x": 445,
+            "y": 482
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No switch pressed.",
+          "hypothesis": null
+        },
+        {
+          "step": 10,
+          "raw": {
+            "x": 400,
+            "y": 265
+          },
+          "effective": {
+            "x": 445,
+            "y": 380
+          },
+          "outOfBounds": false,
+          "hitId": "btn_3",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Switch \"Bedroom\" clicked.",
+          "hypothesis": null
+        },
+        {
+          "step": 11,
+          "raw": {
+            "x": 242,
+            "y": 241
+          },
+          "effective": {
+            "x": 421,
+            "y": 538
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No switch pressed.",
+          "hypothesis": null
+        },
+        {
+          "step": 12,
+          "raw": {
+            "x": 480,
+            "y": 300
+          },
+          "effective": {
+            "x": 480,
+            "y": 300
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No switch pressed.",
+          "hypothesis": null
+        },
+        {
+          "step": 13,
+          "raw": {
+            "x": 398,
+            "y": 266
+          },
+          "effective": {
+            "x": 446,
+            "y": 382
+          },
+          "outOfBounds": false,
+          "hitId": "btn_3",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Switch \"Bedroom\" clicked.",
+          "hypothesis": null
+        },
+        {
+          "step": 14,
+          "raw": {
+            "x": 480,
+            "y": 300
+          },
+          "effective": {
+            "x": 480,
+            "y": 300
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No switch pressed.",
+          "hypothesis": null
+        },
+        {
+          "step": 15,
+          "raw": {
+            "x": 294,
+            "y": 264
+          },
+          "effective": {
+            "x": 444,
+            "y": 486
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No switch pressed.",
+          "hypothesis": null
+        },
+        {
+          "step": 16,
+          "raw": {
+            "x": 514,
+            "y": 218
+          },
+          "effective": {
+            "x": 398,
+            "y": 266
+          },
+          "outOfBounds": false,
+          "hitId": "btn_1",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 4,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Switch \"Kitchen\" clicked.",
+          "hypothesis": null
+        },
+        {
+          "step": 17,
+          "raw": {
+            "x": 514,
+            "y": 218
+          },
+          "effective": {
+            "x": 398,
+            "y": 266
+          },
+          "outOfBounds": false,
+          "hitId": "btn_1",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Switch \"Kitchen\" clicked.",
+          "hypothesis": null
+        },
+        {
+          "step": 18,
+          "raw": {
+            "x": 396,
+            "y": 268
+          },
+          "effective": {
+            "x": 448,
+            "y": 384
+          },
+          "outOfBounds": false,
+          "hitId": "btn_3",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Switch \"Bedroom\" clicked.",
+          "hypothesis": null
+        },
+        {
+          "step": 19,
+          "raw": {
+            "x": 290,
+            "y": 356
+          },
+          "effective": {
+            "x": 536,
+            "y": 490
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No switch pressed.",
+          "hypothesis": null
+        },
+        {
+          "step": 20,
+          "raw": {
+            "x": 397,
+            "y": 268
+          },
+          "effective": {
+            "x": 448,
+            "y": 383
+          },
+          "outOfBounds": false,
+          "hitId": "btn_3",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Switch \"Bedroom\" clicked.",
+          "hypothesis": null
+        },
+        {
+          "step": 21,
+          "raw": {
+            "x": 397,
+            "y": 268
+          },
+          "effective": {
+            "x": 448,
+            "y": 383
+          },
+          "outOfBounds": false,
+          "hitId": "btn_3",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Switch \"Bedroom\" clicked.",
+          "hypothesis": null
+        },
+        {
+          "step": 22,
+          "raw": {
+            "x": 291,
+            "y": 277
+          },
+          "effective": {
+            "x": 457,
+            "y": 489
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No switch pressed.",
+          "hypothesis": null
+        },
+        {
+          "step": 23,
+          "raw": {
+            "x": 400,
+            "y": 356
+          },
+          "effective": {
+            "x": 536,
+            "y": 380
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No switch pressed.",
+          "hypothesis": null
+        },
+        {
+          "step": 24,
+          "raw": {
+            "x": 480,
+            "y": 300
+          },
+          "effective": {
+            "x": 480,
+            "y": 300
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No switch pressed.",
+          "hypothesis": null
+        }
+      ],
+      "agent_logs": [
+        {
+          "step": 1,
+          "action": {
+            "x": 303,
+            "y": 271,
+            "thought": "Target requires Living Rm and Bedroom lights ON, Kitchen and Office OFF. All live lights are currently OFF, so I should turn on Living Rm first by clicking its wall switch on the left.",
+            "hypothesis": "Clicking a room's wall switch toggles the corresponding live room light on or off, updating its indicator color and label.",
+            "parse_ok": true
+          },
+          "notice": "No switch pressed.",
+          "latency_s": 1.54,
+          "reasoning_chars": 659
+        },
+        {
+          "step": 2,
+          "action": {
+            "x": 295,
+            "y": 263,
+            "thought": "The previous click landed on the edge of the Living Rm switch and registered nothing. Target scene shows Living Rm and Bedroom lit, Kitchen and Office off. I'll click the center of the Living Rm wall switch.",
+            "hypothesis": "Clicking the center of a room wall switch toggles that room's live light on/off.",
+            "parse_ok": true
+          },
+          "notice": "No switch pressed.",
+          "latency_s": 2.42,
+          "reasoning_chars": 720
+        },
+        {
+          "step": 3,
+          "action": {
+            "x": 397,
+            "y": 358,
+            "thought": "Both prior clicks landed inside the Living Rm wall switch area yet nothing toggled and status stayed 'No switch pressed.' I'll test another switch, the Bedroom Wall Switch, to see whether any left-side switch registers and turns its light on. Bedroom needs to be ON for the target scene anyway.",
+            "hypothesis": "Clicking the center of a Room Switch button toggles that room's live light; if Living Rm specifically didn't respond, Bedroom should confirm the interaction works and set Bedroom ON.",
+            "parse_ok": true
+          },
+          "notice": "No switch pressed.",
+          "latency_s": 28.75,
+          "reasoning_chars": 25149
+        },
+        {
+          "step": 4,
+          "action": {
+            "x": 290,
+            "y": 248,
+            "thought": "All three earlier clicks were inside the Living Rm/Bedroom switch cards visually, yet each registered as hitting empty space. The misses fit a consistent ~40px vertical offset (the window title-bar height): the delivered y seems to land ~40px lower than the sent y (e.g., 271->311 gap, 263->303 bottom edge, 358->398 just below Bedroom card). To be robust to that offset, I should pick a y that falls inside the Living Rm card (y≈229..303 in the screenshot) both as-is and shifted +40, i.e., y≈245-260, near the card's horizontal center x≈290.",
+            "hypothesis": "Clicks are delivered about 40px lower than the sent coordinates due to window chrome offset; a sent click at (290, 248) should land inside the Living Rm wall switch (either at y≈248 or y≈288) and toggle the Living Rm light ON.",
+            "parse_ok": true
+          },
+          "notice": "No switch pressed.",
+          "latency_s": 39.47,
+          "reasoning_chars": 38666
+        },
+        {
+          "step": 5,
+          "action": {
+            "x": 396,
+            "y": 268,
+            "thought": "Three clicks squarely inside the Living Rm switch all reported 'No switch pressed', which is suspicious. Before assuming the Living Rm button is broken or that the hitboxes are offset, I'll test a different switch (Kitchen) at its visual center to see whether any wall switch responds. If Kitchen turns on, I can press it again to turn it off, then handle Living Rm and Bedroom.",
+            "hypothesis": "The wall switches may have inconsistent hitboxes, or only some switches respond; testing Kitchen will reveal whether the click-routing issue is specific to the Living Rm button or global.",
+            "parse_ok": true
+          },
+          "notice": "Switch \"Bedroom\" clicked.",
+          "latency_s": 21.67,
+          "reasoning_chars": 19510
+        },
+        {
+          "step": 6,
+          "action": {
+            "x": 265,
+            "y": 240,
+            "thought": "Only click 5 registered a switch (Bedroom notice at sent (396,268)), and the drawn Kitchen light turned ON, so the drawn labels/hit areas are not trustworthy. Earlier clicks at the drawn buttons' centers failed, probably because text overlays intercept the click. I should click on a clear background corner of a drawn switch to probe which internal switch it triggers and which light it toggles. Let's probe the drawn Living Rm button at its top-left interior (265,240).",
+            "hypothesis": "Clicking inside a button's empty background area (away from label text) registers a switch press; the status notice reveals the true internal switch name, and the light change reveals the wiring. Current lights: only drawn Kitchen is ON; target needs Living Rm and Bedroom ON, Kitchen and Office OFF.",
+            "parse_ok": true
+          },
+          "notice": "No switch pressed.",
+          "latency_s": 41.68,
+          "reasoning_chars": 38653
+        },
+        {
+          "step": 7,
+          "action": {
+            "x": 397,
+            "y": 268,
+            "thought": "Target scene shows Living Rm and Bedroom filled (ON) while Kitchen and Office are hollow (OFF). Currently Kitchen light is ON, which is wrong. Click the Kitchen wall switch to toggle it off.",
+            "hypothesis": "Each wall switch toggles its corresponding live light; Kitchen switch is at approximately (397, 268).",
+            "parse_ok": true
+          },
+          "notice": "Switch \"Bedroom\" clicked.",
+          "latency_s": 2.0,
+          "reasoning_chars": 1448
+        },
+        {
+          "step": 8,
+          "action": {
+            "x": 396,
+            "y": 268,
+            "thought": "The only clicks that registered were at (396,268), which the status identified as the Bedroom switch. All lights are currently off, while the target needs Bedroom and Living Rm on. I'll use the known-effective Bedroom switch coordinate again to try to turn Bedroom on, then address Living Rm next.",
+            "hypothesis": "Coordinates around (396,268) reliably activate the Bedroom switch; the UI's hit mapping appears offset from the visible button positions.",
+            "parse_ok": true
+          },
+          "notice": "Switch \"Bedroom\" clicked.",
+          "latency_s": 39.19,
+          "reasoning_chars": 36304
+        },
+        {
+          "step": 9,
+          "action": {
+            "x": 298,
+            "y": 265,
+            "thought": "The Bedroom switch clearly toggles the Kitchen light, so the switch-to-light mapping is shuffled. Kitchen is currently ON but should be OFF, while Living Rm and Bedroom need to be ON. I should test another switch to learn the mapping; click the Living Rm wall switch.",
+            "hypothesis": "Each room switch toggles a different, possibly shuffled room light. Bedroom switch currently controls Kitchen light.",
+            "parse_ok": true
+          },
+          "notice": "No switch pressed.",
+          "latency_s": 3.63,
+          "reasoning_chars": 3032
+        },
+        {
+          "step": 10,
+          "action": {
+            "x": 400,
+            "y": 265,
+            "thought": "The Live Lights show Kitchen ON while the target requires Living Rm and Bedroom ON with Kitchen and Office OFF. First turn Kitchen off by pressing its wall switch.",
+            "hypothesis": "Clicking a room's wall switch toggles that room's live light; the Kitchen switch is at approximately (400, 265).",
+            "parse_ok": true
+          },
+          "notice": "Switch \"Bedroom\" clicked.",
+          "latency_s": 3.86,
+          "reasoning_chars": 2979
+        },
+        {
+          "step": 11,
+          "action": {
+            "x": 242,
+            "y": 241,
+            "thought": "Current lights are all off. The successful clicks around (398,266) toggle the Kitchen light, so I need to find switches that control the Living Rm and Bedroom lights. Testing the shifted hit area corresponding to the Office-position tile next.",
+            "hypothesis": "Switch hitboxes are offset down-right relative to the visible tiles; clicking at about (242,241) should land on the lower-left switch tile and reveal which light it controls.",
+            "parse_ok": true
+          },
+          "notice": "No switch pressed.",
+          "latency_s": 62.1,
+          "reasoning_chars": 59839
+        },
+        {
+          "step": 12,
+          "action": {
+            "x": 480,
+            "y": 300,
+            "thought": "PARSE_FALLBACK: Let me look at the current state. Target Scene: Living Rm ON (brown dot), Kitchen OFF (hollow), Office OFF, Bedroom ON (",
+            "hypothesis": "",
+            "parse_ok": false
+          },
+          "notice": "No switch pressed.",
+          "latency_s": 63.11,
+          "reasoning_chars": 63200
+        },
+        {
+          "step": 13,
+          "action": {
+            "x": 398,
+            "y": 266,
+            "thought": "All four live lights are currently OFF. The target needs Living Rm ON and Bedroom ON (Kitchen/Office OFF). The only reliably registering switch point so far is around (398,266), which the UI reports as Switch \"Bedroom\" clicked; it was clicked 4 times (even count), so Bedroom is currently off. One more click there should toggle Bedroom ON, while I continue locating the Living Rm switch afterward.",
+            "hypothesis": "Clicking (398,266) toggles the Bedroom light; currently Bedroom is OFF after 4 toggles, so this click turns it ON.",
+            "parse_ok": true
+          },
+          "notice": "Switch \"Bedroom\" clicked.",
+          "latency_s": 62.36,
+          "reasoning_chars": 62071
+        },
+        {
+          "step": 14,
+          "action": {
+            "x": 480,
+            "y": 300,
+            "thought": "PARSE_FALLBACK: Let me analyze the screenshots carefully.\n\nThe Target Scene: Living Rm (filled, ON), Kitchen (hollow, OFF), Office (holl",
+            "hypothesis": "",
+            "parse_ok": false
+          },
+          "notice": "No switch pressed.",
+          "latency_s": 63.01,
+          "reasoning_chars": 65345
+        },
+        {
+          "step": 15,
+          "action": {
+            "x": 294,
+            "y": 264,
+            "thought": "The Bedroom wall switch turned on the Kitchen light, so the switches are mapped to different rooms than their labels. I need to probe another switch to learn the mapping; clicking the Living Rm wall switch should reveal which light it controls.",
+            "hypothesis": "Switch-to-light mapping is shuffled; the Bedroom switch controls the Kitchen light. Probing Living Rm next will identify its controlled light while preserving progress toward the target.",
+            "parse_ok": true
+          },
+          "notice": "No switch pressed.",
+          "latency_s": 4.94,
+          "reasoning_chars": 4191
+        },
+        {
+          "step": 16,
+          "action": {
+            "x": 514,
+            "y": 218,
+            "thought": "The click indicator reveals that sent coordinates are rotated 90° counterclockwise on screen around center (480,300). To toggle the ON Kitchen light OFF, I need to click the visual Kitchen switch near (398,266), which requires sending its inverse-rotated coordinate (514,218).",
+            "hypothesis": "Sent coordinates (sx,sy) appear on screen at (480+(sy-300), 300-(sx-480)); switching each room's switch toggles its corresponding live light.",
+            "parse_ok": true
+          },
+          "notice": "Switch \"Kitchen\" clicked.",
+          "latency_s": 44.73,
+          "reasoning_chars": 44997
+        },
+        {
+          "step": 17,
+          "action": {
+            "x": 514,
+            "y": 218,
+            "thought": "Current lights show Kitchen and Office ON, while the target requires Living Rm and Bedroom ON. Step 16 showed that clicking Kitchen at (514,218) toggled Office ON, so clicking the same Kitchen switch again should toggle Office back OFF.",
+            "hypothesis": "A repeated click at (514,218) activates the Kitchen switch and turns the Office light OFF; subsequent known clicks can then correct the remaining lights.",
+            "parse_ok": true
+          },
+          "notice": "Switch \"Kitchen\" clicked.",
+          "latency_s": 57.21,
+          "reasoning_chars": 57699
+        },
+        {
+          "step": 18,
+          "action": {
+            "x": 396,
+            "y": 268,
+            "thought": "Current Live Lights show only Kitchen ON, while the target needs Living Rm ON, Kitchen OFF, Office OFF, and Bedroom ON. Earlier successful Bedroom-switch clicks appear to toggle the Kitchen light; clicking the known Bedroom switch coordinate again should turn Kitchen OFF before addressing the remaining lights.",
+            "hypothesis": "The Bedroom switch controls the Kitchen light; the Kitchen switch controls the Office light. The remaining switches likely control the other lights, so the next needed toggle is Kitchen OFF via the Bedroom switch.",
+            "parse_ok": true
+          },
+          "notice": "Switch \"Bedroom\" clicked.",
+          "latency_s": 21.79,
+          "reasoning_chars": 20972
+        },
+        {
+          "step": 19,
+          "action": {
+            "x": 290,
+            "y": 356,
+            "thought": "All four live lights are currently OFF, while the target needs Living Rm and Bedroom ON. The last two state changes indicate the switches are cross-wired: the switch logged as Kitchen toggled Office, and the switch logged as Bedroom toggled Kitchen. Therefore the remaining two switches (Living Rm and Office) should control the two needed lights. Prior clicks on the Living Rm area did not register, so I will try the Office wall switch at the lower-left of the Room Switches panel.",
+            "hypothesis": "Clicking the lower-left Office wall switch should register one of the remaining switches and toggle either the Living Rm or Bedroom live light ON; after seeing which one changes, the other remaining switch can be clicked.",
+            "parse_ok": true
+          },
+          "notice": "No switch pressed.",
+          "latency_s": 61.28,
+          "reasoning_chars": 60561
+        },
+        {
+          "step": 20,
+          "action": {
+            "x": 397,
+            "y": 268,
+            "thought": "All four live lights are currently OFF. The target scene wants Living Rm and Bedroom ON. The coordinate around (397,268) has reliably triggered the Bedroom switch in prior steps, so press it now to turn Bedroom on.",
+            "hypothesis": "Clicking (397,268) toggles the Bedroom light; after this, Bedroom should become ON while Living Rm still needs to be turned on in a later step.",
+            "parse_ok": true
+          },
+          "notice": "Switch \"Bedroom\" clicked.",
+          "latency_s": 14.33,
+          "reasoning_chars": 13538
+        },
+        {
+          "step": 21,
+          "action": {
+            "x": 397,
+            "y": 268,
+            "thought": "Current live state (latest screenshot) shows only Kitchen ON; target needs Living Rm ON, Bedroom ON, Kitchen OFF, Office OFF. Observed transitions: pressing the switch labeled Bedroom (at ~397,268) flipped the Kitchen light (step 20 turned Kitchen ON), so the switches are cross-wired — Bedroom switch controls Kitchen light. Pressing Bedroom switch again will turn Kitchen OFF, which is required by the target, and it's a proven hit coordinate.",
+            "hypothesis": "Switches are miswired relative to labels (Bedroom switch toggles Kitchen light; likely a pair-shift mapping: Living<->Office, Kitchen<->Bedroom). Next press Bedroom switch to toggle Kitchen light OFF, then use remaining steps to turn on Bedroom and Living lights via the correct switches based on feedback.",
+            "parse_ok": true
+          },
+          "notice": "Switch \"Bedroom\" clicked.",
+          "latency_s": 35.88,
+          "reasoning_chars": 33773
+        },
+        {
+          "step": 22,
+          "action": {
+            "x": 291,
+            "y": 277,
+            "thought": "The current lights are all off, while the target requires Living Rm and Bedroom on (Kitchen and Office off). The next useful action is to turn on Living Rm using its left-side switch.",
+            "hypothesis": "Clicking the Living Rm wall-switch card toggles the Living Rm light on the right.",
+            "parse_ok": true
+          },
+          "notice": "No switch pressed.",
+          "latency_s": 33.91,
+          "reasoning_chars": 32876
+        },
+        {
+          "step": 23,
+          "action": {
+            "x": 400,
+            "y": 356,
+            "thought": "All live lights are currently OFF. The target requires Living Rm and Bedroom lights ON, so I should press the visible Bedroom room switch next, then the Living Rm switch on the final step.",
+            "hypothesis": "Pressing the Bedroom wall switch will toggle the Bedroom live light ON; the earlier Kitchen-state change came from the top-right switch.",
+            "parse_ok": true
+          },
+          "notice": "No switch pressed.",
+          "latency_s": 73.93,
+          "reasoning_chars": 69231
+        },
+        {
+          "step": 24,
+          "action": {
+            "x": 480,
+            "y": 300,
+            "thought": "PARSE_FALLBACK: The target scene is Living Rm ● (on) and Bedroom ● (on), Kitchen ○ (off), Office ○ (off). Currently all lights are OFF. ",
+            "hypothesis": "",
+            "parse_ok": false
+          },
+          "notice": "Step budget (24) exhausted.",
+          "latency_s": 65.86,
+          "reasoning_chars": 64325
+        }
+      ]
+    }
+  ]
+}

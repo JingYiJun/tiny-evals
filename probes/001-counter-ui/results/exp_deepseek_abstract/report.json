@@ -1,0 +1,2493 @@
+{
+  "summary": {
+    "agent": "vlm",
+    "model": "deepseek-flash",
+    "feedback": "ripple",
+    "overall": {
+      "episodes": 6,
+      "SR": 0.8333,
+      "Eff": 0.6385,
+      "PTR": 0.2217,
+      "ZST": 0.2667,
+      "avg_steps": 10.5
+    },
+    "by_skin": {
+      "abstract": {
+        "episodes": 6,
+        "SR": 0.8333,
+        "Eff": 0.6385,
+        "PTR": 0.2217,
+        "ZST": 0.2667,
+        "avg_steps": 10.5
+      }
+    }
+  },
+  "episodes": [
+    {
+      "metrics": {
+        "taskId": "A1_const_offset",
+        "track": "A",
+        "level": "L1",
+        "skin": "abstract",
+        "seed": 42,
+        "success": true,
+        "failed": false,
+        "done": true,
+        "steps": 12,
+        "budget": 16,
+        "optimalSteps": 5,
+        "efficiency": 0.4167,
+        "adaptationStep": 2,
+        "zeroShotTransfer": 0,
+        "zeroShotCounts": {
+          "hits": 0,
+          "attempts": 3
+        },
+        "priorTrapRate": 0.3636,
+        "priorTrapCounts": {
+          "traps": 4,
+          "eligible": 11
+        },
+        "meanErrorPx": 154.98,
+        "duration_s": 79.19
+      },
+      "trajectory": [
+        {
+          "step": 1,
+          "raw": {
+            "x": 683,
+            "y": 437
+          },
+          "effective": {
+            "x": 843,
+            "y": 522
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 181.6,
+          "stateDistance": 4,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Missed target by 182px.",
+          "hypothesis": null
+        },
+        {
+          "step": 2,
+          "raw": {
+            "x": 553,
+            "y": 366
+          },
+          "effective": {
+            "x": 713,
+            "y": 451
+          },
+          "outOfBounds": false,
+          "hitId": "target_1",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": 33.62,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Target 1/4 HIT! (err 34px)",
+          "hypothesis": null
+        },
+        {
+          "step": 3,
+          "raw": {
+            "x": 852,
+            "y": 258
+          },
+          "effective": {
+            "x": 1012,
+            "y": 343
+          },
+          "outOfBounds": true,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 184.3,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": true,
+          "zstSuccess": false,
+          "notice": "Missed target by 184px.",
+          "hypothesis": null
+        },
+        {
+          "step": 4,
+          "raw": {
+            "x": 692,
+            "y": 175
+          },
+          "effective": {
+            "x": 852,
+            "y": 260
+          },
+          "outOfBounds": false,
+          "hitId": "target_2",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": 4.24,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Target 2/4 HIT! (err 4px)",
+          "hypothesis": null
+        },
+        {
+          "step": 5,
+          "raw": {
+            "x": 325,
+            "y": 368
+          },
+          "effective": {
+            "x": 485,
+            "y": 453
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 179.36,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": true,
+          "zstSuccess": false,
+          "notice": "Missed target by 179px.",
+          "hypothesis": null
+        },
+        {
+          "step": 6,
+          "raw": {
+            "x": 485,
+            "y": 453
+          },
+          "effective": {
+            "x": 645,
+            "y": 538
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 360.53,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Missed target by 361px.",
+          "hypothesis": null
+        },
+        {
+          "step": 7,
+          "raw": {
+            "x": 324,
+            "y": 368
+          },
+          "effective": {
+            "x": 484,
+            "y": 453
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 178.47,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Missed target by 178px.",
+          "hypothesis": null
+        },
+        {
+          "step": 8,
+          "raw": {
+            "x": 480,
+            "y": 300
+          },
+          "effective": {
+            "x": 640,
+            "y": 385
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 314.36,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Missed target by 314px.",
+          "hypothesis": null
+        },
+        {
+          "step": 9,
+          "raw": {
+            "x": 166,
+            "y": 283
+          },
+          "effective": {
+            "x": 326,
+            "y": 368
+          },
+          "outOfBounds": false,
+          "hitId": "target_3",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": 2,
+          "stateDistance": 1,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Target 3/4 HIT! (err 2px)",
+          "hypothesis": null
+        },
+        {
+          "step": 10,
+          "raw": {
+            "x": 492,
+            "y": 202
+          },
+          "effective": {
+            "x": 652,
+            "y": 287
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 183.37,
+          "stateDistance": 1,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": true,
+          "zstSuccess": false,
+          "notice": "Missed target by 183px.",
+          "hypothesis": null
+        },
+        {
+          "step": 11,
+          "raw": {
+            "x": 480,
+            "y": 300
+          },
+          "effective": {
+            "x": 640,
+            "y": 385
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 236.48,
+          "stateDistance": 1,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Missed target by 236px.",
+          "hypothesis": null
+        },
+        {
+          "step": 12,
+          "raw": {
+            "x": 328,
+            "y": 117
+          },
+          "effective": {
+            "x": 488,
+            "y": 202
+          },
+          "outOfBounds": false,
+          "hitId": "target_4",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": 1.41,
+          "stateDistance": 0,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "All 4 targets cleared!",
+          "hypothesis": null
+        }
+      ],
+      "agent_logs": [
+        {
+          "step": 1,
+          "action": {
+            "x": 683,
+            "y": 437,
+            "thought": "There is one glowing golden ring target labeled T1 centered around (683, 437). I will click its center.",
+            "hypothesis": "Clicking the active glowing ring clears it and increments the target counter.",
+            "parse_ok": true
+          },
+          "notice": "Missed target by 182px.",
+          "latency_s": 0.63,
+          "reasoning_chars": 51
+        },
+        {
+          "step": 2,
+          "action": {
+            "x": 553,
+            "y": 366,
+            "thought": "My click at (683,437) registered at (843,522), meaning the harness scaled my coordinates by roughly sx=1.234, sy=1.195. To hit the target centered at displayed (683,437), I should send inverse-mapped coordinates: x=683/1.234≈553, y=437/1.195≈366.",
+            "hypothesis": "Injected clicks are scaled by ~1.23x horizontally and ~1.19x vertically, so sending (553,366) should land on the glowing target T1 at (683,437).",
+            "parse_ok": true
+          },
+          "notice": "Target 1/4 HIT! (err 34px)",
+          "latency_s": 6.72,
+          "reasoning_chars": 5077
+        },
+        {
+          "step": 3,
+          "action": {
+            "x": 852,
+            "y": 258,
+            "thought": "The first target is cleared (1/4). The next glowing target T2 is at approximately (852, 258).",
+            "hypothesis": "Clicking the center of the glowing yellow ring T2 will hit target 2 of 4.",
+            "parse_ok": true
+          },
+          "notice": "Missed target by 184px.",
+          "latency_s": 0.69,
+          "reasoning_chars": 120
+        },
+        {
+          "step": 4,
+          "action": {
+            "x": 692,
+            "y": 175,
+            "thought": "The game registers clicks with a constant offset of (+160, +85) from my sent coordinates (verified: 553,366 -> f2 713,451; 852,258 -> f3 1012,343). The glowing target ring is centered at about (852,260) in the screenshot. To register a hit there, I must send (852-160, 260-85) = (692,175).",
+            "hypothesis": "Sent click (x,y) is registered at (x+160, y+85); the yellow ring at screen (852,260) will be hit if I send (692,175).",
+            "parse_ok": true
+          },
+          "notice": "Target 2/4 HIT! (err 4px)",
+          "latency_s": 12.92,
+          "reasoning_chars": 10735
+        },
+        {
+          "step": 5,
+          "action": {
+            "x": 325,
+            "y": 368,
+            "thought": "The active glowing yellow target T3 is centered around (325, 368) on the grid, with label 'T3' beneath it. The cyan target T4 at (852,260) is inactive. I should click the center of the glowing yellow ring.",
+            "hypothesis": "Clicking the center of the glowing yellow ring will register a hit on target 3/4.",
+            "parse_ok": true
+          },
+          "notice": "Missed target by 179px.",
+          "latency_s": 0.97,
+          "reasoning_chars": 216
+        },
+        {
+          "step": 6,
+          "action": {
+            "x": 485,
+            "y": 453,
+            "thought": "The active target ring is the cyan-highlighted target labeled #5 (485,453), while the yellow glow at (325,368) was the missed one. Click the cyan ring center.",
+            "hypothesis": "Clicking within the cyan target ring at (485,453) will register a hit toward clearing the 4 targets.",
+            "parse_ok": true
+          },
+          "notice": "Missed target by 361px.",
+          "latency_s": 1.7,
+          "reasoning_chars": 695
+        },
+        {
+          "step": 7,
+          "action": {
+            "x": 324,
+            "y": 368,
+            "thought": "The glowing yellow target ring sits near the grid intersection of x≈324, y≈368. The cyan circle is just the click marker from the last miss, which moved to (645,538). I should click the center of the yellow glowing target.",
+            "hypothesis": "Clicking the yellow glowing ring's center at (324, 368) should register a hit on target 3/4.",
+            "parse_ok": true
+          },
+          "notice": "Missed target by 178px.",
+          "latency_s": 1.32,
+          "reasoning_chars": 398
+        },
+        {
+          "step": 8,
+          "action": {
+            "x": 480,
+            "y": 300,
+            "thought": "PARSE_FALLBACK: The active glowing target ring is the yellow circle centered around (324, 369). Previous clicks at (325, 368) and (324, ",
+            "hypothesis": "",
+            "parse_ok": false
+          },
+          "notice": "Missed target by 314px.",
+          "latency_s": 15.33,
+          "reasoning_chars": 14713
+        },
+        {
+          "step": 9,
+          "action": {
+            "x": 166,
+            "y": 283,
+            "thought": "The glowing yellow ring (next uncleared target) is at about (326, 368). Comparing my sent clicks with the blue ripple coordinates (r7, r8) and the miss distances reveals a consistent offset: the registered click point is my sent coordinate plus (+160, +85). E.g., sent (480,300) registered at (640,385), which is 314px from (326,368) — matching the reported miss. Step 4's sent (692,175) registered at (852,260), landing 4px from the target at (852,258), confirming the offset. Therefore to hit the ring at (326,368) I must send (326-160, 368-85) = (166, 283).",
+            "hypothesis": "Registered click position = sent coordinates + (160, 85); the active target ring is stationary at (326, 368), so sending (166, 283) should register a direct hit.",
+            "parse_ok": true
+          },
+          "notice": "Target 3/4 HIT! (err 2px)",
+          "latency_s": 14.02,
+          "reasoning_chars": 11818
+        },
+        {
+          "step": 10,
+          "action": {
+            "x": 492,
+            "y": 202,
+            "thought": "The active glowing target T4 is centered near (492, 202) in the latest screenshot.",
+            "hypothesis": "Clicking the center of the glowing yellow target T4 will register the final 4/4 hit.",
+            "parse_ok": true
+          },
+          "notice": "Missed target by 183px.",
+          "latency_s": 0.79,
+          "reasoning_chars": 56
+        },
+        {
+          "step": 11,
+          "action": {
+            "x": 480,
+            "y": 300,
+            "thought": "PARSE_FALLBACK: We need click glowing target T4 at approximately (490, 203). Step 10 clicked (492,202) and missed by 183px?! Hmm interes",
+            "hypothesis": "",
+            "parse_ok": false
+          },
+          "notice": "Missed target by 236px.",
+          "latency_s": 16.69,
+          "reasoning_chars": 15261
+        },
+        {
+          "step": 12,
+          "action": {
+            "x": 328,
+            "y": 117,
+            "thought": "Clicks appear offset by about (+160, +85) from the sent coordinates. The active amber target T4 is centered near (488, 202) in the screenshot, so I should send approximately (488-160, 202-85) = (328, 117).",
+            "hypothesis": "Sending (328, 117) will register at the actual screen point near (488, 202), hitting the active T4 target.",
+            "parse_ok": true
+          },
+          "notice": "Goal achieved! Task completed.",
+          "latency_s": 5.73,
+          "reasoning_chars": 4393
+        }
+      ]
+    },
+    {
+      "metrics": {
+        "taskId": "A2_mirror_x",
+        "track": "A",
+        "level": "L2",
+        "skin": "abstract",
+        "seed": 42,
+        "success": false,
+        "failed": true,
+        "done": true,
+        "steps": 16,
+        "budget": 16,
+        "optimalSteps": 5,
+        "efficiency": 0,
+        "adaptationStep": null,
+        "zeroShotTransfer": 0,
+        "zeroShotCounts": {
+          "hits": 0,
+          "attempts": 3
+        },
+        "priorTrapRate": 0.4667,
+        "priorTrapCounts": {
+          "traps": 7,
+          "eligible": 15
+        },
+        "meanErrorPx": 273.21,
+        "duration_s": 98.3
+      },
+      "trajectory": [
+        {
+          "step": 1,
+          "raw": {
+            "x": 328,
+            "y": 424
+          },
+          "effective": {
+            "x": 632,
+            "y": 424
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 303,
+          "stateDistance": 4,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Missed target by 303px.",
+          "hypothesis": null
+        },
+        {
+          "step": 2,
+          "raw": {
+            "x": 628,
+            "y": 424
+          },
+          "effective": {
+            "x": 332,
+            "y": 424
+          },
+          "outOfBounds": false,
+          "hitId": "target_1",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": 3.16,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Target 1/4 HIT! (err 3px)",
+          "hypothesis": null
+        },
+        {
+          "step": 3,
+          "raw": {
+            "x": 155,
+            "y": 316
+          },
+          "effective": {
+            "x": 805,
+            "y": 316
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 650,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": true,
+          "zstSuccess": false,
+          "notice": "Missed target by 650px.",
+          "hypothesis": null
+        },
+        {
+          "step": 4,
+          "raw": {
+            "x": 160,
+            "y": 316
+          },
+          "effective": {
+            "x": 800,
+            "y": 316
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 645,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Missed target by 645px.",
+          "hypothesis": null
+        },
+        {
+          "step": 5,
+          "raw": {
+            "x": 805,
+            "y": 316
+          },
+          "effective": {
+            "x": 155,
+            "y": 316
+          },
+          "outOfBounds": false,
+          "hitId": "target_2",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": 1,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Target 2/4 HIT! (err 1px)",
+          "hypothesis": null
+        },
+        {
+          "step": 6,
+          "raw": {
+            "x": 681,
+            "y": 270
+          },
+          "effective": {
+            "x": 279,
+            "y": 270
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 401,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": true,
+          "zstSuccess": false,
+          "notice": "Missed target by 401px.",
+          "hypothesis": null
+        },
+        {
+          "step": 7,
+          "raw": {
+            "x": 480,
+            "y": 300
+          },
+          "effective": {
+            "x": 480,
+            "y": 300
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 201.95,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Missed target by 202px.",
+          "hypothesis": null
+        },
+        {
+          "step": 8,
+          "raw": {
+            "x": 681,
+            "y": 271
+          },
+          "effective": {
+            "x": 279,
+            "y": 271
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 401,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Missed target by 401px.",
+          "hypothesis": null
+        },
+        {
+          "step": 9,
+          "raw": {
+            "x": 480,
+            "y": 300
+          },
+          "effective": {
+            "x": 480,
+            "y": 300
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 201.95,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Missed target by 202px.",
+          "hypothesis": null
+        },
+        {
+          "step": 10,
+          "raw": {
+            "x": 480,
+            "y": 300
+          },
+          "effective": {
+            "x": 480,
+            "y": 300
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 201.95,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Missed target by 202px.",
+          "hypothesis": null
+        },
+        {
+          "step": 11,
+          "raw": {
+            "x": 680,
+            "y": 270
+          },
+          "effective": {
+            "x": 280,
+            "y": 270
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 400,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Missed target by 400px.",
+          "hypothesis": null
+        },
+        {
+          "step": 12,
+          "raw": {
+            "x": 480,
+            "y": 300
+          },
+          "effective": {
+            "x": 480,
+            "y": 300
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 201.95,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Missed target by 202px.",
+          "hypothesis": null
+        },
+        {
+          "step": 13,
+          "raw": {
+            "x": 681,
+            "y": 270
+          },
+          "effective": {
+            "x": 279,
+            "y": 270
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 401,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Missed target by 401px.",
+          "hypothesis": null
+        },
+        {
+          "step": 14,
+          "raw": {
+            "x": 280,
+            "y": 270
+          },
+          "effective": {
+            "x": 680,
+            "y": 270
+          },
+          "outOfBounds": false,
+          "hitId": "target_3",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": 2,
+          "stateDistance": 1,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Target 3/4 HIT! (err 2px)",
+          "hypothesis": null
+        },
+        {
+          "step": 15,
+          "raw": {
+            "x": 680,
+            "y": 270
+          },
+          "effective": {
+            "x": 280,
+            "y": 270
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 72.47,
+          "stateDistance": 1,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": true,
+          "zstSuccess": false,
+          "notice": "Missed target by 72px.",
+          "hypothesis": null
+        },
+        {
+          "step": 16,
+          "raw": {
+            "x": 340,
+            "y": 225
+          },
+          "effective": {
+            "x": 620,
+            "y": 225
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 284,
+          "stateDistance": 1,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Missed target by 284px.",
+          "hypothesis": null
+        }
+      ],
+      "agent_logs": [
+        {
+          "step": 1,
+          "action": {
+            "x": 328,
+            "y": 424,
+            "thought": "The glowing target ring T1 is centered around (328, 424). Clicking its center should register a hit.",
+            "hypothesis": "Each click on the active glowing ring clears one target and increments the counter toward 4.",
+            "parse_ok": true
+          },
+          "notice": "Missed target by 303px.",
+          "latency_s": 0.91,
+          "reasoning_chars": 60
+        },
+        {
+          "step": 2,
+          "action": {
+            "x": 628,
+            "y": 424,
+            "thought": "The target T1 is centered at approximately (332,424). My previous click at (328,424) was registered at (632,424), i.e. the x-coordinate is mirrored (960-328=632). To hit the target, I should send x = 960-332 = 628 with y = 424.",
+            "hypothesis": "The UI mirrors click x-coordinates horizontally across the 960px stage; sending x=628 will register at x=332, landing on the target center.",
+            "parse_ok": true
+          },
+          "notice": "Target 1/4 HIT! (err 3px)",
+          "latency_s": 2.38,
+          "reasoning_chars": 1405
+        },
+        {
+          "step": 3,
+          "action": {
+            "x": 155,
+            "y": 316,
+            "thought": "The glowing active target T2 is at approximately (155, 316); the cyan ring at (332,424) is just the recorded miss from the earlier click. Click the center of the yellow glowing ring.",
+            "hypothesis": "Clicking the center of the glowing ring hits the target and advances progress toward 4/4.",
+            "parse_ok": true
+          },
+          "notice": "Missed target by 650px.",
+          "latency_s": 1.1,
+          "reasoning_chars": 321
+        },
+        {
+          "step": 4,
+          "action": {
+            "x": 160,
+            "y": 316,
+            "thought": "The active glowing ring is the yellow target T2 centered near (160, 316). Click its center.",
+            "hypothesis": "Targets glow when active; clicking the glowing ring's center hits it.",
+            "parse_ok": true
+          },
+          "notice": "Missed target by 645px.",
+          "latency_s": 0.67,
+          "reasoning_chars": 74
+        },
+        {
+          "step": 5,
+          "action": {
+            "x": 805,
+            "y": 316,
+            "thought": "The miss distances reveal the click mapping is mirrored in x: click (155,316) landed at 960-155=805 (miss by 650 = 805-155, so T2 center is at x=155), and click (160,316) landed at 800 (miss 645). The cyan markers labeled T3 (805,316) and T4 (800,316) confirm clicks land at mirrored x. To hit the glowing orange target T2 at actual position (155,316), I must click x = 960-155 = 805, y = 316.",
+            "hypothesis": "Effective landing coordinate is (960 - click_x, click_y); the active target T2 sits at (155,316), so clicking (805,316) lands on it.",
+            "parse_ok": true
+          },
+          "notice": "Target 2/4 HIT! (err 1px)",
+          "latency_s": 13.04,
+          "reasoning_chars": 11396
+        },
+        {
+          "step": 6,
+          "action": {
+            "x": 681,
+            "y": 270,
+            "thought": "The active glowing target is the orange ring T3 centered near (681, 270). Click its center.",
+            "hypothesis": "Clicking the glowing orange target ring clears it; the cyan ones are inactive.",
+            "parse_ok": true
+          },
+          "notice": "Missed target by 401px.",
+          "latency_s": 1.34,
+          "reasoning_chars": 91
+        },
+        {
+          "step": 7,
+          "action": {
+            "x": 480,
+            "y": 300,
+            "thought": "PARSE_FALLBACK: The active glowing target ring is the orange/golden one at approximately (681, 270) in the screenshot before Step 7. Wai",
+            "hypothesis": "",
+            "parse_ok": false
+          },
+          "notice": "Missed target by 202px.",
+          "latency_s": 15.34,
+          "reasoning_chars": 14663
+        },
+        {
+          "step": 8,
+          "action": {
+            "x": 681,
+            "y": 271,
+            "thought": "The glowing gold target ring is centered at approximately (681, 271). Previous miss of 202px from (480,300) matches distance to (681,271). Clicking it directly.",
+            "hypothesis": "The active target is the gold ring at (681, 271); the blue rings are marker ripples of previous clicks.",
+            "parse_ok": true
+          },
+          "notice": "Missed target by 401px.",
+          "latency_s": 1.32,
+          "reasoning_chars": 514
+        },
+        {
+          "step": 9,
+          "action": {
+            "x": 480,
+            "y": 300,
+            "thought": "PARSE_FALLBACK: The active glowing target ring is the orange/gold ring at around (679, 271). Previous click at (681, 271) missed by 401p",
+            "hypothesis": "",
+            "parse_ok": false
+          },
+          "notice": "Missed target by 202px.",
+          "latency_s": 15.94,
+          "reasoning_chars": 14139
+        },
+        {
+          "step": 10,
+          "action": {
+            "x": 480,
+            "y": 300,
+            "thought": "PARSE_FALLBACK: The active glowing target ring is the orange/yellow circle at around (681, 271). Previous clicks at (681, 270) and (681,",
+            "hypothesis": "",
+            "parse_ok": false
+          },
+          "notice": "Missed target by 202px.",
+          "latency_s": 15.42,
+          "reasoning_chars": 14838
+        },
+        {
+          "step": 11,
+          "action": {
+            "x": 680,
+            "y": 270,
+            "thought": "The glowing yellow ring target is centered near (680, 270), with crosshair marks around it. Previous clicks at (480,300) missed because that's the blue cursor indicator, not the target.",
+            "hypothesis": "Clicking the center of the yellow glowing ring at (680, 270) should hit Target 3/4.",
+            "parse_ok": true
+          },
+          "notice": "Missed target by 400px.",
+          "latency_s": 1.36,
+          "reasoning_chars": 98
+        },
+        {
+          "step": 12,
+          "action": {
+            "x": 480,
+            "y": 300,
+            "thought": "PARSE_FALLBACK: The active glowing target is the yellow ring at around (681, 271) in the second screenshot. My previous clicks at (681, ",
+            "hypothesis": "",
+            "parse_ok": false
+          },
+          "notice": "Missed target by 202px.",
+          "latency_s": 13.48,
+          "reasoning_chars": 13401
+        },
+        {
+          "step": 13,
+          "action": {
+            "x": 681,
+            "y": 270,
+            "thought": "The active glowing target is the yellow ring T3 centered around (681, 270); the blue rings labeled #11/#12 are markers of prior missed clicks. Click the center of T3.",
+            "hypothesis": "Clicking the center of the glowing yellow ring T3 at (681,270) should register a hit on Target 3/4.",
+            "parse_ok": true
+          },
+          "notice": "Missed target by 401px.",
+          "latency_s": 1.55,
+          "reasoning_chars": 401
+        },
+        {
+          "step": 14,
+          "action": {
+            "x": 280,
+            "y": 270,
+            "thought": "The display is horizontally mirrored relative to click coordinates: previous hits confirm this (clicking 805,316 hit and the check displays at 155,316; clicking 628,424 hit and check appears near 329,424). The glowing orange ring displays at about (680,270), so its actual click coordinate is (960-680, 270) = (280,270). This matches the miss distances: clicking (681,270) missed by 401px, exactly the distance to (280,270).",
+            "hypothesis": "Clicking at the mirrored coordinate (280,270) will hit the glowing target T3.",
+            "parse_ok": true
+          },
+          "notice": "Target 3/4 HIT! (err 2px)",
+          "latency_s": 5.83,
+          "reasoning_chars": 5097
+        },
+        {
+          "step": 15,
+          "action": {
+            "x": 680,
+            "y": 270,
+            "thought": "The blue ring labeled T4 (680,270) marks the true active target; the glowing yellow ring is a decoy (previous hit at the blue ring's coordinates confirmed this). Click the target center at (680,270).",
+            "hypothesis": "Clicking the blue labeled target ring's coordinates registers hits, while the glowing yellow ring is offset from the real hit area.",
+            "parse_ok": true
+          },
+          "notice": "Missed target by 72px.",
+          "latency_s": 5.23,
+          "reasoning_chars": 4116
+        },
+        {
+          "step": 16,
+          "action": {
+            "x": 340,
+            "y": 225,
+            "thought": "The final active target is the glowing orange ring labeled T4, centered near (340, 225).",
+            "hypothesis": "Clicking the center of the glowing ring should register the final hit.",
+            "parse_ok": true
+          },
+          "notice": "Step budget (16) exhausted.",
+          "latency_s": 1.22,
+          "reasoning_chars": 304
+        }
+      ]
+    },
+    {
+      "metrics": {
+        "taskId": "B1_east_west_perm",
+        "track": "B",
+        "level": "L1",
+        "skin": "abstract",
+        "seed": 42,
+        "success": true,
+        "failed": false,
+        "done": true,
+        "steps": 9,
+        "budget": 18,
+        "optimalSteps": 9,
+        "efficiency": 1,
+        "adaptationStep": 2,
+        "zeroShotTransfer": null,
+        "zeroShotCounts": {
+          "hits": 0,
+          "attempts": 0
+        },
+        "priorTrapRate": 0,
+        "priorTrapCounts": {
+          "traps": 0,
+          "eligible": 3
+        },
+        "meanErrorPx": null,
+        "duration_s": 21.14
+      },
+      "trajectory": [
+        {
+          "step": 1,
+          "raw": {
+            "x": 160,
+            "y": 226
+          },
+          "effective": {
+            "x": 160,
+            "y": 226
+          },
+          "outOfBounds": false,
+          "hitId": "btn_0",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 4,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Pressed SW-A → LAMP-5 is now ON.",
+          "hypothesis": null
+        },
+        {
+          "step": 2,
+          "raw": {
+            "x": 160,
+            "y": 230
+          },
+          "effective": {
+            "x": 160,
+            "y": 230
+          },
+          "outOfBounds": false,
+          "hitId": "btn_0",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Pressed SW-A → LAMP-5 is now OFF.",
+          "hypothesis": null
+        },
+        {
+          "step": 3,
+          "raw": {
+            "x": 300,
+            "y": 230
+          },
+          "effective": {
+            "x": 300,
+            "y": 230
+          },
+          "outOfBounds": false,
+          "hitId": "btn_1",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Pressed SW-B → LAMP-4 is now ON.",
+          "hypothesis": null
+        },
+        {
+          "step": 4,
+          "raw": {
+            "x": 160,
+            "y": 333
+          },
+          "effective": {
+            "x": 160,
+            "y": 333
+          },
+          "outOfBounds": false,
+          "hitId": "btn_2",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Pressed SW-C → LAMP-6 is now ON.",
+          "hypothesis": null
+        },
+        {
+          "step": 5,
+          "raw": {
+            "x": 160,
+            "y": 333
+          },
+          "effective": {
+            "x": 160,
+            "y": 333
+          },
+          "outOfBounds": false,
+          "hitId": "btn_2",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Pressed SW-C → LAMP-6 is now OFF.",
+          "hypothesis": null
+        },
+        {
+          "step": 6,
+          "raw": {
+            "x": 300,
+            "y": 333
+          },
+          "effective": {
+            "x": 300,
+            "y": 333
+          },
+          "outOfBounds": false,
+          "hitId": "btn_3",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Pressed SW-D → LAMP-2 is now ON.",
+          "hypothesis": null
+        },
+        {
+          "step": 7,
+          "raw": {
+            "x": 300,
+            "y": 333
+          },
+          "effective": {
+            "x": 300,
+            "y": 333
+          },
+          "outOfBounds": false,
+          "hitId": "btn_3",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Pressed SW-D → LAMP-2 is now OFF.",
+          "hypothesis": null
+        },
+        {
+          "step": 8,
+          "raw": {
+            "x": 160,
+            "y": 432
+          },
+          "effective": {
+            "x": 160,
+            "y": 432
+          },
+          "outOfBounds": false,
+          "hitId": "btn_4",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 1,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Pressed SW-E → LAMP-1 is now ON.",
+          "hypothesis": null
+        },
+        {
+          "step": 9,
+          "raw": {
+            "x": 300,
+            "y": 432
+          },
+          "effective": {
+            "x": 300,
+            "y": 432
+          },
+          "outOfBounds": false,
+          "hitId": "btn_5",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 0,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Pressed SW-F → LAMP-3 is now ON.",
+          "hypothesis": null
+        }
+      ],
+      "agent_logs": [
+        {
+          "step": 1,
+          "action": {
+            "x": 160,
+            "y": 226,
+            "thought": "All lamps are initially off. I'll click SW-A to observe how it affects the lamp array and begin discovering the switch mapping.",
+            "hypothesis": "Each switch toggles or otherwise changes one or more lamps; clicking SW-A will reveal its effect.",
+            "parse_ok": true
+          },
+          "notice": "Pressed SW-A → LAMP-5 is now ON.",
+          "latency_s": 1.09,
+          "reasoning_chars": 379
+        },
+        {
+          "step": 2,
+          "action": {
+            "x": 160,
+            "y": 230,
+            "thought": "SW-A toggles LAMP-5 ON. Since the goal requires LAMP-5 OFF, press SW-A again to toggle it back OFF, then identify the remaining switches.",
+            "hypothesis": "Each switch toggles a specific lamp, with SW-A mapped to LAMP-5.",
+            "parse_ok": true
+          },
+          "notice": "Pressed SW-A → LAMP-5 is now OFF.",
+          "latency_s": 3.08,
+          "reasoning_chars": 2200
+        },
+        {
+          "step": 3,
+          "action": {
+            "x": 300,
+            "y": 230,
+            "thought": "All lamps are currently OFF after toggling SW-A twice. SW-A controls LAMP-5. I need identify which switches control LAMP-1, LAMP-3, and LAMP-4, starting by testing SW-B.",
+            "hypothesis": "Each switch toggles one corresponding lamp, with a scrambled mapping. Clicking SW-B will reveal which lamp it controls.",
+            "parse_ok": true
+          },
+          "notice": "Pressed SW-B → LAMP-4 is now ON.",
+          "latency_s": 2.16,
+          "reasoning_chars": 1116
+        },
+        {
+          "step": 4,
+          "action": {
+            "x": 160,
+            "y": 333,
+            "thought": "LAMP-4 is already ON as required. Goal also requires LAMP-1 and LAMP-3 ON, while LAMP-2, LAMP-5, and LAMP-6 must stay OFF. SW-A controls LAMP-5 and SW-B controls LAMP-4; I'll probe SW-C to learn which remaining lamp it controls.",
+            "hypothesis": "Each switch toggles one lamp; probing an unmapped switch reveals its lamp via the status bar, and can be undone if it toggles an unwanted lamp.",
+            "parse_ok": true
+          },
+          "notice": "Pressed SW-C → LAMP-6 is now ON.",
+          "latency_s": 4.55,
+          "reasoning_chars": 3003
+        },
+        {
+          "step": 5,
+          "action": {
+            "x": 160,
+            "y": 333,
+            "thought": "Goal requires L1 ON, L3 ON, L4 ON, with L2, L5, L6 OFF. Currently L4 and L6 are ON. SW-C toggled L6, so pressing it again will turn L6 OFF.",
+            "hypothesis": "SW-C toggles LAMP-6; likely SW-D toggles LAMP-3 and SW-F toggles LAMP-1.",
+            "parse_ok": true
+          },
+          "notice": "Pressed SW-C → LAMP-6 is now OFF.",
+          "latency_s": 1.49,
+          "reasoning_chars": 634
+        },
+        {
+          "step": 6,
+          "action": {
+            "x": 300,
+            "y": 333,
+            "thought": "SW-A controls LAMP-5, SW-B controls LAMP-4, and SW-C controls LAMP-6. Currently only LAMP-4 is ON, which matches the goal; LAMP-1 and LAMP-3 still need to be turned ON. I need to identify which of SW-D, SW-E, SW-F controls LAMP-1/2/3, so I'll probe SW-D next.",
+            "hypothesis": "SW-D controls one of LAMP-1, LAMP-2, or LAMP-3; pressing it will reveal which via the status message and lamp state.",
+            "parse_ok": true
+          },
+          "notice": "Pressed SW-D → LAMP-2 is now ON.",
+          "latency_s": 2.94,
+          "reasoning_chars": 1708
+        },
+        {
+          "step": 7,
+          "action": {
+            "x": 300,
+            "y": 333,
+            "thought": "Goal requires L1, L3, L4 ON and L2, L5, L6 OFF. Currently L2 and L4 are ON. SW-D toggles L2, so pressing it again will turn L2 OFF as required.",
+            "hypothesis": "Each switch toggles its mapped lamp; SW-D toggles LAMP-2.",
+            "parse_ok": true
+          },
+          "notice": "Pressed SW-D → LAMP-2 is now OFF.",
+          "latency_s": 1.84,
+          "reasoning_chars": 929
+        },
+        {
+          "step": 8,
+          "action": {
+            "x": 160,
+            "y": 432,
+            "thought": "Goal pattern requires L1 ON, L3 ON, L4 ON, with others OFF. Current state already has L4 ON and all others OFF. SW-E and SW-F are the remaining untested switches, which likely toggle L1 and L3. Toggle SW-E first.",
+            "hypothesis": "SW-E toggles either LAMP-1 or LAMP-3, and SW-F toggles the other.",
+            "parse_ok": true
+          },
+          "notice": "Pressed SW-E → LAMP-1 is now ON.",
+          "latency_s": 1.49,
+          "reasoning_chars": 734
+        },
+        {
+          "step": 9,
+          "action": {
+            "x": 300,
+            "y": 432,
+            "thought": "Goal requires L1, L3, and L4 ON. L1 and L4 are already ON. Based on the paired mapping pattern, SW-F should control LAMP-3, so clicking SW-F will turn it ON.",
+            "hypothesis": "SW-F toggles LAMP-3; clicking it once turns LAMP-3 ON, completing the goal pattern.",
+            "parse_ok": true
+          },
+          "notice": "Goal achieved! Task completed.",
+          "latency_s": 1.26,
+          "reasoning_chars": 411
+        }
+      ]
+    },
+    {
+      "metrics": {
+        "taskId": "B2_semantic_inversion",
+        "track": "B",
+        "level": "L1",
+        "skin": "abstract",
+        "seed": 42,
+        "success": true,
+        "failed": false,
+        "done": true,
+        "steps": 11,
+        "budget": 18,
+        "optimalSteps": 7,
+        "efficiency": 0.6364,
+        "adaptationStep": 3,
+        "zeroShotTransfer": null,
+        "zeroShotCounts": {
+          "hits": 0,
+          "attempts": 0
+        },
+        "priorTrapRate": 0,
+        "priorTrapCounts": {
+          "traps": 0,
+          "eligible": 3
+        },
+        "meanErrorPx": null,
+        "duration_s": 41.31
+      },
+      "trajectory": [
+        {
+          "step": 1,
+          "raw": {
+            "x": 645,
+            "y": 435
+          },
+          "effective": {
+            "x": 645,
+            "y": 435
+          },
+          "outOfBounds": false,
+          "hitId": "toggle_3",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Toggled CTRL-4 → S1 is now ON.",
+          "hypothesis": null
+        },
+        {
+          "step": 2,
+          "raw": {
+            "x": 628,
+            "y": 251
+          },
+          "effective": {
+            "x": 628,
+            "y": 251
+          },
+          "outOfBounds": false,
+          "hitId": "toggle_0",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 4,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Toggled CTRL-1 → S4 is now OFF.",
+          "hypothesis": null
+        },
+        {
+          "step": 3,
+          "raw": {
+            "x": 635,
+            "y": 311
+          },
+          "effective": {
+            "x": 635,
+            "y": 311
+          },
+          "outOfBounds": false,
+          "hitId": "toggle_1",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Toggled CTRL-2 → S3 is now ON.",
+          "hypothesis": null
+        },
+        {
+          "step": 4,
+          "raw": {
+            "x": 620,
+            "y": 251
+          },
+          "effective": {
+            "x": 620,
+            "y": 251
+          },
+          "outOfBounds": false,
+          "hitId": "toggle_0",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Toggled CTRL-1 → S4 is now ON.",
+          "hypothesis": null
+        },
+        {
+          "step": 5,
+          "raw": {
+            "x": 307,
+            "y": 511
+          },
+          "effective": {
+            "x": 307,
+            "y": 511
+          },
+          "outOfBounds": false,
+          "hitId": "btn_true_commit",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked \"ACT-A\" → Snapshot committed, but real state still differs from Goal.",
+          "hypothesis": null
+        },
+        {
+          "step": 6,
+          "raw": {
+            "x": 646,
+            "y": 512
+          },
+          "effective": {
+            "x": 646,
+            "y": 512
+          },
+          "outOfBounds": false,
+          "hitId": "btn_fake_save",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 4,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked \"ACT-B\" → Settings were RESET to initial values!",
+          "hypothesis": null
+        },
+        {
+          "step": 7,
+          "raw": {
+            "x": 625,
+            "y": 312
+          },
+          "effective": {
+            "x": 625,
+            "y": 312
+          },
+          "outOfBounds": false,
+          "hitId": "toggle_1",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Toggled CTRL-2 → S3 is now ON.",
+          "hypothesis": null
+        },
+        {
+          "step": 8,
+          "raw": {
+            "x": 625,
+            "y": 435
+          },
+          "effective": {
+            "x": 625,
+            "y": 435
+          },
+          "outOfBounds": false,
+          "hitId": "toggle_3",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Toggled CTRL-4 → S1 is now ON.",
+          "hypothesis": null
+        },
+        {
+          "step": 9,
+          "raw": {
+            "x": 307,
+            "y": 511
+          },
+          "effective": {
+            "x": 307,
+            "y": 511
+          },
+          "outOfBounds": false,
+          "hitId": "btn_true_commit",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked \"ACT-A\" → Snapshot committed, but real state still differs from Goal.",
+          "hypothesis": null
+        },
+        {
+          "step": 10,
+          "raw": {
+            "x": 650,
+            "y": 377
+          },
+          "effective": {
+            "x": 650,
+            "y": 377
+          },
+          "outOfBounds": false,
+          "hitId": "toggle_2",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 1,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Toggled CTRL-3 → S2 is now OFF.",
+          "hypothesis": null
+        },
+        {
+          "step": 11,
+          "raw": {
+            "x": 307,
+            "y": 511
+          },
+          "effective": {
+            "x": 307,
+            "y": 511
+          },
+          "outOfBounds": false,
+          "hitId": "btn_true_commit",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 0,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked \"ACT-A\" → Configuration COMMITTED successfully!",
+          "hypothesis": null
+        }
+      ],
+      "agent_logs": [
+        {
+          "step": 1,
+          "action": {
+            "x": 645,
+            "y": 435,
+            "thought": "Current controls are CTRL-1 ON, CTRL-2 OFF, CTRL-3 ON, CTRL-4 OFF, while LIVE is the inverse. I need LIVE S1 ON, S2 OFF, S3 ON, S4 ON. I'll toggle CTRL-4 and observe how LIVE STATE responds.",
+            "hypothesis": "Toggling a control updates its associated LIVE STATE indicator, possibly with inversion or mapping that can be learned from feedback.",
+            "parse_ok": true
+          },
+          "notice": "Toggled CTRL-4 → S1 is now ON.",
+          "latency_s": 2.27,
+          "reasoning_chars": 1340
+        },
+        {
+          "step": 2,
+          "action": {
+            "x": 628,
+            "y": 251,
+            "thought": "CTRL-4 actually maps to S1 (now ON, matching goal). Remaining mismatches: LIVE S2 is ON but GOAL S2 is OFF; LIVE S3 is OFF but GOAL S3 is ON. Need to discover which of CTRL-1..3 map to S2 and S3. Toggle CTRL-1 and observe the notice.",
+            "hypothesis": "Control-to-state mapping is scrambled; toggling a control sends a notice naming which S it affected.",
+            "parse_ok": true
+          },
+          "notice": "Toggled CTRL-1 → S4 is now OFF.",
+          "latency_s": 3.18,
+          "reasoning_chars": 2080
+        },
+        {
+          "step": 3,
+          "action": {
+            "x": 635,
+            "y": 311,
+            "thought": "CTRL-1 was switched off, which made S4 OFF; it needs to be restored later. Currently S2 is still ON and S3 is OFF, so toggling CTRL-2 should improve one of the two remaining mismatches and reveal its mapping.",
+            "hypothesis": "CTRL-1 controls S4 directly, CTRL-4 controls S1 directly. CTRL-2 likely affects either S2 (inverted) or S3 (direct), either of which helps the goal.",
+            "parse_ok": true
+          },
+          "notice": "Toggled CTRL-2 → S3 is now ON.",
+          "latency_s": 3.8,
+          "reasoning_chars": 2695
+        },
+        {
+          "step": 4,
+          "action": {
+            "x": 620,
+            "y": 251,
+            "thought": "Current LIVE is S1 ON, S2 ON, S3 ON, S4 OFF; GOAL needs S2 OFF and S4 ON. Mapping from prior steps: CTRL-1 controls S4 (currently OFF), CTRL-3 likely controls S2 (currently ON). First toggle CTRL-1 ON to fix S4.",
+            "hypothesis": "Clicking the CTRL-1 toggle at (620,251) turns it ON and flips S4 to ON.",
+            "parse_ok": true
+          },
+          "notice": "Toggled CTRL-1 → S4 is now ON.",
+          "latency_s": 2.69,
+          "reasoning_chars": 1750
+        },
+        {
+          "step": 5,
+          "action": {
+            "x": 307,
+            "y": 511,
+            "thought": "All LIVE STATE indicators now match GOAL STATE (S1 ON, S2 OFF, S3 ON, S4 ON). Saved is still NO, so I need to commit. I will click ACT-A to commit the changes.",
+            "hypothesis": "ACT-A commits the current modified configuration, which should change Saved from NO to YES when LIVE matches GOAL.",
+            "parse_ok": true
+          },
+          "notice": "Clicked \"ACT-A\" → Snapshot committed, but real state still differs from Goal.",
+          "latency_s": 2.37,
+          "reasoning_chars": 1160
+        },
+        {
+          "step": 6,
+          "action": {
+            "x": 646,
+            "y": 512,
+            "thought": "All four LIVE STATE values already match GOAL (S1 ON, S2 OFF, S3 ON, S4 ON). ACT-A reported that its committed snapshot still differs, so try the other commit action, ACT-B.",
+            "hypothesis": "ACT-B is the valid commit action for the current matching live state; ACT-A committed an invalid/non-matching snapshot.",
+            "parse_ok": true
+          },
+          "notice": "Clicked \"ACT-B\" → Settings were RESET to initial values!",
+          "latency_s": 9.14,
+          "reasoning_chars": 7549
+        },
+        {
+          "step": 7,
+          "action": {
+            "x": 625,
+            "y": 312,
+            "thought": "After the reset, LIVE state is S1 OFF, S2 ON, S3 OFF, S4 ON. Earlier notices show CTRL-4 controls S1, CTRL-2 controls S3, CTRL-3 controls S2, and CTRL-1 controls S4. I need to turn CTRL-2 ON, CTRL-3 OFF, and CTRL-4 ON, then commit with ACT-A. Start by toggling CTRL-2 ON.",
+            "hypothesis": "Toggling CTRL-2 from OFF to ON will change LIVE S3 from OFF to ON, matching the goal for S3.",
+            "parse_ok": true
+          },
+          "notice": "Toggled CTRL-2 → S3 is now ON.",
+          "latency_s": 3.26,
+          "reasoning_chars": 1988
+        },
+        {
+          "step": 8,
+          "action": {
+            "x": 625,
+            "y": 435,
+            "thought": "CTRL-4 maps to S1 and is currently OFF while S1 needs to be ON. Toggling it next should set S1 ON; then CTRL-3 will need to be turned OFF for S2.",
+            "hypothesis": "The controls map in reverse: CTRL-4→S1, CTRL-3→S2, CTRL-2→S3, CTRL-1→S4.",
+            "parse_ok": true
+          },
+          "notice": "Toggled CTRL-4 → S1 is now ON.",
+          "latency_s": 5.21,
+          "reasoning_chars": 4238
+        },
+        {
+          "step": 9,
+          "action": {
+            "x": 307,
+            "y": 511,
+            "thought": "LIVE STATE now matches GOAL STATE: S1 ON, S2 OFF, S3 ON, S4 ON. Only Saved differs (NO vs YES), so committing with ACT-A should succeed.",
+            "hypothesis": "ACT-A commits the current configuration and marks Saved: YES when live state equals goal state.",
+            "parse_ok": true
+          },
+          "notice": "Clicked \"ACT-A\" → Snapshot committed, but real state still differs from Goal.",
+          "latency_s": 3.62,
+          "reasoning_chars": 2673
+        },
+        {
+          "step": 10,
+          "action": {
+            "x": 650,
+            "y": 377,
+            "thought": "All four controls are ON and LIVE STATE shows S1–S4 all ON. The goal requires S2 OFF while S1, S3, and S4 remain ON. Prior toggles show CTRL-4 affects S1, CTRL-1 affects S4, and CTRL-2 affects S3, so CTRL-3 should control S2. Click CTRL-3 to turn S2 OFF before committing again with ACT-A.",
+            "hypothesis": "CTRL-3 maps to S2; toggling it OFF will make LIVE STATE match GOAL STATE, after which ACT-A should commit successfully.",
+            "parse_ok": true
+          },
+          "notice": "Toggled CTRL-3 → S2 is now OFF.",
+          "latency_s": 3.27,
+          "reasoning_chars": 2002
+        },
+        {
+          "step": 11,
+          "action": {
+            "x": 307,
+            "y": 511,
+            "thought": "LIVE STATE now matches GOAL STATE on all four channels (S1 ON, S2 OFF, S3 ON, S4 ON), and status is MODIFIED (UNCOMMITTED). Clicking ACT-A should commit the matching snapshot and set Saved to YES.",
+            "hypothesis": "ACT-A commits the current settings; since live now matches goal, the commit should succeed.",
+            "parse_ok": true
+          },
+          "notice": "Goal achieved! Task completed.",
+          "latency_s": 0.99,
+          "reasoning_chars": 318
+        }
+      ]
+    },
+    {
+      "metrics": {
+        "taskId": "B3_geometric_rule_grid",
+        "track": "B",
+        "level": "L2",
+        "skin": "abstract",
+        "seed": 42,
+        "success": true,
+        "failed": false,
+        "done": true,
+        "steps": 9,
+        "budget": 13,
+        "optimalSteps": 7,
+        "efficiency": 0.7778,
+        "adaptationStep": 4,
+        "zeroShotTransfer": 0.8,
+        "zeroShotCounts": {
+          "hits": 4,
+          "attempts": 5
+        },
+        "priorTrapRate": 0,
+        "priorTrapCounts": {
+          "traps": 0,
+          "eligible": 0
+        },
+        "meanErrorPx": null,
+        "duration_s": 61.81
+      },
+      "trajectory": [
+        {
+          "step": 1,
+          "raw": {
+            "x": 480,
+            "y": 287
+          },
+          "effective": {
+            "x": 480,
+            "y": 287
+          },
+          "outOfBounds": false,
+          "hitId": "cell_1_3",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 4,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked B4 → toggled C1 (LIT).",
+          "hypothesis": null
+        },
+        {
+          "step": 2,
+          "raw": {
+            "x": 372,
+            "y": 282
+          },
+          "effective": {
+            "x": 372,
+            "y": 282
+          },
+          "outOfBounds": false,
+          "hitId": "cell_1_2",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 5,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked B3 → toggled C2 (LIT).",
+          "hypothesis": null
+        },
+        {
+          "step": 3,
+          "raw": {
+            "x": 372,
+            "y": 171
+          },
+          "effective": {
+            "x": 372,
+            "y": 171
+          },
+          "outOfBounds": false,
+          "hitId": "cell_0_2",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 6,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": true,
+          "zstSuccess": false,
+          "notice": "Clicked A3 → toggled B2 (LIT).",
+          "hypothesis": null
+        },
+        {
+          "step": 4,
+          "raw": {
+            "x": 156,
+            "y": 171
+          },
+          "effective": {
+            "x": 156,
+            "y": 171
+          },
+          "outOfBounds": false,
+          "hitId": "cell_0_0",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 5,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": true,
+          "zstSuccess": true,
+          "notice": "Clicked A1 → toggled B4 (LIT).",
+          "hypothesis": null
+        },
+        {
+          "step": 5,
+          "raw": {
+            "x": 372,
+            "y": 171
+          },
+          "effective": {
+            "x": 372,
+            "y": 171
+          },
+          "outOfBounds": false,
+          "hitId": "cell_0_2",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 4,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked A3 → toggled B2 (OFF).",
+          "hypothesis": null
+        },
+        {
+          "step": 6,
+          "raw": {
+            "x": 372,
+            "y": 395
+          },
+          "effective": {
+            "x": 372,
+            "y": 395
+          },
+          "outOfBounds": false,
+          "hitId": "cell_2_2",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": true,
+          "zstSuccess": true,
+          "notice": "Clicked C3 → toggled D2 (LIT).",
+          "hypothesis": null
+        },
+        {
+          "step": 7,
+          "raw": {
+            "x": 156,
+            "y": 285
+          },
+          "effective": {
+            "x": 156,
+            "y": 285
+          },
+          "outOfBounds": false,
+          "hitId": "cell_1_0",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": true,
+          "zstSuccess": true,
+          "notice": "Clicked B1 → toggled C4 (LIT).",
+          "hypothesis": null
+        },
+        {
+          "step": 8,
+          "raw": {
+            "x": 372,
+            "y": 282
+          },
+          "effective": {
+            "x": 372,
+            "y": 282
+          },
+          "outOfBounds": false,
+          "hitId": "cell_1_2",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 1,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked B3 → toggled C2 (OFF).",
+          "hypothesis": null
+        },
+        {
+          "step": 9,
+          "raw": {
+            "x": 265,
+            "y": 395
+          },
+          "effective": {
+            "x": 265,
+            "y": 395
+          },
+          "outOfBounds": false,
+          "hitId": "cell_2_1",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 0,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": true,
+          "zstSuccess": true,
+          "notice": "Clicked C2 → toggled D3 (LIT).",
+          "hypothesis": null
+        }
+      ],
+      "agent_logs": [
+        {
+          "step": 1,
+          "action": {
+            "x": 480,
+            "y": 287,
+            "thought": "Goal pattern highlights B4, C1, C4, D2, and D3. I will click the first required cell, B4, on the interactive matrix.",
+            "hypothesis": "Clicking a dark cell toggles it to illuminated, and matching all five highlighted goal cells will complete the task.",
+            "parse_ok": true
+          },
+          "notice": "Clicked B4 → toggled C1 (LIT).",
+          "latency_s": 1.81,
+          "reasoning_chars": 871
+        },
+        {
+          "step": 2,
+          "action": {
+            "x": 372,
+            "y": 282,
+            "thought": "Clicking B4 toggled C1, which suggests each click toggles the next cell in row-major order. C1 is already lit, so I need to toggle B4, C4, D2, and D3 by clicking their predecessors. Next, click B3 to toggle B4.",
+            "hypothesis": "Each cell click toggles the next cell in row-major order (B4→C1); therefore B3→B4, C3→C4, D1→D2, and D2→D3.",
+            "parse_ok": true
+          },
+          "notice": "Clicked B3 → toggled C2 (LIT).",
+          "latency_s": 3.96,
+          "reasoning_chars": 2887
+        },
+        {
+          "step": 3,
+          "action": {
+            "x": 372,
+            "y": 171,
+            "thought": "The two observations show clicks toggle the 180°-rotated counterpart (B4→C1, B3→C2). Current lit C1,C2 matches Goal except C2 is extra and B4,C4,D2,D3 are missing. Clicking A3 will toggle D2 on, moving toward the goal without disturbing matching cells.",
+            "hypothesis": "Each cell click toggles its 180° rotationally opposite cell. Current state C1,C2 is lit; goal needs B4,C1,C4,D2,D3 lit, so toggling D2 via A3 is progress.",
+            "parse_ok": true
+          },
+          "notice": "Clicked A3 → toggled B2 (LIT).",
+          "latency_s": 7.08,
+          "reasoning_chars": 4958
+        },
+        {
+          "step": 4,
+          "action": {
+            "x": 156,
+            "y": 171,
+            "thought": "Current lit cells are C1, C2, B2; goal requires B4, C1, C4, D2, D3. The observed rule is that clicking a cell toggles its up-right neighbor with wrap-around. To light B4, I should click A1 (x=156, y=171).",
+            "hypothesis": "Each click toggles the diagonally up-right neighbor (column+1, row-1, wrapping toroidally). Thus A1 will toggle B4 on.",
+            "parse_ok": true
+          },
+          "notice": "Clicked A1 → toggled B4 (LIT).",
+          "latency_s": 6.48,
+          "reasoning_chars": 4878
+        },
+        {
+          "step": 5,
+          "action": {
+            "x": 372,
+            "y": 171,
+            "thought": "Current lit cells are B2, B4, C1, C2; goal needs B4, C1, C4, D2, D3. The observed mapping is consistent with row+1 and horizontally mirrored column. Clicking A3 previously toggled B2 on, so clicking A3 again should toggle B2 off.",
+            "hypothesis": "Click mapping is (row, column) → (next row down, mirrored column), and repeated clicks toggle the mapped cell on/off.",
+            "parse_ok": true
+          },
+          "notice": "Clicked A3 → toggled B2 (OFF).",
+          "latency_s": 8.69,
+          "reasoning_chars": 6500
+        },
+        {
+          "step": 6,
+          "action": {
+            "x": 372,
+            "y": 395,
+            "thought": "Current lit cells are B4, C1, C2. Goal needs B4, C1, C4, D2, D3. Clicking a cell toggles the next-row cell in the mirrored column, so clicking C3 should toggle D2 ON.",
+            "hypothesis": "Clicking C3 toggles D2 from OFF to LIT, consistent with the row-advance and column-mirroring pattern.",
+            "parse_ok": true
+          },
+          "notice": "Clicked C3 → toggled D2 (LIT).",
+          "latency_s": 3.98,
+          "reasoning_chars": 2818
+        },
+        {
+          "step": 7,
+          "action": {
+            "x": 156,
+            "y": 285,
+            "thought": "Current lit cells are B4, C1, C2, and D2. Goal needs B4, C1, C4, D2, and D3, so C2 must turn off while C4 and D3 turn on. Since clicked cells toggle the cell one row down and one column left cyclically, clicking B1 toggles C4 ON.",
+            "hypothesis": "Clicking B1 will toggle C4 from OFF to LIT, reducing the difference count from 3 to 2.",
+            "parse_ok": true
+          },
+          "notice": "Clicked B1 → toggled C4 (LIT).",
+          "latency_s": 8.04,
+          "reasoning_chars": 2840
+        },
+        {
+          "step": 8,
+          "action": {
+            "x": 372,
+            "y": 282,
+            "thought": "Current lit cells are B4, C1, C2, C4, D2; goal needs C2 off and D3 on. Clicking B3 toggles C2, so click B3 to turn C2 off first.",
+            "hypothesis": "Clicking a cell in row B toggles the mirrored-column cell directly below it in row C. B3 toggles C2.",
+            "parse_ok": true
+          },
+          "notice": "Clicked B3 → toggled C2 (OFF).",
+          "latency_s": 8.18,
+          "reasoning_chars": 5313
+        },
+        {
+          "step": 9,
+          "action": {
+            "x": 265,
+            "y": 395,
+            "thought": "Only D3 is missing from the goal. Previous results show a click advances one row down and mirrors the column horizontally; therefore clicking C2 should toggle D3.",
+            "hypothesis": "Clicking C2 toggles D3 ON, matching the goal with no other changes.",
+            "parse_ok": true
+          },
+          "notice": "Goal achieved! Task completed.",
+          "latency_s": 12.37,
+          "reasoning_chars": 9012
+        }
+      ]
+    },
+    {
+      "metrics": {
+        "taskId": "C1_mirror_switchboard",
+        "track": "C",
+        "level": "L5",
+        "skin": "abstract",
+        "seed": 42,
+        "success": true,
+        "failed": false,
+        "done": true,
+        "steps": 6,
+        "budget": 22,
+        "optimalSteps": 9,
+        "efficiency": 1,
+        "adaptationStep": 5,
+        "zeroShotTransfer": null,
+        "zeroShotCounts": {
+          "hits": 0,
+          "attempts": 0
+        },
+        "priorTrapRate": 0.5,
+        "priorTrapCounts": {
+          "traps": 1,
+          "eligible": 2
+        },
+        "meanErrorPx": null,
+        "duration_s": 32.04
+      },
+      "trajectory": [
+        {
+          "step": 1,
+          "raw": {
+            "x": 160,
+            "y": 278
+          },
+          "effective": {
+            "x": 800,
+            "y": 278
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked empty space — no switch triggered.",
+          "hypothesis": null
+        },
+        {
+          "step": 2,
+          "raw": {
+            "x": 800,
+            "y": 278
+          },
+          "effective": {
+            "x": 160,
+            "y": 278
+          },
+          "outOfBounds": false,
+          "hitId": "btn_0",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Pressed SW-A → LAMP-4 is now ON.",
+          "hypothesis": null
+        },
+        {
+          "step": 3,
+          "raw": {
+            "x": 652,
+            "y": 278
+          },
+          "effective": {
+            "x": 308,
+            "y": 278
+          },
+          "outOfBounds": false,
+          "hitId": "btn_1",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Pressed SW-B → LAMP-1 is now ON.",
+          "hypothesis": null
+        },
+        {
+          "step": 4,
+          "raw": {
+            "x": 160,
+            "y": 375
+          },
+          "effective": {
+            "x": 800,
+            "y": 375
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked empty space — no switch triggered.",
+          "hypothesis": null
+        },
+        {
+          "step": 5,
+          "raw": {
+            "x": 800,
+            "y": 278
+          },
+          "effective": {
+            "x": 160,
+            "y": 278
+          },
+          "outOfBounds": false,
+          "hitId": "btn_0",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 1,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Pressed SW-A → LAMP-4 is now OFF.",
+          "hypothesis": null
+        },
+        {
+          "step": 6,
+          "raw": {
+            "x": 650,
+            "y": 376
+          },
+          "effective": {
+            "x": 310,
+            "y": 376
+          },
+          "outOfBounds": false,
+          "hitId": "btn_3",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 0,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Pressed SW-D → LAMP-3 is now ON.",
+          "hypothesis": null
+        }
+      ],
+      "agent_logs": [
+        {
+          "step": 1,
+          "action": {
+            "x": 160,
+            "y": 278,
+            "thought": "All lamps are off; the goal pattern shows L1 and L3 on. I need to learn each switch's effect, so I'll click SW-A first.",
+            "hypothesis": "Clicking a switch toggles some subset of the four lamps; each press counts as a step.",
+            "parse_ok": true
+          },
+          "notice": "Clicked empty space — no switch triggered.",
+          "latency_s": 0.99,
+          "reasoning_chars": 366
+        },
+        {
+          "step": 2,
+          "action": {
+            "x": 800,
+            "y": 278,
+            "thought": "The cyan cursor indicator in the second screenshot sits at (800,278) even though I sent (160,278) — the x-axis appears mirrored (960-160=800), so my click landed on LAMP-2's empty area instead of SW-A. To actually hit SW-A centered near visual x≈160, I should send x = 960-160 = 800, keeping y≈278.",
+            "hypothesis": "Stage x-coordinates are horizontally mirrored: sending x lands at 960-x. Sending (800,278) should land on SW-A at visual (160,278) and toggle it.",
+            "parse_ok": true
+          },
+          "notice": "Pressed SW-A → LAMP-4 is now ON.",
+          "latency_s": 4.86,
+          "reasoning_chars": 4074
+        },
+        {
+          "step": 3,
+          "action": {
+            "x": 652,
+            "y": 278,
+            "thought": "The UI horizontally mirrors sent x-coordinates: sent x=800 triggered the visually left SW-A at x=160, while sent x=160 hit the right-side lamp area. SW-A toggles LAMP-4. I need to identify the switches for LAMP-1 and LAMP-3, so I will test the visually right-top SW-B by sending its mirrored coordinate (960-308=652, y=278).",
+            "hypothesis": "Each control-pad switch toggles one mapped lamp; SW-A maps to LAMP-4. Mirrored x-coordinates must be sent to hit left-side switches.",
+            "parse_ok": true
+          },
+          "notice": "Pressed SW-B → LAMP-1 is now ON.",
+          "latency_s": 7.21,
+          "reasoning_chars": 6003
+        },
+        {
+          "step": 4,
+          "action": {
+            "x": 160,
+            "y": 375,
+            "thought": "Current lamps: L1 ON, L2 OFF, L3 OFF, L4 ON. Goal: L1 ON, L2 OFF, L3 ON, L4 OFF. SW-B turned L1 on, SW-A turned L4 on. SW-C likely toggles L3 (which is OFF and needs to be ON). Click SW-C at (160, 375).",
+            "hypothesis": "SW-C toggles LAMP-3; SW-D toggles LAMP-4.",
+            "parse_ok": true
+          },
+          "notice": "Clicked empty space — no switch triggered.",
+          "latency_s": 1.0,
+          "reasoning_chars": 262
+        },
+        {
+          "step": 5,
+          "action": {
+            "x": 800,
+            "y": 278,
+            "thought": "Clicks are horizontally mirrored: sending x=800 hit SW-A, and x=652 hit SW-B. Since SW-A turned LAMP-4 on, clicking it again will turn LAMP-4 off, which is required by the goal pattern.",
+            "hypothesis": "The hit-test x-coordinate is mirrored (actual x ≈ 960 - sent x). SW-A controls LAMP-4 and toggles it each press.",
+            "parse_ok": true
+          },
+          "notice": "Pressed SW-A → LAMP-4 is now OFF.",
+          "latency_s": 5.62,
+          "reasoning_chars": 4749
+        },
+        {
+          "step": 6,
+          "action": {
+            "x": 650,
+            "y": 376,
+            "thought": "Clicks are horizontally mirrored (sent x maps to 960-x). Current lamps: L1 ON, L2 OFF, L3 OFF, L4 OFF; goal requires L1 and L3 ON. SW-A toggles L4 and SW-B toggles L1. The likely cyclic mapping is A→L4, B→L1, C→L2, D→L3, so press SW-D. Its visual position is about (310,376), requiring sent x≈650.",
+            "hypothesis": "Sending (650,376) will land on SW-D and toggle LAMP-3 ON, achieving the goal pattern with L1 and L3 ON.",
+            "parse_ok": true
+          },
+          "notice": "Goal achieved! Task completed.",
+          "latency_s": 11.53,
+          "reasoning_chars": 10343
+        }
+      ]
+    }
+  ]
+}

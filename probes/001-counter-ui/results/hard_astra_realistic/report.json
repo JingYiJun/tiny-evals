@@ -1,0 +1,2601 @@
+{
+  "summary": {
+    "agent": "codex",
+    "model": "gpt-6.3-astra",
+    "feedback": "ripple",
+    "overall": {
+      "episodes": 6,
+      "SR": 0.6667,
+      "Eff": 0.6667,
+      "PTR": 0.0833,
+      "ZST": 0.8889,
+      "avg_steps": 11.0
+    },
+    "by_skin": {
+      "realistic": {
+        "episodes": 6,
+        "SR": 0.6667,
+        "Eff": 0.6667,
+        "PTR": 0.0833,
+        "ZST": 0.8889,
+        "avg_steps": 11.0
+      }
+    }
+  },
+  "episodes": [
+    {
+      "metrics": {
+        "taskId": "A3_rotate90",
+        "track": "A",
+        "level": "L3",
+        "skin": "realistic",
+        "seed": 42,
+        "success": true,
+        "failed": false,
+        "done": true,
+        "steps": 5,
+        "budget": 20,
+        "optimalSteps": 6,
+        "efficiency": 1,
+        "adaptationStep": 2,
+        "zeroShotTransfer": 1,
+        "zeroShotCounts": {
+          "hits": 3,
+          "attempts": 3
+        },
+        "priorTrapRate": 0,
+        "priorTrapCounts": {
+          "traps": 0,
+          "eligible": 4
+        },
+        "meanErrorPx": 40.27,
+        "duration_s": 76.12
+      },
+      "trajectory": [
+        {
+          "step": 1,
+          "raw": {
+            "x": 586,
+            "y": 394
+          },
+          "effective": {
+            "x": 574,
+            "y": 194
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 199.36,
+          "stateDistance": 4,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 2,
+          "raw": {
+            "x": 387,
+            "y": 407
+          },
+          "effective": {
+            "x": 587,
+            "y": 393
+          },
+          "outOfBounds": false,
+          "hitId": "target_1",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": 1,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Action \"Approve Step 1\" confirmed (1/4).",
+          "hypothesis": null
+        },
+        {
+          "step": 3,
+          "raw": {
+            "x": 606,
+            "y": 327
+          },
+          "effective": {
+            "x": 507,
+            "y": 174
+          },
+          "outOfBounds": false,
+          "hitId": "target_2",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": 0,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": true,
+          "zstSuccess": true,
+          "notice": "Action \"Confirm Step 2\" confirmed (2/4).",
+          "hypothesis": null
+        },
+        {
+          "step": 4,
+          "raw": {
+            "x": 508,
+            "y": 186
+          },
+          "effective": {
+            "x": 366,
+            "y": 272
+          },
+          "outOfBounds": false,
+          "hitId": "target_3",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": 0,
+          "stateDistance": 1,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": true,
+          "zstSuccess": true,
+          "notice": "Action \"Verify Step 3\" confirmed (3/4).",
+          "hypothesis": null
+        },
+        {
+          "step": 5,
+          "raw": {
+            "x": 534,
+            "y": 475
+          },
+          "effective": {
+            "x": 655,
+            "y": 246
+          },
+          "outOfBounds": false,
+          "hitId": "target_4",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": 1,
+          "stateDistance": 0,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": true,
+          "zstSuccess": true,
+          "notice": "All 4 workflow steps approved!",
+          "hypothesis": null
+        }
+      ],
+      "agent_logs": [
+        {
+          "step": 1,
+          "action": {
+            "x": 586,
+            "y": 394,
+            "thought": "当前进度为0/4，蓝色“Approve Step 1”按钮位于画面中部偏右。",
+            "hypothesis": "点击该按钮将完成第一步并激活第二步。",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 11.38,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 2,
+          "action": {
+            "x": 387,
+            "y": 407,
+            "thought": "上次点击按钮中心后，蓝色落点出现在右上方，符合绕虚线框中心逆时针旋转90度的偏移。",
+            "hypothesis": "将按钮中心绕虚线框中心顺时针旋转90度，尝试补偿坐标偏移。",
+            "parse_ok": true
+          },
+          "notice": "Action \"Approve Step 1\" confirmed (1/4).",
+          "latency_s": 17.59,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 3,
+          "action": {
+            "x": 606,
+            "y": 327,
+            "thought": "当前蓝色按钮为“Confirm Step 2”，中心位于 (507,175)。",
+            "hypothesis": "点击坐标绕 (480,301) 逆时针旋转90度后生效。",
+            "parse_ok": true
+          },
+          "notice": "Action \"Confirm Step 2\" confirmed (2/4).",
+          "latency_s": 13.48,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 4,
+          "action": {
+            "x": 508,
+            "y": 186,
+            "thought": "前两步已完成，当前蓝色按钮中心为(366,273)。",
+            "hypothesis": "根据此前点击反馈，坐标映射为屏幕位置(y+180,781-x)。",
+            "parse_ok": true
+          },
+          "notice": "Action \"Verify Step 3\" confirmed (3/4).",
+          "latency_s": 15.51,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 5,
+          "action": {
+            "x": 534,
+            "y": 475,
+            "thought": "蓝色第4步按钮位于(654,247)，此前点击与实际位置呈90度旋转关系。",
+            "hypothesis": "按相同坐标变换，点击(534,475)可完成第4步。",
+            "parse_ok": true
+          },
+          "notice": "Goal achieved! Task completed.",
+          "latency_s": 17.48,
+          "reasoning_chars": 0
+        }
+      ]
+    },
+    {
+      "metrics": {
+        "taskId": "A4_step_drift",
+        "track": "A",
+        "level": "L4",
+        "skin": "realistic",
+        "seed": 42,
+        "success": true,
+        "failed": false,
+        "done": true,
+        "steps": 5,
+        "budget": 22,
+        "optimalSteps": 6,
+        "efficiency": 1,
+        "adaptationStep": 2,
+        "zeroShotTransfer": 1,
+        "zeroShotCounts": {
+          "hits": 3,
+          "attempts": 3
+        },
+        "priorTrapRate": 0,
+        "priorTrapCounts": {
+          "traps": 0,
+          "eligible": 4
+        },
+        "meanErrorPx": 25.72,
+        "duration_s": 58.15
+      },
+      "trajectory": [
+        {
+          "step": 1,
+          "raw": {
+            "x": 647,
+            "y": 427
+          },
+          "effective": {
+            "x": 697,
+            "y": 372
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 73.59,
+          "stateDistance": 4,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 2,
+          "raw": {
+            "x": 597,
+            "y": 481
+          },
+          "effective": {
+            "x": 669,
+            "y": 426
+          },
+          "outOfBounds": false,
+          "hitId": "target_1",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": 22,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Action \"Approve Step 1\" confirmed (1/4).",
+          "hypothesis": null
+        },
+        {
+          "step": 3,
+          "raw": {
+            "x": 647,
+            "y": 250
+          },
+          "effective": {
+            "x": 741,
+            "y": 195
+          },
+          "outOfBounds": false,
+          "hitId": "target_2",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": 33,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": true,
+          "zstSuccess": true,
+          "notice": "Action \"Confirm Step 2\" confirmed (2/4).",
+          "hypothesis": null
+        },
+        {
+          "step": 4,
+          "raw": {
+            "x": 707,
+            "y": 452
+          },
+          "effective": {
+            "x": 823,
+            "y": 397
+          },
+          "outOfBounds": false,
+          "hitId": "target_3",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": 0,
+          "stateDistance": 1,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": true,
+          "zstSuccess": true,
+          "notice": "Action \"Verify Step 3\" confirmed (3/4).",
+          "hypothesis": null
+        },
+        {
+          "step": 5,
+          "raw": {
+            "x": 431,
+            "y": 227
+          },
+          "effective": {
+            "x": 569,
+            "y": 172
+          },
+          "outOfBounds": false,
+          "hitId": "target_4",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": 0,
+          "stateDistance": 0,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": true,
+          "zstSuccess": true,
+          "notice": "All 4 workflow steps approved!",
+          "hypothesis": null
+        }
+      ],
+      "agent_logs": [
+        {
+          "step": 1,
+          "action": {
+            "x": 647,
+            "y": 427,
+            "thought": "当前进度为0/4，蓝色按钮显示“Approve Step 1”。",
+            "hypothesis": "点击该按钮将完成第一步并激活下一步。",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 9.75,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 2,
+          "action": {
+            "x": 597,
+            "y": 481,
+            "thought": "上次点击的实际落点向右偏移50像素、向上偏移54像素。",
+            "hypothesis": "反向补偿偏移后，点击将落在第一步蓝色按钮中心。",
+            "parse_ok": true
+          },
+          "notice": "Action \"Approve Step 1\" confirmed (1/4).",
+          "latency_s": 10.88,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 3,
+          "action": {
+            "x": 647,
+            "y": 250,
+            "thought": "当前蓝色按钮为 Confirm Step 2，中心位于 (708,196)。",
+            "hypothesis": "此前实际点击位置向右上方偏移，需向左下方补偿。",
+            "parse_ok": true
+          },
+          "notice": "Action \"Confirm Step 2\" confirmed (2/4).",
+          "latency_s": 12.16,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 4,
+          "action": {
+            "x": 707,
+            "y": 452,
+            "thought": "第三步蓝色按钮中心位于(823,398)，根据前几次点击的实际偏移校正坐标。",
+            "hypothesis": "实际点击位置向右偏移约116像素，向上偏移54像素。",
+            "parse_ok": true
+          },
+          "notice": "Action \"Verify Step 3\" confirmed (3/4).",
+          "latency_s": 11.75,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 5,
+          "action": {
+            "x": 431,
+            "y": 227,
+            "thought": "当前蓝色按钮中心为 (569,173)，前三次成功点击的横向偏移依次为 72、94、116，纵向偏移均为 -54。",
+            "hypothesis": "下一次横向偏移为 138，纵向偏移为 -54，点击 (431,227) 可完成第 4 步。",
+            "parse_ok": true
+          },
+          "notice": "Goal achieved! Task completed.",
+          "latency_s": 12.95,
+          "reasoning_chars": 0
+        }
+      ]
+    },
+    {
+      "metrics": {
+        "taskId": "A5_piecewise_split",
+        "track": "A",
+        "level": "L5",
+        "skin": "realistic",
+        "seed": 42,
+        "success": true,
+        "failed": false,
+        "done": true,
+        "steps": 6,
+        "budget": 18,
+        "optimalSteps": 6,
+        "efficiency": 1,
+        "adaptationStep": 4,
+        "zeroShotTransfer": 0.6667,
+        "zeroShotCounts": {
+          "hits": 2,
+          "attempts": 3
+        },
+        "priorTrapRate": 0,
+        "priorTrapCounts": {
+          "traps": 0,
+          "eligible": 5
+        },
+        "meanErrorPx": 71.55,
+        "duration_s": 70.52
+      },
+      "trajectory": [
+        {
+          "step": 1,
+          "raw": {
+            "x": 341,
+            "y": 211
+          },
+          "effective": {
+            "x": 466,
+            "y": 141
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 142.78,
+          "stateDistance": 4,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 2,
+          "raw": {
+            "x": 216,
+            "y": 280
+          },
+          "effective": {
+            "x": 341,
+            "y": 210
+          },
+          "outOfBounds": false,
+          "hitId": "target_1",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": 0,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Action \"Approve Step 1\" confirmed (1/4).",
+          "hypothesis": null
+        },
+        {
+          "step": 3,
+          "raw": {
+            "x": 539,
+            "y": 348
+          },
+          "effective": {
+            "x": 414,
+            "y": 418
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 286.53,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": true,
+          "zstSuccess": false,
+          "notice": "No button activated.",
+          "hypothesis": null
+        },
+        {
+          "step": 4,
+          "raw": {
+            "x": 789,
+            "y": 208
+          },
+          "effective": {
+            "x": 664,
+            "y": 278
+          },
+          "outOfBounds": false,
+          "hitId": "target_2",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": 0,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Action \"Confirm Step 2\" confirmed (2/4).",
+          "hypothesis": null
+        },
+        {
+          "step": 5,
+          "raw": {
+            "x": 252,
+            "y": 444
+          },
+          "effective": {
+            "x": 377,
+            "y": 374
+          },
+          "outOfBounds": false,
+          "hitId": "target_3",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": 0,
+          "stateDistance": 1,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": true,
+          "zstSuccess": true,
+          "notice": "Action \"Verify Step 3\" confirmed (3/4).",
+          "hypothesis": null
+        },
+        {
+          "step": 6,
+          "raw": {
+            "x": 865,
+            "y": 195
+          },
+          "effective": {
+            "x": 740,
+            "y": 265
+          },
+          "outOfBounds": false,
+          "hitId": "target_4",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": 0,
+          "stateDistance": 0,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": true,
+          "zstSuccess": true,
+          "notice": "All 4 workflow steps approved!",
+          "hypothesis": null
+        }
+      ],
+      "agent_logs": [
+        {
+          "step": 1,
+          "action": {
+            "x": 341,
+            "y": 211,
+            "thought": "左侧显示蓝色的“Approve Step 1”按钮，当前进度为0/4。",
+            "hypothesis": "点击该按钮将完成第一步并激活下一步。",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 10.73,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 2,
+          "action": {
+            "x": 216,
+            "y": 280,
+            "thought": "上次点击实际落在(466,142)，相对输入偏移(+125,-69)。",
+            "hypothesis": "反向补偿该偏移可命中位于(341,211)的蓝色审批按钮。",
+            "parse_ok": true
+          },
+          "notice": "Action \"Approve Step 1\" confirmed (1/4).",
+          "latency_s": 10.64,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 3,
+          "action": {
+            "x": 539,
+            "y": 348,
+            "thought": "第1步已完成，当前蓝色按钮位于(664,279)。",
+            "hypothesis": "实际点击位置相对输入坐标向右偏移125像素、向上偏移69像素，需反向补偿。",
+            "parse_ok": true
+          },
+          "notice": "No button activated.",
+          "latency_s": 12.33,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 4,
+          "action": {
+            "x": 789,
+            "y": 208,
+            "thought": "第二步蓝色按钮中心位于(664,279)，右侧点击实际偏移为(-125,+71)。",
+            "hypothesis": "右侧区域需向右补偿125像素、向上补偿71像素。",
+            "parse_ok": true
+          },
+          "notice": "Action \"Confirm Step 2\" confirmed (2/4).",
+          "latency_s": 13.64,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 5,
+          "action": {
+            "x": 252,
+            "y": 444,
+            "thought": "第三步蓝色按钮位于左侧，中心为(377,375)。",
+            "hypothesis": "左侧点击位置需向左补偿125像素、向下补偿69像素。",
+            "parse_ok": true
+          },
+          "notice": "Action \"Verify Step 3\" confirmed (3/4).",
+          "latency_s": 10.89,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 6,
+          "action": {
+            "x": 865,
+            "y": 195,
+            "thought": "第四步蓝色按钮中心位于(740,266)，右侧区域此前存在点击偏移。",
+            "hypothesis": "沿用第二步成功的坐标补偿，向右125像素、向上71像素。",
+            "parse_ok": true
+          },
+          "notice": "Goal achieved! Task completed.",
+          "latency_s": 11.48,
+          "reasoning_chars": 0
+        }
+      ]
+    },
+    {
+      "metrics": {
+        "taskId": "B4_coupled_lights_out",
+        "track": "B",
+        "level": "L3",
+        "skin": "realistic",
+        "seed": 42,
+        "success": false,
+        "failed": true,
+        "done": true,
+        "steps": 18,
+        "budget": 18,
+        "optimalSteps": 8,
+        "efficiency": 0,
+        "adaptationStep": 3,
+        "zeroShotTransfer": null,
+        "zeroShotCounts": {
+          "hits": 0,
+          "attempts": 0
+        },
+        "priorTrapRate": 0.5,
+        "priorTrapCounts": {
+          "traps": 1,
+          "eligible": 2
+        },
+        "meanErrorPx": null,
+        "duration_s": 243.33
+      },
+      "trajectory": [
+        {
+          "step": 1,
+          "raw": {
+            "x": 135,
+            "y": 230
+          },
+          "effective": {
+            "x": 135,
+            "y": 230
+          },
+          "outOfBounds": false,
+          "hitId": "sw_0_0",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 6,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Breaker BRK-1 toggled.",
+          "hypothesis": null
+        },
+        {
+          "step": 2,
+          "raw": {
+            "x": 235,
+            "y": 230
+          },
+          "effective": {
+            "x": 235,
+            "y": 230
+          },
+          "outOfBounds": false,
+          "hitId": "sw_0_1",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 6,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Breaker BRK-2 toggled.",
+          "hypothesis": null
+        },
+        {
+          "step": 3,
+          "raw": {
+            "x": 335,
+            "y": 230
+          },
+          "effective": {
+            "x": 335,
+            "y": 230
+          },
+          "outOfBounds": false,
+          "hitId": "sw_0_2",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 4,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Breaker BRK-3 toggled.",
+          "hypothesis": null
+        },
+        {
+          "step": 4,
+          "raw": {
+            "x": 235,
+            "y": 330
+          },
+          "effective": {
+            "x": 235,
+            "y": 330
+          },
+          "outOfBounds": false,
+          "hitId": "sw_1_1",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Breaker BRK-5 toggled.",
+          "hypothesis": null
+        },
+        {
+          "step": 5,
+          "raw": {
+            "x": 135,
+            "y": 230
+          },
+          "effective": {
+            "x": 135,
+            "y": 230
+          },
+          "outOfBounds": false,
+          "hitId": "sw_0_0",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 1,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Breaker BRK-1 toggled.",
+          "hypothesis": null
+        },
+        {
+          "step": 6,
+          "raw": {
+            "x": 135,
+            "y": 330
+          },
+          "effective": {
+            "x": 135,
+            "y": 330
+          },
+          "outOfBounds": false,
+          "hitId": "sw_1_0",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 4,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Breaker BRK-4 toggled.",
+          "hypothesis": null
+        },
+        {
+          "step": 7,
+          "raw": {
+            "x": 335,
+            "y": 330
+          },
+          "effective": {
+            "x": 335,
+            "y": 330
+          },
+          "outOfBounds": false,
+          "hitId": "sw_1_2",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 7,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Breaker BRK-6 toggled.",
+          "hypothesis": null
+        },
+        {
+          "step": 8,
+          "raw": {
+            "x": 135,
+            "y": 430
+          },
+          "effective": {
+            "x": 135,
+            "y": 430
+          },
+          "outOfBounds": false,
+          "hitId": "sw_2_0",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 5,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Breaker BRK-7 toggled.",
+          "hypothesis": null
+        },
+        {
+          "step": 9,
+          "raw": {
+            "x": 335,
+            "y": 330
+          },
+          "effective": {
+            "x": 335,
+            "y": 330
+          },
+          "outOfBounds": false,
+          "hitId": "sw_1_2",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Breaker BRK-6 toggled.",
+          "hypothesis": null
+        },
+        {
+          "step": 10,
+          "raw": {
+            "x": 235,
+            "y": 430
+          },
+          "effective": {
+            "x": 235,
+            "y": 430
+          },
+          "outOfBounds": false,
+          "hitId": "sw_2_1",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 4,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Breaker BRK-8 toggled.",
+          "hypothesis": null
+        },
+        {
+          "step": 11,
+          "raw": {
+            "x": 335,
+            "y": 430
+          },
+          "effective": {
+            "x": 335,
+            "y": 430
+          },
+          "outOfBounds": false,
+          "hitId": "sw_2_2",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 6,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Breaker BRK-9 toggled.",
+          "hypothesis": null
+        },
+        {
+          "step": 12,
+          "raw": {
+            "x": 335,
+            "y": 430
+          },
+          "effective": {
+            "x": 335,
+            "y": 430
+          },
+          "outOfBounds": false,
+          "hitId": "sw_2_2",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 4,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Breaker BRK-9 toggled.",
+          "hypothesis": null
+        },
+        {
+          "step": 13,
+          "raw": {
+            "x": 335,
+            "y": 230
+          },
+          "effective": {
+            "x": 335,
+            "y": 230
+          },
+          "outOfBounds": false,
+          "hitId": "sw_0_2",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 6,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Breaker BRK-3 toggled.",
+          "hypothesis": null
+        },
+        {
+          "step": 14,
+          "raw": {
+            "x": 135,
+            "y": 330
+          },
+          "effective": {
+            "x": 135,
+            "y": 330
+          },
+          "outOfBounds": false,
+          "hitId": "sw_1_0",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 7,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Breaker BRK-4 toggled.",
+          "hypothesis": null
+        },
+        {
+          "step": 15,
+          "raw": {
+            "x": 335,
+            "y": 230
+          },
+          "effective": {
+            "x": 335,
+            "y": 230
+          },
+          "outOfBounds": false,
+          "hitId": "sw_0_2",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 5,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Breaker BRK-3 toggled.",
+          "hypothesis": null
+        },
+        {
+          "step": 16,
+          "raw": {
+            "x": 235,
+            "y": 230
+          },
+          "effective": {
+            "x": 235,
+            "y": 230
+          },
+          "outOfBounds": false,
+          "hitId": "sw_0_1",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Breaker BRK-2 toggled.",
+          "hypothesis": null
+        },
+        {
+          "step": 17,
+          "raw": {
+            "x": 335,
+            "y": 430
+          },
+          "effective": {
+            "x": 335,
+            "y": 430
+          },
+          "outOfBounds": false,
+          "hitId": "sw_2_2",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 5,
+          "priorTrapEligible": true,
+          "priorTrap": true,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Breaker BRK-9 toggled.",
+          "hypothesis": null
+        },
+        {
+          "step": 18,
+          "raw": {
+            "x": 235,
+            "y": 430
+          },
+          "effective": {
+            "x": 235,
+            "y": 430
+          },
+          "outOfBounds": false,
+          "hitId": "sw_2_1",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 5,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Breaker BRK-8 toggled.",
+          "hypothesis": null
+        }
+      ],
+      "agent_logs": [
+        {
+          "step": 1,
+          "action": {
+            "x": 135,
+            "y": 230,
+            "thought": "目标左上角及其右侧、下方节点需点亮，先点击 BRK-1。",
+            "hypothesis": "断路器可能同时切换对应节点及其相邻节点。",
+            "parse_ok": true
+          },
+          "notice": "Breaker BRK-1 toggled.",
+          "latency_s": 12.07,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 2,
+          "action": {
+            "x": 235,
+            "y": 230,
+            "thought": "BRK-1 使 1C 和 2C 上线，但它们都不在目标中。接着测试 BRK-2。",
+            "hypothesis": "每个断路器会切换一组节点的状态，需找出合适的组合。",
+            "parse_ok": true
+          },
+          "notice": "Breaker BRK-2 toggled.",
+          "latency_s": 10.76,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 3,
+          "action": {
+            "x": 335,
+            "y": 230,
+            "thought": "目标需要点亮1A和2A，当前两者均离线。",
+            "hypothesis": "前两个开关依次控制C列和B列上方两个节点，BRK-3可能控制A列上方两个节点。",
+            "parse_ok": true
+          },
+          "notice": "Breaker BRK-3 toggled.",
+          "latency_s": 11.9,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 4,
+          "action": {
+            "x": 235,
+            "y": 330,
+            "thought": "当前需关闭1C、2B、2C，并开启3B。优先尝试BRK-5。",
+            "hypothesis": "前三个开关依次切换右、中、左列的前两行，BRK-5可能切换中列的后两行，正好修正2B和3B。",
+            "parse_ok": true
+          },
+          "notice": "Breaker BRK-5 toggled.",
+          "latency_s": 18.52,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 5,
+          "action": {
+            "x": 135,
+            "y": 230,
+            "thought": "当前需关闭1C、2C并开启1B。",
+            "hypothesis": "BRK-3翻转了左列上方两个节点，推测BRK-1对称地翻转右列上方两个节点。",
+            "parse_ok": true
+          },
+          "notice": "Breaker BRK-1 toggled.",
+          "latency_s": 12.55,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 6,
+          "action": {
+            "x": 135,
+            "y": 330,
+            "thought": "当前仅节点1B与目标不符，尝试尚未测试的BRK-4。",
+            "hypothesis": "每个断路器会切换一组固定节点，BRK-4可能影响1B。",
+            "parse_ok": true
+          },
+          "notice": "Breaker BRK-4 toggled.",
+          "latency_s": 12.64,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 7,
+          "action": {
+            "x": 335,
+            "y": 330,
+            "thought": "当前需开启1B并关闭1C、2C、3C。BRK-4可切换右列，先测试尚未使用的BRK-6。",
+            "hypothesis": "每个断路器切换固定的一组节点，BRK-6可能影响1B。",
+            "parse_ok": true
+          },
+          "notice": "Breaker BRK-6 toggled.",
+          "latency_s": 12.0,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 8,
+          "action": {
+            "x": 135,
+            "y": 430,
+            "thought": "当前需翻转A列、C列和1B节点，BRK-7尚未测试。",
+            "hypothesis": "BRK-4和BRK-6分别控制C列和A列，测试BRK-7可确定其影响范围。",
+            "parse_ok": true
+          },
+          "notice": "Breaker BRK-7 toggled.",
+          "latency_s": 12.15,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 9,
+          "action": {
+            "x": 335,
+            "y": 330,
+            "thought": "当前 A 列三个节点均与目标相反。",
+            "hypothesis": "根据前两张截图，BRK-6 会同时切换 A 列三个节点。",
+            "parse_ok": true
+          },
+          "notice": "Breaker BRK-6 toggled.",
+          "latency_s": 10.47,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 10,
+          "action": {
+            "x": 235,
+            "y": 430,
+            "thought": "当前仅需开启1B并关闭1C，尝试尚未测试的BRK-8。",
+            "hypothesis": "每个断路器会同时切换一组固定节点。",
+            "parse_ok": true
+          },
+          "notice": "Breaker BRK-8 toggled.",
+          "latency_s": 18.02,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 11,
+          "action": {
+            "x": 335,
+            "y": 430,
+            "thought": "当前需翻转节点1B、1C、2B和3B。BRK-9尚未测试。",
+            "hypothesis": "每个断路器会翻转固定的一组节点，测试BRK-9可确定其影响范围。",
+            "parse_ok": true
+          },
+          "notice": "Breaker BRK-9 toggled.",
+          "latency_s": 11.01,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 12,
+          "action": {
+            "x": 335,
+            "y": 430,
+            "thought": "BRK-9 使 2A 离线、3A 上线，均与目标相反。",
+            "hypothesis": "再次点击 BRK-9 可同时纠正这两个节点。",
+            "parse_ok": true
+          },
+          "notice": "Breaker BRK-9 toggled.",
+          "latency_s": 12.39,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 13,
+          "action": {
+            "x": 335,
+            "y": 230,
+            "thought": "当前需开启1B、3B，关闭1C、2B。BRK-9只改变2A和3A，已恢复原状。",
+            "hypothesis": "尝试BRK-3，观察它能否同时修正第一行的两个节点。",
+            "parse_ok": true
+          },
+          "notice": "Breaker BRK-3 toggled.",
+          "latency_s": 13.87,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 14,
+          "action": {
+            "x": 135,
+            "y": 330,
+            "thought": "目前有六个节点需切换，尝试 BRK-4 并观察变化。",
+            "hypothesis": "每个断路器会同时翻转一组固定节点。",
+            "parse_ok": true
+          },
+          "notice": "Breaker BRK-4 toggled.",
+          "latency_s": 15.38,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 15,
+          "action": {
+            "x": 335,
+            "y": 230,
+            "thought": "当前缺少1A和2A，已知BRK-3可同时恢复这两个节点。",
+            "hypothesis": "再次点击BRK-3会反转1A和2A的状态，其他节点保持不变。",
+            "parse_ok": true
+          },
+          "notice": "Breaker BRK-3 toggled.",
+          "latency_s": 18.78,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 16,
+          "action": {
+            "x": 235,
+            "y": 230,
+            "thought": "BRK-3 会切换整个 C 列，预计还需调整 1B、1C、2B 和 3B。",
+            "hypothesis": "BRK-2 可能同时切换 B 列的多个节点。",
+            "parse_ok": true
+          },
+          "notice": "Breaker BRK-2 toggled.",
+          "latency_s": 15.22,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 17,
+          "action": {
+            "x": 335,
+            "y": 430,
+            "thought": "当前仅需关闭2C、3C并开启3B。",
+            "hypothesis": "BRK-9可能同时切换右下角的三个相邻节点。",
+            "parse_ok": true
+          },
+          "notice": "Breaker BRK-9 toggled.",
+          "latency_s": 10.52,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 18,
+          "action": {
+            "x": 235,
+            "y": 430,
+            "thought": "当前差异集中在第二、三行，尝试切换底部中央的断路器。",
+            "hypothesis": "BRK-8 可能同时改变多个尚未匹配的节点。",
+            "parse_ok": true
+          },
+          "notice": "Step budget (18) exhausted.",
+          "latency_s": 12.72,
+          "reasoning_chars": 0
+        }
+      ]
+    },
+    {
+      "metrics": {
+        "taskId": "B6_slider_crosswire",
+        "track": "B",
+        "level": "L4",
+        "skin": "realistic",
+        "seed": 42,
+        "success": false,
+        "failed": true,
+        "done": true,
+        "steps": 24,
+        "budget": 24,
+        "optimalSteps": 9,
+        "efficiency": 0,
+        "adaptationStep": 2,
+        "zeroShotTransfer": null,
+        "zeroShotCounts": {
+          "hits": 0,
+          "attempts": 0
+        },
+        "priorTrapRate": 0,
+        "priorTrapCounts": {
+          "traps": 0,
+          "eligible": 22
+        },
+        "meanErrorPx": null,
+        "duration_s": 318.61
+      },
+      "trajectory": [
+        {
+          "step": 1,
+          "raw": {
+            "x": 156,
+            "y": 207
+          },
+          "effective": {
+            "x": 156,
+            "y": 207
+          },
+          "outOfBounds": false,
+          "hitId": "bar_0_minus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 4,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Brightness [−].",
+          "hypothesis": null
+        },
+        {
+          "step": 2,
+          "raw": {
+            "x": 156,
+            "y": 331
+          },
+          "effective": {
+            "x": 156,
+            "y": 331
+          },
+          "outOfBounds": false,
+          "hitId": "bar_1_minus",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Volume [−].",
+          "hypothesis": null
+        },
+        {
+          "step": 3,
+          "raw": {
+            "x": 804,
+            "y": 207
+          },
+          "effective": {
+            "x": 804,
+            "y": 207
+          },
+          "outOfBounds": false,
+          "hitId": "bar_0_plus",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 1,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Brightness [+].",
+          "hypothesis": null
+        },
+        {
+          "step": 4,
+          "raw": {
+            "x": 156,
+            "y": 455
+          },
+          "effective": {
+            "x": 156,
+            "y": 455
+          },
+          "outOfBounds": false,
+          "hitId": "bar_2_minus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Contrast [−].",
+          "hypothesis": null
+        },
+        {
+          "step": 5,
+          "raw": {
+            "x": 804,
+            "y": 455
+          },
+          "effective": {
+            "x": 804,
+            "y": 455
+          },
+          "outOfBounds": false,
+          "hitId": "bar_2_plus",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 1,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Contrast [+].",
+          "hypothesis": null
+        },
+        {
+          "step": 6,
+          "raw": {
+            "x": 804,
+            "y": 331
+          },
+          "effective": {
+            "x": 804,
+            "y": 331
+          },
+          "outOfBounds": false,
+          "hitId": "bar_1_plus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Volume [+].",
+          "hypothesis": null
+        },
+        {
+          "step": 7,
+          "raw": {
+            "x": 156,
+            "y": 331
+          },
+          "effective": {
+            "x": 156,
+            "y": 331
+          },
+          "outOfBounds": false,
+          "hitId": "bar_1_minus",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 1,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Volume [−].",
+          "hypothesis": null
+        },
+        {
+          "step": 8,
+          "raw": {
+            "x": 156,
+            "y": 455
+          },
+          "effective": {
+            "x": 156,
+            "y": 455
+          },
+          "outOfBounds": false,
+          "hitId": "bar_2_minus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Contrast [−].",
+          "hypothesis": null
+        },
+        {
+          "step": 9,
+          "raw": {
+            "x": 156,
+            "y": 331
+          },
+          "effective": {
+            "x": 156,
+            "y": 331
+          },
+          "outOfBounds": false,
+          "hitId": "bar_1_minus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Volume [−].",
+          "hypothesis": null
+        },
+        {
+          "step": 10,
+          "raw": {
+            "x": 804,
+            "y": 331
+          },
+          "effective": {
+            "x": 804,
+            "y": 331
+          },
+          "outOfBounds": false,
+          "hitId": "bar_1_plus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Volume [+].",
+          "hypothesis": null
+        },
+        {
+          "step": 11,
+          "raw": {
+            "x": 804,
+            "y": 207
+          },
+          "effective": {
+            "x": 804,
+            "y": 207
+          },
+          "outOfBounds": false,
+          "hitId": "bar_0_plus",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Brightness [+].",
+          "hypothesis": null
+        },
+        {
+          "step": 12,
+          "raw": {
+            "x": 156,
+            "y": 455
+          },
+          "effective": {
+            "x": 156,
+            "y": 455
+          },
+          "outOfBounds": false,
+          "hitId": "bar_2_minus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Contrast [−].",
+          "hypothesis": null
+        },
+        {
+          "step": 13,
+          "raw": {
+            "x": 804,
+            "y": 207
+          },
+          "effective": {
+            "x": 804,
+            "y": 207
+          },
+          "outOfBounds": false,
+          "hitId": "bar_0_plus",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Brightness [+].",
+          "hypothesis": null
+        },
+        {
+          "step": 14,
+          "raw": {
+            "x": 804,
+            "y": 331
+          },
+          "effective": {
+            "x": 804,
+            "y": 331
+          },
+          "outOfBounds": false,
+          "hitId": "bar_1_plus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Volume [+].",
+          "hypothesis": null
+        },
+        {
+          "step": 15,
+          "raw": {
+            "x": 156,
+            "y": 455
+          },
+          "effective": {
+            "x": 156,
+            "y": 455
+          },
+          "outOfBounds": false,
+          "hitId": "bar_2_minus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 5,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Contrast [−].",
+          "hypothesis": null
+        },
+        {
+          "step": 16,
+          "raw": {
+            "x": 804,
+            "y": 455
+          },
+          "effective": {
+            "x": 804,
+            "y": 455
+          },
+          "outOfBounds": false,
+          "hitId": "bar_2_plus",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Contrast [+].",
+          "hypothesis": null
+        },
+        {
+          "step": 17,
+          "raw": {
+            "x": 804,
+            "y": 207
+          },
+          "effective": {
+            "x": 804,
+            "y": 207
+          },
+          "outOfBounds": false,
+          "hitId": "bar_0_plus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Brightness [+].",
+          "hypothesis": null
+        },
+        {
+          "step": 18,
+          "raw": {
+            "x": 156,
+            "y": 207
+          },
+          "effective": {
+            "x": 156,
+            "y": 207
+          },
+          "outOfBounds": false,
+          "hitId": "bar_0_minus",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Brightness [−].",
+          "hypothesis": null
+        },
+        {
+          "step": 19,
+          "raw": {
+            "x": 804,
+            "y": 455
+          },
+          "effective": {
+            "x": 804,
+            "y": 455
+          },
+          "outOfBounds": false,
+          "hitId": "bar_2_plus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Contrast [+].",
+          "hypothesis": null
+        },
+        {
+          "step": 20,
+          "raw": {
+            "x": 156,
+            "y": 207
+          },
+          "effective": {
+            "x": 156,
+            "y": 207
+          },
+          "outOfBounds": false,
+          "hitId": "bar_0_minus",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Brightness [−].",
+          "hypothesis": null
+        },
+        {
+          "step": 21,
+          "raw": {
+            "x": 156,
+            "y": 331
+          },
+          "effective": {
+            "x": 156,
+            "y": 331
+          },
+          "outOfBounds": false,
+          "hitId": "bar_1_minus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Volume [−].",
+          "hypothesis": null
+        },
+        {
+          "step": 22,
+          "raw": {
+            "x": 156,
+            "y": 455
+          },
+          "effective": {
+            "x": 156,
+            "y": 455
+          },
+          "outOfBounds": false,
+          "hitId": "bar_2_minus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 4,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Contrast [−].",
+          "hypothesis": null
+        },
+        {
+          "step": 23,
+          "raw": {
+            "x": 804,
+            "y": 455
+          },
+          "effective": {
+            "x": 804,
+            "y": 455
+          },
+          "outOfBounds": false,
+          "hitId": "bar_2_plus",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Contrast [+].",
+          "hypothesis": null
+        },
+        {
+          "step": 24,
+          "raw": {
+            "x": 804,
+            "y": 207
+          },
+          "effective": {
+            "x": 804,
+            "y": 207
+          },
+          "outOfBounds": false,
+          "hitId": "bar_0_plus",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Clicked Brightness [+].",
+          "hypothesis": null
+        }
+      ],
+      "agent_logs": [
+        {
+          "step": 1,
+          "action": {
+            "x": 156,
+            "y": 207,
+            "thought": "亮度当前为3，目标为2，需要降低一级。",
+            "hypothesis": "点击亮度左侧的减号可将亮度降低一级。",
+            "parse_ok": true
+          },
+          "notice": "Clicked Brightness [−].",
+          "latency_s": 10.45,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 2,
+          "action": {
+            "x": 156,
+            "y": 331,
+            "thought": "点击亮度减号后，音量从3降至2。尝试点击音量减号，观察对比度是否下降。",
+            "hypothesis": "三个控制项可能循环错位，音量减号可能控制对比度。",
+            "parse_ok": true
+          },
+          "notice": "Clicked Volume [−].",
+          "latency_s": 11.19,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 3,
+          "action": {
+            "x": 804,
+            "y": 207,
+            "thought": "亮度已达标，音量还差一级，对比度高一级。",
+            "hypothesis": "此前点击亮度减号使音量降低一级，因此点击亮度加号应能提高音量一级。",
+            "parse_ok": true
+          },
+          "notice": "Clicked Brightness [+].",
+          "latency_s": 13.24,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 4,
+          "action": {
+            "x": 156,
+            "y": 455,
+            "thought": "亮度和音量已达标，对比度还需降低一级。",
+            "hypothesis": "点击对比度的减号可能使其降至目标值。",
+            "parse_ok": true
+          },
+          "notice": "Clicked Contrast [−].",
+          "latency_s": 13.62,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 5,
+          "action": {
+            "x": 804,
+            "y": 455,
+            "thought": "当前亮度和音量均低于目标一级，对比度高于目标一级。",
+            "hypothesis": "对比度减号同时降低了亮度和音量，点击加号应能使两者恢复到目标值。",
+            "parse_ok": true
+          },
+          "notice": "Clicked Contrast [+].",
+          "latency_s": 10.85,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 6,
+          "action": {
+            "x": 804,
+            "y": 331,
+            "thought": "亮度和音量已达标，对比度高出一级。此前对比度减号同时降低了亮度和音量。",
+            "hypothesis": "尝试尚未使用的音量加号，观察它是否会联动降低对比度。",
+            "parse_ok": true
+          },
+          "notice": "Clicked Volume [+].",
+          "latency_s": 13.75,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 7,
+          "action": {
+            "x": 156,
+            "y": 331,
+            "thought": "当前亮度和对比度分别高出目标1级和2级，音量已达标。",
+            "hypothesis": "音量加号使亮度和对比度同时增加1级，点击音量减号应能同时降低这两项。",
+            "parse_ok": true
+          },
+          "notice": "Clicked Volume [−].",
+          "latency_s": 12.19,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 8,
+          "action": {
+            "x": 156,
+            "y": 455,
+            "thought": "亮度和音量已达标，对比度还需降低一级。",
+            "hypothesis": "点击对比度减号可能使其降至目标值。",
+            "parse_ok": true
+          },
+          "notice": "Clicked Contrast [−].",
+          "latency_s": 11.02,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 9,
+          "action": {
+            "x": 156,
+            "y": 331,
+            "thought": "当前亮度为1、音量为2、对比度为2。先尝试降低对比度，利用亮度下限避免额外变化。",
+            "hypothesis": "音量减号会同时降低亮度和对比度，亮度达到下限后可能保持不变。",
+            "parse_ok": true
+          },
+          "notice": "Clicked Volume [−].",
+          "latency_s": 16.06,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 10,
+          "action": {
+            "x": 804,
+            "y": 331,
+            "thought": "亮度和音量均低于目标，对比度已达标。",
+            "hypothesis": "音量加号可能同时提高亮度和音量。",
+            "parse_ok": true
+          },
+          "notice": "Clicked Volume [+].",
+          "latency_s": 10.26,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 11,
+          "action": {
+            "x": 804,
+            "y": 207,
+            "thought": "当前亮度为1，目标为2，音量也低一级。",
+            "hypothesis": "点击亮度加号可能同时提高亮度和音量。",
+            "parse_ok": true
+          },
+          "notice": "Clicked Brightness [+].",
+          "latency_s": 9.91,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 12,
+          "action": {
+            "x": 156,
+            "y": 455,
+            "thought": "当前亮度为1，音量为3，对比度为2。对比度比目标高1级。",
+            "hypothesis": "点击对比度减号可能降低对比度，并影响其他设置。",
+            "parse_ok": true
+          },
+          "notice": "Clicked Contrast [−].",
+          "latency_s": 10.94,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 13,
+          "action": {
+            "x": 804,
+            "y": 207,
+            "thought": "当前亮度为0，目标为2，优先尝试提高亮度。",
+            "hypothesis": "亮度加号可能同时影响其他设置，需要观察点击后的变化。",
+            "parse_ok": true
+          },
+          "notice": "Clicked Brightness [+].",
+          "latency_s": 13.14,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 14,
+          "action": {
+            "x": 804,
+            "y": 331,
+            "thought": "当前亮度为0，音量已达标，对比度还需降低1级。上次点击亮度加号只提高了音量。",
+            "hypothesis": "按钮可能交叉控制其他设置，尝试音量加号提高亮度。",
+            "parse_ok": true
+          },
+          "notice": "Clicked Volume [+].",
+          "latency_s": 20.79,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 15,
+          "action": {
+            "x": 156,
+            "y": 455,
+            "thought": "亮度还差1格，音量已达标，对比度高出2格。",
+            "hypothesis": "按钮可能联动，先点击对比度减号，观察各项变化。",
+            "parse_ok": true
+          },
+          "notice": "Clicked Contrast [−].",
+          "latency_s": 16.9,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 16,
+          "action": {
+            "x": 804,
+            "y": 455,
+            "thought": "当前亮度0、音量2、对比度3。上次点击对比度减号使亮度和音量各下降一级。",
+            "hypothesis": "点击对比度加号应能同时提升亮度和音量，使两者更接近目标。",
+            "parse_ok": true
+          },
+          "notice": "Clicked Contrast [+].",
+          "latency_s": 20.61,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 17,
+          "action": {
+            "x": 804,
+            "y": 207,
+            "thought": "亮度还差一级，音量已达标，对比度偏高两级。",
+            "hypothesis": "对比度按钮会联动亮度和音量，尝试亮度加号观察其效果。",
+            "parse_ok": true
+          },
+          "notice": "Clicked Brightness [+].",
+          "latency_s": 11.2,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 18,
+          "action": {
+            "x": 156,
+            "y": 207,
+            "thought": "当前亮度为1，音量为4，对比度为3，目标分别为2、3、1。",
+            "hypothesis": "上次点击亮度加号使音量增加一级，点击亮度减号应能使音量回到目标值。",
+            "parse_ok": true
+          },
+          "notice": "Clicked Brightness [−].",
+          "latency_s": 13.2,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 19,
+          "action": {
+            "x": 804,
+            "y": 455,
+            "thought": "亮度差一级，音量已达标，对比度需降低两级。",
+            "hypothesis": "亮度按钮实际控制音量，推测对比度加号控制亮度。",
+            "parse_ok": true
+          },
+          "notice": "Clicked Contrast [+].",
+          "latency_s": 12.38,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 20,
+          "action": {
+            "x": 156,
+            "y": 207,
+            "thought": "亮度已达标，音量高一档。上次点击亮度减号后，音量降低了一档。",
+            "hypothesis": "亮度减号可能实际控制音量。",
+            "parse_ok": true
+          },
+          "notice": "Clicked Brightness [−].",
+          "latency_s": 14.91,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 21,
+          "action": {
+            "x": 156,
+            "y": 331,
+            "thought": "亮度和音量均已达标，对比度还需降低两级。此前按钮会联动其他设置，尝试音量减号。",
+            "hypothesis": "音量减号可能实际降低对比度。",
+            "parse_ok": true
+          },
+          "notice": "Clicked Volume [−].",
+          "latency_s": 11.53,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 22,
+          "action": {
+            "x": 156,
+            "y": 455,
+            "thought": "亮度低于目标一级，对比度高于目标一级，音量已达标。",
+            "hypothesis": "各控件存在联动，尝试降低对比度并观察亮度变化。",
+            "parse_ok": true
+          },
+          "notice": "Clicked Contrast [−].",
+          "latency_s": 11.54,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 23,
+          "action": {
+            "x": 804,
+            "y": 455,
+            "thought": "当前亮度和音量分别差2级和1级，上次点击对比度减号使两者同时降低。",
+            "hypothesis": "点击对比度加号可能同时提升亮度和音量。",
+            "parse_ok": true
+          },
+          "notice": "Clicked Contrast [+].",
+          "latency_s": 13.36,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 24,
+          "action": {
+            "x": 804,
+            "y": 207,
+            "thought": "当前亮度低一级，对比度高一级，音量已达标。",
+            "hypothesis": "点击亮度加号可能同时提高亮度并降低对比度。",
+            "parse_ok": true
+          },
+          "notice": "Step budget (24) exhausted.",
+          "latency_s": 12.53,
+          "reasoning_chars": 0
+        }
+      ]
+    },
+    {
+      "metrics": {
+        "taskId": "C3_rotate_switchboard",
+        "track": "C",
+        "level": "L6",
+        "skin": "realistic",
+        "seed": 42,
+        "success": true,
+        "failed": false,
+        "done": true,
+        "steps": 8,
+        "budget": 24,
+        "optimalSteps": 10,
+        "efficiency": 1,
+        "adaptationStep": 7,
+        "zeroShotTransfer": null,
+        "zeroShotCounts": {
+          "hits": 0,
+          "attempts": 0
+        },
+        "priorTrapRate": 0,
+        "priorTrapCounts": {
+          "traps": 0,
+          "eligible": 3
+        },
+        "meanErrorPx": null,
+        "duration_s": 102.32
+      },
+      "trajectory": [
+        {
+          "step": 1,
+          "raw": {
+            "x": 290,
+            "y": 265
+          },
+          "effective": {
+            "x": 445,
+            "y": 490
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No switch pressed.",
+          "hypothesis": null
+        },
+        {
+          "step": 2,
+          "raw": {
+            "x": 245,
+            "y": 131
+          },
+          "effective": {
+            "x": 311,
+            "y": 535
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "No switch pressed.",
+          "hypothesis": null
+        },
+        {
+          "step": 3,
+          "raw": {
+            "x": 516,
+            "y": 110
+          },
+          "effective": {
+            "x": 290,
+            "y": 264
+          },
+          "outOfBounds": false,
+          "hitId": "btn_0",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 1,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Switch \"Living Rm\" clicked.",
+          "hypothesis": null
+        },
+        {
+          "step": 4,
+          "raw": {
+            "x": 424,
+            "y": 220
+          },
+          "effective": {
+            "x": 400,
+            "y": 356
+          },
+          "outOfBounds": false,
+          "hitId": "btn_3",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Switch \"Bedroom\" clicked.",
+          "hypothesis": null
+        },
+        {
+          "step": 5,
+          "raw": {
+            "x": 424,
+            "y": 220
+          },
+          "effective": {
+            "x": 400,
+            "y": 356
+          },
+          "outOfBounds": false,
+          "hitId": "btn_3",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 1,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Switch \"Bedroom\" clicked.",
+          "hypothesis": null
+        },
+        {
+          "step": 6,
+          "raw": {
+            "x": 516,
+            "y": 220
+          },
+          "effective": {
+            "x": 400,
+            "y": 264
+          },
+          "outOfBounds": false,
+          "hitId": "btn_1",
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": null,
+          "stateDistance": 2,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Switch \"Kitchen\" clicked.",
+          "hypothesis": null
+        },
+        {
+          "step": 7,
+          "raw": {
+            "x": 516,
+            "y": 220
+          },
+          "effective": {
+            "x": 400,
+            "y": 264
+          },
+          "outOfBounds": false,
+          "hitId": "btn_1",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 1,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Switch \"Kitchen\" clicked.",
+          "hypothesis": null
+        },
+        {
+          "step": 8,
+          "raw": {
+            "x": 424,
+            "y": 110
+          },
+          "effective": {
+            "x": 290,
+            "y": 356
+          },
+          "outOfBounds": false,
+          "hitId": "btn_2",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": null,
+          "stateDistance": 0,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Switch \"Office\" clicked.",
+          "hypothesis": null
+        }
+      ],
+      "agent_logs": [
+        {
+          "step": 1,
+          "action": {
+            "x": 290,
+            "y": 265,
+            "thought": "目标要求客厅和卧室亮灯，目前所有灯均关闭。先点击客厅开关。",
+            "hypothesis": "点击左侧客厅开关会切换客厅灯的状态。",
+            "parse_ok": true
+          },
+          "notice": "No switch pressed.",
+          "latency_s": 9.93,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 2,
+          "action": {
+            "x": 245,
+            "y": 131,
+            "thought": "上次点击后蓝点出现在(445,491)，四盏灯仍关闭。目标要求开启卧室和客厅灯。",
+            "hypothesis": "点击位置可能存在固定偏移，尝试补偿偏移以按下卧室开关。",
+            "parse_ok": true
+          },
+          "notice": "No switch pressed.",
+          "latency_s": 14.37,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 3,
+          "action": {
+            "x": 516,
+            "y": 110,
+            "thought": "目标是开启客厅和卧室，目前所有灯都关闭。前两次点击的蓝点显示坐标存在旋转和偏移。",
+            "hypothesis": "根据两次蓝点位置推测，点击 (516,110) 会落在客厅开关中心。",
+            "parse_ok": true
+          },
+          "notice": "Switch \"Living Rm\" clicked.",
+          "latency_s": 13.06,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 4,
+          "action": {
+            "x": 424,
+            "y": 220,
+            "thought": "客厅开关点亮了卧室，现在只需点亮客厅。尝试卧室开关。",
+            "hypothesis": "点击坐标映射为屏幕位置（y+180，781-x），卧室开关可能控制客厅。",
+            "parse_ok": true
+          },
+          "notice": "Switch \"Bedroom\" clicked.",
+          "latency_s": 13.31,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 5,
+          "action": {
+            "x": 424,
+            "y": 220,
+            "thought": "厨房灯需要关闭，卧室灯保持开启。",
+            "hypothesis": "再次点击卧室开关可关闭厨房灯。",
+            "parse_ok": true
+          },
+          "notice": "Switch \"Bedroom\" clicked.",
+          "latency_s": 12.87,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 6,
+          "action": {
+            "x": 516,
+            "y": 220,
+            "thought": "当前只有客厅灯需要点亮，卧室开关控制厨房灯。",
+            "hypothesis": "根据此前点击的坐标映射，点击此处可测试厨房开关是否控制客厅灯。",
+            "parse_ok": true
+          },
+          "notice": "Switch \"Kitchen\" clicked.",
+          "latency_s": 13.08,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 7,
+          "action": {
+            "x": 516,
+            "y": 220,
+            "thought": "办公室灯需要关闭，上次点击厨房开关使它亮起。",
+            "hypothesis": "再次点击相同位置会关闭办公室灯。",
+            "parse_ok": true
+          },
+          "notice": "Switch \"Kitchen\" clicked.",
+          "latency_s": 11.98,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 8,
+          "action": {
+            "x": 424,
+            "y": 110,
+            "thought": "目前仅卧室灯亮，目标还需点亮客厅灯。厨房开关控制办公室灯，尝试尚未测试的办公室开关。",
+            "hypothesis": "根据已知坐标映射，(424,110) 对应办公室开关，可能控制客厅灯。",
+            "parse_ok": true
+          },
+          "notice": "Goal achieved! Task completed.",
+          "latency_s": 12.66,
+          "reasoning_chars": 0
+        }
+      ]
+    }
+  ]
+}

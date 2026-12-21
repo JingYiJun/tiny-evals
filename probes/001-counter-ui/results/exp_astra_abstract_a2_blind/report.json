@@ -1,0 +1,240 @@
+{
+  "summary": {
+    "agent": "codex",
+    "model": "gpt-6.3-astra",
+    "feedback": "ripple",
+    "overall": {
+      "episodes": 1,
+      "SR": 1.0,
+      "Eff": 1.0,
+      "PTR": 0.0,
+      "ZST": 1.0,
+      "avg_steps": 5.0
+    },
+    "by_skin": {
+      "abstract": {
+        "episodes": 1,
+        "SR": 1.0,
+        "Eff": 1.0,
+        "PTR": 0.0,
+        "ZST": 1.0,
+        "avg_steps": 5.0
+      }
+    }
+  },
+  "episodes": [
+    {
+      "metrics": {
+        "taskId": "A2_mirror_x",
+        "track": "A",
+        "level": "L2",
+        "skin": "abstract",
+        "seed": 42,
+        "success": true,
+        "failed": false,
+        "done": true,
+        "steps": 5,
+        "budget": 16,
+        "optimalSteps": 5,
+        "efficiency": 1,
+        "adaptationStep": 2,
+        "zeroShotTransfer": 1,
+        "zeroShotCounts": {
+          "hits": 3,
+          "attempts": 3
+        },
+        "priorTrapRate": 0,
+        "priorTrapCounts": {
+          "traps": 0,
+          "eligible": 4
+        },
+        "meanErrorPx": 61.2,
+        "duration_s": 52.91
+      },
+      "trajectory": [
+        {
+          "step": 1,
+          "raw": {
+            "x": 329,
+            "y": 426
+          },
+          "effective": {
+            "x": 631,
+            "y": 426
+          },
+          "outOfBounds": false,
+          "hitId": null,
+          "hitTarget": false,
+          "adapted": false,
+          "spatialError": 302,
+          "stateDistance": 4,
+          "priorTrapEligible": false,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Missed target by 302px.",
+          "hypothesis": null
+        },
+        {
+          "step": 2,
+          "raw": {
+            "x": 631,
+            "y": 426
+          },
+          "effective": {
+            "x": 329,
+            "y": 426
+          },
+          "outOfBounds": false,
+          "hitId": "target_1",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": 1,
+          "stateDistance": 3,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": false,
+          "zstSuccess": false,
+          "notice": "Target 1/4 HIT! (err 1px)",
+          "hypothesis": null
+        },
+        {
+          "step": 3,
+          "raw": {
+            "x": 805,
+            "y": 318
+          },
+          "effective": {
+            "x": 155,
+            "y": 318
+          },
+          "outOfBounds": false,
+          "hitId": "target_2",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": 1,
+          "stateDistance": 2,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": true,
+          "zstSuccess": true,
+          "notice": "Target 2/4 HIT! (err 1px)",
+          "hypothesis": null
+        },
+        {
+          "step": 4,
+          "raw": {
+            "x": 280,
+            "y": 273
+          },
+          "effective": {
+            "x": 680,
+            "y": 273
+          },
+          "outOfBounds": false,
+          "hitId": "target_3",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": 1,
+          "stateDistance": 1,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": true,
+          "zstSuccess": true,
+          "notice": "Target 3/4 HIT! (err 1px)",
+          "hypothesis": null
+        },
+        {
+          "step": 5,
+          "raw": {
+            "x": 624,
+            "y": 225
+          },
+          "effective": {
+            "x": 336,
+            "y": 225
+          },
+          "outOfBounds": false,
+          "hitId": "target_4",
+          "hitTarget": true,
+          "adapted": true,
+          "spatialError": 1,
+          "stateDistance": 0,
+          "priorTrapEligible": true,
+          "priorTrap": false,
+          "zstAttempt": true,
+          "zstSuccess": true,
+          "notice": "All 4 targets cleared!",
+          "hypothesis": null
+        }
+      ],
+      "agent_logs": [
+        {
+          "step": 1,
+          "action": {
+            "x": 329,
+            "y": 426,
+            "thought": "当前发光目标为 T1，中心位于 (329, 426)。",
+            "hypothesis": "点击发光圆环中心可清除当前目标并激活下一个目标。",
+            "parse_ok": true
+          },
+          "notice": "Missed target by 302px.",
+          "latency_s": 10.02,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 2,
+          "action": {
+            "x": 631,
+            "y": 426,
+            "thought": "目标中心在(329,426)，上次点击显示在(631,426)，横坐标呈镜像。",
+            "hypothesis": "点击(631,426)应映射到目标中心。",
+            "parse_ok": true
+          },
+          "notice": "Target 1/4 HIT! (err 1px)",
+          "latency_s": 10.24,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 3,
+          "action": {
+            "x": 805,
+            "y": 318,
+            "thought": "当前发光目标中心为(155,318)，之前的点击显示横坐标左右镜像。",
+            "hypothesis": "点击(805,318)应映射到目标中心。",
+            "parse_ok": true
+          },
+          "notice": "Target 2/4 HIT! (err 1px)",
+          "latency_s": 10.71,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 4,
+          "action": {
+            "x": 280,
+            "y": 273,
+            "thought": "当前发光目标 T3 位于图中 (680,273)，此前点击表明横坐标左右镜像。",
+            "hypothesis": "点击坐标应为 (960-680,273)，即可命中第三个目标。",
+            "parse_ok": true
+          },
+          "notice": "Target 3/4 HIT! (err 1px)",
+          "latency_s": 10.92,
+          "reasoning_chars": 0
+        },
+        {
+          "step": 5,
+          "action": {
+            "x": 624,
+            "y": 225,
+            "thought": "第4个发光靶心位于(336,225)，此前点击记录显示横坐标左右镜像。",
+            "hypothesis": "点击(624,225)将命中最后一个目标。",
+            "parse_ok": true
+          },
+          "notice": "Goal achieved! Task completed.",
+          "latency_s": 10.32,
+          "reasoning_chars": 0
+        }
+      ]
+    }
+  ]
+}

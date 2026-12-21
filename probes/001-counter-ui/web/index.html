@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CounterUI-Bench · 反常 UI 交互沙盒</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Left Sidebar (hidden in ?eval=1 mode) -->
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">CUI</div>
+        <div>
+          <h1>CounterUI-Bench</h1>
+          <p>反常 UI 规律发现沙盒</p>
+        </div>
+      </div>
+
+      <div class="control-block">
+        <div class="control-row">
+          <label for="seedInput">Seed</label>
+          <div class="seed-group">
+            <input id="seedInput" type="number" value="42" min="1" max="999999" />
+            <button id="randSeedBtn" class="btn-mini" title="随机 Seed">🎲</button>
+          </div>
+        </div>
+        <div class="control-row">
+          <label for="skinSelect">UI 逼真度</label>
+          <select id="skinSelect">
+            <option value="abstract" selected>Abstract (低先验实验室)</option>
+            <option value="realistic">Realistic (高逼真原生 App)</option>
+          </select>
+        </div>
+        <div class="control-row">
+          <label for="feedbackSelect">反馈模式</label>
+          <select id="feedbackSelect">
+            <option value="ripple" selected>Ripple (标准评测)</option>
+            <option value="dual">Dual (点击+落点)</option>
+            <option value="state">State Only (极限)</option>
+          </select>
+        </div>
+        <div class="control-row checkbox-row">
+          <label><input id="gridToggle" type="checkbox" checked /> 坐标刻度网格</label>
+          <label><input id="oracleToggle" type="checkbox" /> 透视隐藏规则</label>
+        </div>
+        <div class="btn-row">
+          <button id="resetBtn" class="btn-secondary">重置当前关</button>
+          <button id="exportBtn" class="btn-secondary">导出轨迹</button>
+        </div>
+      </div>
+
+      <div id="taskList" class="task-list"></div>
+    </aside>
+
+    <!-- Main Stage Column -->
+    <main class="main-col">
+      <header class="stage-header">
+        <div class="header-left">
+          <span id="trackBadge" class="badge badge-a">TRACK A · L1</span>
+          <h2 id="taskTitle">Loading...</h2>
+          <span id="seedBadge" class="seed-pill">seed=42</span>
+        </div>
+        <div class="header-right">
+          <div class="step-pill">
+            <span class="label">STEPS</span>
+            <strong id="stepCounter">0 / 16</strong>
+          </div>
+          <div id="statusPill" class="status-pill running">RUNNING</div>
+        </div>
+      </header>
+
+      <div class="prompt-bar">
+        <span class="prompt-tag">GOAL</span>
+        <span id="promptText">Click the active glowing target ring until all 4 targets are cleared.</span>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="stageCanvas" width="960" height="600"></canvas>
+      </div>
+
+      <footer class="notice-bar">
+        <span class="notice-dot"></span>
+        <span id="noticeText">Ready. Explore and complete the goal.</span>
+      </footer>
+
+      <!-- Oracle & Telemetry Inspector (hidden unless toggled on, never rendered in ?eval=1) -->
+      <section id="oraclePanel" class="oracle-panel hidden">
+        <div class="oracle-grid">
+          <div class="oracle-card">
+            <h3>隐藏规则（Oracle）</h3>
+            <code id="oracleFormula">—</code>
+            <div id="oracleSpatial" class="oracle-sub"></div>
+          </div>
+          <div class="oracle-card">
+            <h3>5 维实时指标</h3>
+            <div id="metricsGrid" class="metrics-grid"></div>
+          </div>
+        </div>
+        <div class="oracle-card history-card">
+          <h3>动作轨迹（Raw → Effective）</h3>
+          <div id="historyLog" class="history-log"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
