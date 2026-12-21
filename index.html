@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiny Evals · 轻量诊断微基准系列</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f172a'/><text x='16' y='22' font-family='monospace' font-size='15' font-weight='800' fill='%23ffffff' text-anchor='middle'>TE</text></svg>" />
+  <meta name="description" content="一个长期维护的轻量诊断微基准系列，以最小可控变量与可复现的小实验探测前沿模型的能力边界与失效模式。" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --muted: #64748b;
+      --teal: #0f766e;
+      --blue: #1d4ed8;
+      --red: #b91c1c;
+      --amber: #b45309;
+      --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Noto Sans SC", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand {
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-tag {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .nav-links a { color: var(--ink-secondary); }
+    .nav-links a:hover { color: var(--ink); text-decoration: none; }
+
+    /* Main Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 44px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(34px, 5vw, 48px);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+    .hero-desc {
+      max-width: 760px;
+      font-size: 17px;
+      color: var(--ink-secondary);
+      margin: 0 0 26px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover {
+      background: var(--surface);
+      border-color: var(--ink);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: #1e293b;
+      border-color: #1e293b;
+      color: #ffffff;
+    }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-of-type { border-bottom: none; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+    .sec-sub {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Index Table */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      font-size: 14px;
+    }
+    th {
+      text-align: left;
+      padding: 11px 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-strong);
+      font-weight: 700;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+    td {
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    .mono { font-family: var(--mono); }
+    .pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+    .pill-live { background: #dcfce7; color: #166534; }
+    .pill-soon { background: #f1f5f9; color: #64748b; }
+    .row-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .kpi-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .kpi-val {
+      font-family: var(--mono);
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .kpi-meta {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin-top: 6px;
+    }
+
+    /* Interactive Action Cards */
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+    .action-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .action-card:hover {
+      border-color: var(--ink);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+    .action-card h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .action-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    /* Figure Gallery (3:4 Portrait Academic Cards) */
+    .fig-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .fig-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .fig-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--ink);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    .fig-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+      background: #ffffff;
+    }
+    .fig-cap {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .fig-cap span:last-child {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Methodology Grid */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .method-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .method-num {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .method-card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .method-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-height: 92vh;
+      max-width: 92vw;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      background: #ffffff;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      background: #ffffff;
+      color: var(--ink);
+      border: none;
+      border-radius: 999px;
+      width: 38px;
+      height: 38px;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .fig-grid { grid-template-columns: repeat(2, 1fr); }
+      .method-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .action-grid, .fig-grid, .method-grid { grid-template-columns: 1fr; }
+      .hero { padding: 36px 0 32px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <span>tiny-evals</span>
+        <span class="brand-tag">轻量诊断微基准</span>
+      </div>
+      <div class="nav-links">
+        <a href="#index">实验索引</a>
+        <a href="#probe-001">Probe #001</a>
+        <a href="./probes/001-counter-ui/web/">在线沙盒</a>
+        <a href="./probes/001-counter-ui/showcase.html">48 局回放</a>
+        <a href="#methodology">方法论</a>
+        <a href="https://github.com/JingYiJun/tiny-evals" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <div class="eyebrow">TINY EVALS · DIAGNOSTIC MICRO-BENCHMARK SERIES</div>
+      <h1>用最小可控实验，探测前沿模型的能力边界</h1>
+      <p class="hero-desc">
+        <strong>Tiny Evals</strong> 是一个长期维护的轻量诊断微基准仓库。每期探针聚焦一个可证伪的模型能力假设，构造严格控制变量的 A/B 最小实验、确定性盲探基线与多步数检查点曲线，所有沙盒与回放均开源可复现。
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="./probes/001-counter-ui/web/">在线试玩 Probe #001 沙盒 →</a>
+        <a class="btn" href="./probes/001-counter-ui/showcase.html">浏览 48 局逐帧回放</a>
+        <a class="btn" href="https://github.com/JingYiJun/tiny-evals" target="_blank" rel="noopener">查看 GitHub 仓库</a>
+      </div>
+    </header>
+
+    <section id="index">
+      <div class="sec-head">
+        <h2>实验索引</h2>
+        <span class="sec-sub">持续更新 · 每个探针独立目录、独立复现</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>编号</th>
+              <th>探针名称</th>
+              <th>状态</th>
+              <th>核心考察假设</th>
+              <th>关键定量观察</th>
+              <th>在线入口</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>#001</strong></td>
+              <td><strong>CounterUI-Bench</strong></td>
+              <td><span class="pill pill-live">已发布</span></td>
+              <td>CUA 在线反常规律发现与高逼真 UI 先验干扰</td>
+              <td>换逼真皮肤后，Astra 降 <strong style="color:var(--red)">25.0 pp</strong>，DeepSeek 降 <strong style="color:var(--red)">58.3 pp</strong></td>
+              <td>
+                <div class="row-links">
+                  <a href="./probes/001-counter-ui/web/">在线沙盒</a>
+                  <a href="./probes/001-counter-ui/showcase.html">48 局回放</a>
+                  <a href="https://github.com/JingYiJun/tiny-evals/tree/main/probes/001-counter-ui" target="_blank" rel="noopener">报告与代码</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="mono" style="color:var(--muted)">#002</td>
+              <td style="color:var(--muted)">待新增探针</td>
+              <td><span class="pill pill-soon">规划中</span></td>
+              <td style="color:var(--muted)">欢迎基于标准探针模板提交新的最小诊断实验</td>
+              <td style="color:var(--muted)">—</td>
+              <td>
+                <div class="row-links">
+                  <a href="https://github.com/JingYiJun/tiny-evals/tree/main/template/000-probe-template" target="_blank" rel="noopener">探针模板</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="probe-001">
+      <div class="sec-head">
+        <h2>Probe #001 · CounterUI-Bench：当 UI 越逼真，模型越难发现规律</h2>
+        <span class="sec-sub">12 项反常 UI 任务 × 2 种视觉皮肤 × 2 款前沿视觉模型（共 48 局真实浏览器闭环）</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">GPT-6.3-Astra（盲测）</div>
+          <div class="kpi-val" style="color:var(--teal)">100% → 75%</div>
+          <div class="kpi-meta">Abstract → Realistic（<strong style="color:var(--red)">-25.0 pp</strong>）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">DeepSeek-Flash</div>
+          <div class="kpi-val" style="color:var(--blue)">83% → 25%</div>
+          <div class="kpi-meta">Abstract → Realistic（<strong style="color:var(--red)">-58.3 pp</strong>）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">多变量因果双失败</div>
+          <div class="kpi-val" style="color:var(--red)">B3 · B6</div>
+          <div class="kpi-meta">抽象版双通关，换逼真皮肤均耗尽 Steps</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">确定性基线校验</div>
+          <div class="kpi-val">0% / 100%</div>
+          <div class="kpi-meta">70 局校验：朴素先验 0% vs. 盲探最优 100%</div>
+        </div>
+      </div>
+
+      <div class="action-grid">
+        <div class="action-card">
+          <div>
+            <h3>可交互反常 UI 沙盒（14 关）</h3>
+            <p>零后端纯浏览器运行，覆盖 Track A（空间偏移）、Track B（因果解耦）与 Track C（双重反常）。支持一键切换 Abstract / Realistic 皮肤，并可开启“透视规则”验证隐藏映射。</p>
+          </div>
+          <div>
+            <a class="btn btn-primary" href="./probes/001-counter-ui/web/">打开在线沙盒 →</a>
+          </div>
+        </div>
+        <div class="action-card">
+          <div>
+            <h3>48 局真实评测逐帧回放器</h3>
+            <p>完整保留 DeepSeek-Flash（4k / 16k）与 GPT-6.3-Astra（medium / high，盲测）在 12 关 × 2 皮肤上的每一步点击坐标、界面变化截图、思考摘要与耗时指标。</p>
+          </div>
+          <div>
+            <a class="btn" href="./probes/001-counter-ui/showcase.html">查看 48 局回放 →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-head" style="margin-top:8px;">
+        <h3 style="margin:0; font-size:18px; font-weight:800;">核心实验图示（点击查看大图）</h3>
+        <span class="sec-sub">统一 3:4 竖版白底学术风，适配移动端阅读与笔记分享</span>
+      </div>
+
+      <div class="fig-grid">
+        <div class="fig-card" data-src="./probes/001-counter-ui/figures/fig0_xhs_cover.png">
+          <img src="./probes/001-counter-ui/figures/fig0_xhs_cover.png" alt="B3 典型对照头图" loading="lazy" />
+          <div class="fig-cap"><span>总览 · B3 选座典型对照</span><span>2160×2880</span></div>
+        </div>
+        <div class="fig-card" data-src="./probes/001-counter-ui/figures/fig1_sr_vs_step_curve.png">
+          <img src="./probes/001-counter-ui/figures/fig1_sr_vs_step_curve.png" alt="图 1：步数检查点曲线" loading="lazy" />
+          <div class="fig-cap"><span>图 1 · 步数检查点曲线</span><span>2160×2880</span></div>
+        </div>
+        <div class="fig-card" data-src="./probes/001-counter-ui/figures/fig2_task_matrix.png">
+          <img src="./probes/001-counter-ui/figures/fig2_task_matrix.png" alt="图 2：12 关完整战绩表" loading="lazy" />
+          <div class="fig-cap"><span>图 2 · 12 关完整对照表</span><span>2160×2880</span></div>
+        </div>
+        <div class="fig-card" data-src="./probes/001-counter-ui/figures/fig3_ab_visual_contrast.png">
+          <img src="./probes/001-counter-ui/figures/fig3_ab_visual_contrast.png" alt="图 3：B6 与 B4 双皮肤对照" loading="lazy" />
+          <div class="fig-cap"><span>图 3 · B6/B4 双皮肤对照</span><span>2160×2880</span></div>
+        </div>
+        <div class="fig-card" data-src="./probes/001-counter-ui/figures/fig4_failure_patterns.png">
+          <img src="./probes/001-counter-ui/figures/fig4_failure_patterns.png" alt="图 4：四类交互行为与失效模式" loading="lazy" />
+          <div class="fig-cap"><span>图 4 · 四类核心失效机理</span><span>2160×2880</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="methodology">
+      <div class="sec-head">
+        <h2>微基准设计规范</h2>
+        <span class="sec-sub"><a href="https://github.com/JingYiJun/tiny-evals/blob/main/METHODOLOGY.md" target="_blank" rel="noopener">阅读完整 METHODOLOGY.md →</a></span>
+      </div>
+      <div class="method-grid">
+        <div class="method-card">
+          <div class="method-num">01 · FOCUS</div>
+          <h3>单一能力切片</h3>
+          <p>每个探针仅聚焦一个明确、可证伪的模型能力假设，避免被大杂烩基准的多维度噪音掩盖。</p>
+        </div>
+        <div class="method-card">
+          <div class="method-num">02 · CONTROL</div>
+          <h3>严格控制变量</h3>
+          <p>优先构造最小反事实 A/B 对照：底层规则、热区坐标、Seed 与预算完全不变，仅切换单一干扰变量。</p>
+        </div>
+        <div class="method-card">
+          <div class="method-num">03 · CHECKPOINTS</div>
+          <h3>Steps 检查点曲线</h3>
+          <p>放宽交互步数上限，在多个归一化检查点（k × S*）统计累计成功率，区分瞬时适应、慢爬坡与平台锁死。</p>
+        </div>
+        <div class="method-card">
+          <div class="method-num">04 · TAXONOMY</div>
+          <h3>盲探校验与模式归因</h3>
+          <p>每个任务均通过确定性求解器验证可解性（朴素 0% / 盲探 100%），并从轨迹抽象典型行为与失效模式。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span><strong>Tiny Evals</strong> · 轻量诊断微基准系列（MIT License）</span>
+      <span>
+        <a href="https://github.com/JingYiJun/tiny-evals" target="_blank" rel="noopener">GitHub Repository</a>
+        ·
+        <a href="https://github.com/JingYiJun/tiny-evals/blob/main/METHODOLOGY.md" target="_blank" rel="noopener">Methodology</a>
+      </span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightbox-close" aria-label="关闭">×</button>
+    <img id="lightbox-img" alt="放大预览" />
+  </div>
+
+  <script>
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    document.querySelectorAll(".fig-card").forEach(card => {
+      card.addEventListener("click", () => {
+        lbImg.src = card.dataset.src;
+        lb.classList.add("open");
+        lb.setAttribute("aria-hidden", "false");
+      });
+    });
+    function closeLb() {
+      lb.classList.remove("open");
+      lb.setAttribute("aria-hidden", "true");
+    }
+    lb.addEventListener("click", closeLb);
+    document.getElementById("lightbox-close").addEventListener("click", closeLb);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); });
+  </script>
+</body>
+</html>

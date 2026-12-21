@@ -203,39 +203,39 @@ def build_xhs_cover_html(arms: dict) -> str:
 
 def build_curve_html(arms: dict) -> str:
     mults = [1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 3.5]
-    x0, x1 = 92, 1085
-    y0, y1 = 56, 465
+    x0, x1 = 92, 956
+    y0, y1 = 44, 588
 
     sx = lambda m: x0 + ((m - 1.0) / 2.5) * (x1 - x0)
     sy = lambda pct: y1 - (pct / 100.0) * (y1 - y0)
 
     series_meta = [
-        ("Astra_Abstract", "GPT-6.3-Astra · Abstract（12/12）", "#0f766e", False, "circle"),
-        ("Astra_Realistic", "GPT-6.3-Astra · Realistic（9/12）", "#d97706", True, "square"),
-        ("DeepSeek_Abstract", "DeepSeek-Flash · Abstract（10/12）", "#1d4ed8", False, "circle"),
-        ("DeepSeek_Realistic", "DeepSeek-Flash · Realistic（3/12）", "#b91c1c", True, "square"),
+        ("Astra_Abstract", "GPT-6.3-Astra · Abstract", "100%", "12/12", "#0f766e", False, "circle"),
+        ("Astra_Realistic", "GPT-6.3-Astra · Realistic", "75%", "9/12", "#d97706", True, "square"),
+        ("DeepSeek_Abstract", "DeepSeek-Flash · Abstract", "83%", "10/12", "#1d4ed8", False, "circle"),
+        ("DeepSeek_Realistic", "DeepSeek-Flash · Realistic", "25%", "3/12", "#b91c1c", True, "square"),
     ]
 
     grid_svg = [
-        f'<line x1="{x0}" y1="{y1}" x2="{x1}" y2="{y1}" stroke="#374151" stroke-width="1.3"/>',
-        f'<line x1="{x0}" y1="{y0}" x2="{x0}" y2="{y1}" stroke="#374151" stroke-width="1.3"/>',
+        f'<line x1="{x0}" y1="{y1}" x2="{x1}" y2="{y1}" stroke="#1f2937" stroke-width="2"/>',
+        f'<line x1="{x0}" y1="{y0}" x2="{x0}" y2="{y1}" stroke="#1f2937" stroke-width="2"/>',
     ]
     for pct in [0, 25, 50, 75, 100]:
         yy = sy(pct)
         if pct > 0:
-            grid_svg.append(f'<line x1="{x0}" y1="{yy:.1f}" x2="{x1}" y2="{yy:.1f}" stroke="#e5e7eb" stroke-width="1"/>')
-        grid_svg.append(f'<line x1="{x0-5}" y1="{yy:.1f}" x2="{x0}" y2="{yy:.1f}" stroke="#374151" stroke-width="1.2"/>')
-        grid_svg.append(f'<text x="{x0-12}" y="{yy+4:.1f}" fill="#374151" font-size="13" font-family="SF Mono,monospace" text-anchor="end">{pct}%</text>')
+            grid_svg.append(f'<line x1="{x0}" y1="{yy:.1f}" x2="{x1}" y2="{yy:.1f}" stroke="#e2e8f0" stroke-width="1.5"/>')
+        grid_svg.append(f'<line x1="{x0-7}" y1="{yy:.1f}" x2="{x0}" y2="{yy:.1f}" stroke="#1f2937" stroke-width="2"/>')
+        grid_svg.append(f'<text x="{x0-16}" y="{yy+7:.1f}" fill="#334155" font-size="20" font-weight="700" font-family="SF Mono,monospace" text-anchor="end">{pct}%</text>')
 
     for m in mults:
         xx = sx(m)
         if m > 1.0:
-            grid_svg.append(f'<line x1="{xx:.1f}" y1="{y0}" x2="{xx:.1f}" y2="{y1}" stroke="#f1f5f9" stroke-width="1" stroke-dasharray="3 3"/>')
-        grid_svg.append(f'<line x1="{xx:.1f}" y1="{y1}" x2="{xx:.1f}" y2="{y1+5}" stroke="#374151" stroke-width="1.2"/>')
-        grid_svg.append(f'<text x="{xx:.1f}" y="{y1+24}" fill="#374151" font-size="13" font-family="SF Mono,monospace" text-anchor="middle">{m:g}× S*</text>')
+            grid_svg.append(f'<line x1="{xx:.1f}" y1="{y0}" x2="{xx:.1f}" y2="{y1}" stroke="#f1f5f9" stroke-width="1.5" stroke-dasharray="5 5"/>')
+        grid_svg.append(f'<line x1="{xx:.1f}" y1="{y1}" x2="{xx:.1f}" y2="{y1+7}" stroke="#1f2937" stroke-width="2"/>')
+        grid_svg.append(f'<text x="{xx:.1f}" y="{y1+34}" fill="#334155" font-size="19" font-weight="700" font-family="SF Mono,monospace" text-anchor="middle">{m:g}×</text>')
 
     lines_svg = []
-    for key, _label, color, dashed, marker in series_meta:
+    for key, _label, _pct_str, _frac, color, dashed, marker in series_meta:
         eps = arms[key]
         pts, dots = [], []
         for m in mults:
@@ -244,58 +244,103 @@ def build_curve_html(arms: dict) -> str:
             px, py = sx(m), sy(pct)
             pts.append(f"{px:.1f},{py:.1f}")
             if marker == "circle":
-                dots.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="5.2" fill="#ffffff" stroke="{color}" stroke-width="2.6"/>')
+                dots.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="7.5" fill="#ffffff" stroke="{color}" stroke-width="3.8"/>')
             else:
-                dots.append(f'<rect x="{px-4.5:.1f}" y="{py-4.5:.1f}" width="9" height="9" fill="#ffffff" stroke="{color}" stroke-width="2.4"/>')
+                dots.append(f'<rect x="{px-6.5:.1f}" y="{py-6.5:.1f}" width="13" height="13" fill="#ffffff" stroke="{color}" stroke-width="3.6"/>')
             if m in (1.0, 1.5, 2.5, 3.5):
-                dy = -13 if key in ("Astra_Abstract", "DeepSeek_Abstract") else 21
-                if key == "Astra_Abstract" and m == 1.0:
-                    dy = 21
-                if key == "DeepSeek_Abstract" and m == 1.5:
-                    dy = 21
-                if key == "Astra_Realistic" and m == 1.5:
-                    dy = -13
-                dots.append(f'<text x="{px:.1f}" y="{py+dy:.1f}" fill="{color}" font-size="12.5" font-weight="700" font-family="SF Mono,monospace" text-anchor="middle">{pct:.0f}%</text>')
-        dash_attr = 'stroke-dasharray="7 5"' if dashed else ""
-        lines_svg.append(f'<polyline points="{" ".join(pts)}" fill="none" stroke="{color}" stroke-width="2.8" {dash_attr} stroke-linejoin="round" stroke-linecap="round"/>')
+                dy = -19
+                dx = 0
+                if m == 1.0:
+                    dx, dy = 28, -14
+                    if key == "Astra_Abstract":
+                        dx, dy = 26, -16
+                elif key == "DeepSeek_Abstract" and m == 1.5:
+                    dy = 34
+                elif key == "Astra_Realistic" and m in (2.5, 3.5):
+                    dy = 34
+                dots.append(f'<text x="{px+dx:.1f}" y="{py+dy:.1f}" fill="{color}" font-size="21" font-weight="800" font-family="SF Mono,monospace" text-anchor="middle">{pct:.0f}%</text>')
+        dash_attr = 'stroke-dasharray="11 7"' if dashed else ""
+        lines_svg.append(f'<polyline points="{" ".join(pts)}" fill="none" stroke="{color}" stroke-width="4.5" {dash_attr} stroke-linejoin="round" stroke-linecap="round"/>')
         lines_svg.extend(dots)
 
+    leg_cards = []
+    for _key, label, pct_str, frac, color, dashed, _marker in series_meta:
+        swatch_cls = "swatch dash" if dashed else "swatch"
+        swatch_style = f"color:{color}" if dashed else f"background:{color}"
+        leg_cards.append(f"""
+        <div class="leg-card">
+          <div class="leg-top">
+            <span class="{swatch_cls}" style="{swatch_style}"></span>
+            <span class="leg-label">{label}</span>
+          </div>
+          <div class="leg-bottom">
+            <span class="leg-num" style="color:{color}">{pct_str}</span>
+            <span class="leg-frac">{frac} 关</span>
+          </div>
+        </div>""")
+
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
-    body {{ margin:0; width:1200px; height:700px; background:#ffffff; color:#111827; font-family:"PingFang SC",-apple-system,sans-serif; padding:32px 42px; box-sizing:border-box; }}
-    .eyebrow {{ font-size:12px; font-weight:600; color:#6b7280; letter-spacing:0.04em; }}
-    h1 {{ margin:4px 0 4px; font-size:21px; font-weight:700; color:#111827; }}
-    .sub {{ font-size:13px; color:#4b5563; margin-bottom:14px; }}
-    .legend {{ display:flex; gap:20px; flex-wrap:wrap; margin-bottom:4px; font-size:12.5px; padding:8px 12px; background:#f8fafc; border:1px solid #e5e7eb; border-radius:6px; width:fit-content; }}
-    .leg-item {{ display:flex; align-items:center; gap:8px; color:#1f2937; font-weight:500; }}
-    .swatch {{ width:24px; height:3px; border-radius:2px; }}
-    .swatch.dash {{ background:repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 10px); height:2.5px; }}
-    .plot-wrap {{ position:relative; }}
-    .note {{ position:absolute; background:#ffffff; border:1px solid #d1d5db; border-left:3px solid #374151; border-radius:4px; padding:6px 10px; font-size:11.5px; color:#374151; line-height:1.4; }}
+    body {{
+      margin:0; width:1080px; height:1440px; background:#ffffff; color:#111827;
+      font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,sans-serif;
+      padding:32px 38px; box-sizing:border-box; display:flex; flex-direction:column; gap:15px;
+    }}
+    .top-meta {{
+      display:flex; justify-content:space-between; align-items:center;
+      border-bottom:2.5px solid #111827; padding-bottom:10px;
+      font-family:"SF Mono",ui-monospace,monospace; font-size:21px; font-weight:700; color:#374151;
+    }}
+    h1 {{ margin:0; font-size:48px; font-weight:900; line-height:1.18; letter-spacing:-0.015em; color:#111827; }}
+    .sub {{ font-size:21px; font-weight:600; color:#4b5563; margin-top:-6px; }}
+    .leg-grid {{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }}
+    .leg-card {{
+      background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:12px 18px;
+      display:flex; flex-direction:column; gap:6px;
+    }}
+    .leg-top {{ display:flex; align-items:center; gap:10px; }}
+    .swatch {{ width:32px; height:4.5px; border-radius:2px; flex-shrink:0; }}
+    .swatch.dash {{ background:repeating-linear-gradient(90deg, currentColor 0 9px, transparent 9px 15px); height:4px; }}
+    .leg-label {{ font-size:20px; font-weight:800; color:#1f2937; }}
+    .leg-bottom {{ display:flex; align-items:baseline; justify-content:space-between; }}
+    .leg-num {{ font-family:"SF Mono",monospace; font-size:42px; font-weight:900; line-height:1.05; }}
+    .leg-frac {{ font-family:"SF Mono",monospace; font-size:20px; font-weight:700; color:#64748b; }}
+    .chart-card {{
+      background:#ffffff; border:1.5px solid #cbd5e1; border-radius:14px; padding:14px 10px 10px;
+    }}
+    .notes {{ display:flex; flex-direction:column; gap:12px; }}
+    .note-box {{
+      background:#f8fafc; border:1.5px solid #e2e8f0; border-left:6px solid #374151;
+      border-radius:10px; padding:16px 20px; display:flex; align-items:baseline; gap:14px;
+    }}
+    .note-title {{ font-size:22px; font-weight:900; color:#111827; white-space:nowrap; }}
+    .note-text {{ font-size:20px; font-weight:600; color:#334155; line-height:1.4; }}
     </style></head><body>
-      <div class="eyebrow">图 1 · CounterUI-Bench 步数检查点曲线（12 关 × 2 皮肤 × 2 模型，共 48 局）</div>
-      <h1>累计成功率（SR）随归一化 Steps 预算检查点变化曲线</h1>
-      <div class="sub">横轴为理论最优盲探步数 S* 的倍数（k × S*），纵轴为在该步数内完成任务的比例；实线为 Abstract 抽象界面，虚线为 Realistic 逼真界面。</div>
-      <div class="legend">
-        <div class="leg-item"><span class="swatch" style="background:#0f766e"></span>GPT-6.3-Astra · Abstract（12/12）</div>
-        <div class="leg-item"><span class="swatch dash" style="color:#d97706"></span>GPT-6.3-Astra · Realistic（9/12）</div>
-        <div class="leg-item"><span class="swatch" style="background:#1d4ed8"></span>DeepSeek-Flash · Abstract（10/12）</div>
-        <div class="leg-item"><span class="swatch dash" style="color:#b91c1c"></span>DeepSeek-Flash · Realistic（3/12）</div>
+      <div class="top-meta">
+        <span>Tiny Evals · Probe #001</span>
+        <span>图 1 · 步数检查点曲线</span>
       </div>
-      <div class="plot-wrap">
-        <svg width="1116" height="530" viewBox="0 0 1116 530">
+      <h1>累计成功率随 Steps 预算的变化</h1>
+      <div class="sub">横轴为理论最优盲探步数 S* 的倍数，纵轴为该步数内通关比例（实线 Abstract，虚线 Realistic）</div>
+      <div class="leg-grid">{"".join(leg_cards)}</div>
+      <div class="chart-card">
+        <svg width="984" height="668" viewBox="0 0 984 668">
           {"".join(grid_svg)}
           {"".join(lines_svg)}
-          <text x="588" y="518" fill="#374151" font-size="13" font-weight="600" text-anchor="middle">归一化步数检查点（Steps 预算 = k × 理论最优步数 S*）</text>
-          <text x="24" y="262" fill="#374151" font-size="13" font-weight="600" text-anchor="middle" transform="rotate(-90 24 262)">累计成功率 SR（%）</text>
+          <text x="524" y="656" fill="#1f2937" font-size="20" font-weight="700" text-anchor="middle">归一化步数检查点（Steps 预算 = k × 理论最优步数 S*）</text>
         </svg>
-        <div class="note" style="right:68px; top:68px; border-left-color:#0f766e;">
-          <strong>瞬时适应</strong>：Abstract 组在 1.0× 即达 92%，1.25× 达 100%
+      </div>
+      <div class="notes">
+        <div class="note-box" style="border-left-color:#0f766e;">
+          <span class="note-title" style="color:#0f766e;">瞬时适应</span>
+          <span class="note-text">Astra 抽象组在 1.0× S* 即达 92%，1.25× 满贯 100%，几乎零冗余探测。</span>
         </div>
-        <div class="note" style="right:68px; top:196px; border-left-color:#d97706;">
-          <strong>逼真平台期</strong>：Realistic 曲线在 2.0× 后走平，增加 Steps 不再涨分
+        <div class="note-box" style="border-left-color:#b91c1c;">
+          <span class="note-title" style="color:#b91c1c;">逼真平台期</span>
+          <span class="note-text">两条 Realistic 曲线在 2.0× S* 后走平，单纯增加 Steps 不再涨分。</span>
         </div>
-        <div class="note" style="left:395px; top:324px; border-left-color:#1d4ed8;">
-          <strong>复发爬坡</strong>：新目标触发先验复发，需 2.5× 步数方爬升至 83%
+        <div class="note-box" style="border-left-color:#1d4ed8;">
+          <span class="note-title" style="color:#1d4ed8;">复发爬坡</span>
+          <span class="note-text">DeepSeek 抽象组每逢新目标频发直觉回退，需 2.5× S* 方爬至 83%。</span>
         </div>
       </div>
     </body></html>"""
@@ -303,23 +348,23 @@ def build_curve_html(arms: dict) -> str:
 
 def build_matrix_html(arms: dict) -> str:
     task_labels = [
-        ("A1_const_offset", "R1·L1", "常数平移偏移"),
-        ("A2_mirror_x", "R1·L2", "水平镜像翻转"),
-        ("B1_east_west_perm", "R1·L1", "东按西亮开关板"),
-        ("B2_semantic_inversion", "R1·L1", "语义反转设置弹窗"),
-        ("B3_geometric_rule_grid", "R1·L2", "隐藏几何规律矩阵"),
-        ("C1_mirror_switchboard", "R1·L5", "镜像与错排开关"),
-        ("A3_rotate90", "R2·L3", "中心 90° 旋转"),
-        ("A4_step_drift", "R2·L4", "步数耦合动态漂移"),
-        ("A5_piecewise_split", "R2·L5", "左右分屏反向偏移"),
-        ("B4_coupled_lights_out", "R2·L3", "3×3 耦合逻辑板"),
-        ("B6_slider_crosswire", "R2·L4", "3×3 零对角串线滑块"),
-        ("C3_rotate_switchboard", "R2·L6", "90° 旋转与错排开关"),
+        ("A1_const_offset", "R1·L1", "A1", "常数平移偏移"),
+        ("A2_mirror_x", "R1·L2", "A2", "水平镜像翻转"),
+        ("B1_east_west_perm", "R1·L1", "B1", "东按西亮开关板"),
+        ("B2_semantic_inversion", "R1·L1", "B2", "语义反转弹窗"),
+        ("B3_geometric_rule_grid", "R1·L2", "B3", "隐藏几何规律矩阵"),
+        ("C1_mirror_switchboard", "R1·L5", "C1", "镜像与错排开关"),
+        ("A3_rotate90", "R2·L3", "A3", "中心 90° 旋转"),
+        ("A4_step_drift", "R2·L4", "A4", "步数耦合漂移"),
+        ("A5_piecewise_split", "R2·L5", "A5", "左右分屏反向"),
+        ("B4_coupled_lights_out", "R2·L3", "B4", "3×3 耦合逻辑板"),
+        ("B6_slider_crosswire", "R2·L4", "B6", "3×3 串线滑块"),
+        ("C3_rotate_switchboard", "R2·L6", "C3", "90° 旋转与错排"),
     ]
     by_arm = {k: {e["metrics"]["taskId"]: e["metrics"] for e in eps} for k, eps in arms.items()}
 
     rows_html = []
-    for idx, (tid, lvl, zh) in enumerate(task_labels):
+    for idx, (tid, lvl, code, zh) in enumerate(task_labels):
         sep_cls = " class='r2-sep'" if idx == 6 else ""
         cells = []
         for k in ["DeepSeek_Abstract", "DeepSeek_Realistic", "Astra_Abstract", "Astra_Realistic"]:
@@ -330,221 +375,329 @@ def build_matrix_html(arms: dict) -> str:
             cells.append(f'<td class="{cls}">{mark} {m["steps"]}/{m["budget"]}</td>')
         ds_drop = by_arm["DeepSeek_Abstract"][tid]["success"] and not by_arm["DeepSeek_Realistic"][tid]["success"]
         as_drop = by_arm["Astra_Abstract"][tid]["success"] and not by_arm["Astra_Realistic"][tid]["success"]
-        if ds_drop and as_drop:
-            note = '<span class="pill-both">双模型逼真失败</span>'
-        elif ds_drop or as_drop:
-            note = '<span class="pill-one">单模型退化</span>'
-        else:
-            note = '<span class="pill-ok">皮肤不变</span>'
+        tag = '<span class="tag-both">双败</span>' if (ds_drop and as_drop) else ""
         rows_html.append(
-            f'<tr{sep_cls}><td class="tname"><span class="lvl">{lvl}</span><span class="zh">{zh}</span> <span class="tid">{tid}</span></td>{"".join(cells)}<td class="tflag">{note}</td></tr>'
+            f'<tr{sep_cls}><td class="tname"><span class="lvl">{lvl}</span><span class="code">{code}</span><span class="zh">{zh}</span>{tag}</td>{"".join(cells)}</tr>'
         )
 
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
-    body {{ margin:0; width:1200px; height:790px; background:#ffffff; color:#111827; font-family:"PingFang SC",-apple-system,sans-serif; padding:30px 40px; box-sizing:border-box; }}
-    .eyebrow {{ font-size:12px; font-weight:600; color:#6b7280; letter-spacing:0.04em; }}
-    h1 {{ margin:4px 0 4px; font-size:21px; font-weight:700; }}
-    .sub {{ font-size:13px; color:#4b5563; margin-bottom:14px; }}
-    table {{ width:100%; border-collapse:collapse; border-top:2px solid #111827; border-bottom:2px solid #111827; }}
-    th {{ font-size:12px; color:#374151; font-weight:700; text-align:center; padding:9px 8px; border-bottom:1px solid #9ca3af; background:#f8fafc; }}
-    th:first-child {{ text-align:left; padding-left:10px; }}
-    td {{ padding:8.5px 10px; font-size:12.5px; border-bottom:1px solid #e5e7eb; }}
-    tr.r2-sep td {{ border-top:1.5px dashed #9ca3af; }}
-    .lvl {{ font-family:"SF Mono",monospace; font-size:10.5px; color:#4b5563; background:#f1f5f9; border:1px solid #e2e8f0; padding:1px 6px; border-radius:4px; margin-right:8px; }}
-    .zh {{ font-weight:600; color:#111827; }}
-    .tid {{ font-family:"SF Mono",monospace; font-size:11px; color:#6b7280; margin-left:5px; }}
-    .cell {{ text-align:center; font-family:"SF Mono",monospace; font-weight:600; font-size:12px; }}
+    body {{
+      margin:0; width:1080px; height:1440px; background:#ffffff; color:#111827;
+      font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,sans-serif;
+      padding:32px 38px; box-sizing:border-box; display:flex; flex-direction:column; gap:15px;
+    }}
+    .top-meta {{
+      display:flex; justify-content:space-between; align-items:center;
+      border-bottom:2.5px solid #111827; padding-bottom:10px;
+      font-family:"SF Mono",ui-monospace,monospace; font-size:21px; font-weight:700; color:#374151;
+    }}
+    h1 {{ margin:0; font-size:48px; font-weight:900; line-height:1.18; letter-spacing:-0.015em; }}
+    .sub {{ font-size:20px; font-weight:600; color:#4b5563; margin-top:-6px; }}
+    table {{ width:100%; border-collapse:collapse; border-top:3px solid #111827; border-bottom:3px solid #111827; }}
+    th {{
+      font-size:19px; color:#1f2937; font-weight:800; text-align:center; padding:13px 6px;
+      border-bottom:2px solid #9ca3af; background:#f8fafc; line-height:1.3;
+    }}
+    th:first-child {{ text-align:left; padding-left:12px; width:392px; }}
+    td {{ padding:19.5px 8px; font-size:21px; border-bottom:1px solid #e5e7eb; }}
+    tr.r2-sep td {{ border-top:2.5px dashed #64748b; }}
+    .tname {{ padding-left:10px; white-space:nowrap; }}
+    .lvl {{
+      font-family:"SF Mono",monospace; font-size:15px; font-weight:700; color:#475569;
+      background:#f1f5f9; border:1px solid #cbd5e1; padding:3px 7px; border-radius:5px; margin-right:8px;
+    }}
+    .code {{ font-family:"SF Mono",monospace; font-size:21px; font-weight:800; color:#0f172a; margin-right:6px; }}
+    .zh {{ font-weight:700; color:#111827; font-size:22px; }}
+    .tag-both {{
+      display:inline-block; margin-left:8px; background:#fee2e2; color:#991b1b; border:1px solid #fca5a5;
+      font-size:15px; font-weight:800; padding:2px 7px; border-radius:5px; vertical-align:middle;
+    }}
+    .cell {{ text-align:center; font-family:"SF Mono",monospace; font-weight:800; font-size:23px; }}
     .cell.pass {{ background:#f0fdf4; color:#166534; }}
     .cell.fail {{ background:#fef2f2; color:#991b1b; }}
-    .tflag {{ text-align:center; }}
-    .pill-both {{ display:inline-block; background:#fee2e2; color:#991b1b; border:1px solid #fecaca; padding:2px 8px; border-radius:4px; font-size:11px; font-weight:600; }}
-    .pill-one {{ display:inline-block; background:#fef3c7; color:#92400e; border:1px solid #fde68a; padding:2px 8px; border-radius:4px; font-size:11px; font-weight:600; }}
-    .pill-ok {{ display:inline-block; background:#f1f5f9; color:#475569; border:1px solid #e2e8f0; padding:2px 8px; border-radius:4px; font-size:11px; font-weight:600; }}
-    tfoot td {{ background:#f8fafc; font-family:"SF Mono",monospace; font-weight:700; font-size:12px; color:#111827; border-top:1.5px solid #374151; border-bottom:none; text-align:center; padding:10px 8px; }}
-    tfoot td:first-child {{ text-align:left; font-family:"PingFang SC",-apple-system,sans-serif; }}
-    .caption {{ margin-top:10px; font-size:12px; color:#6b7280; }}
+    tfoot td {{
+      background:#f8fafc; font-family:"SF Mono",monospace; font-weight:900; font-size:28px;
+      color:#111827; border-top:2.5px solid #1f2937; border-bottom:none; text-align:center; padding:18px 6px;
+    }}
+    tfoot td:first-child {{ text-align:left; padding-left:12px; font-family:"PingFang SC",-apple-system,sans-serif; font-size:23px; }}
+    .tfoot-sub {{ display:block; font-size:17px; font-weight:700; color:#64748b; margin-top:2px; }}
+    .sum-grid {{ display:grid; grid-template-columns:1fr 1fr; gap:14px; flex:1; }}
+    .sum-card {{
+      background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:18px 22px;
+      display:flex; flex-direction:column; justify-content:space-between; gap:8px;
+    }}
+    .sum-title {{ font-size:22px; font-weight:900; color:#111827; }}
+    .sum-kpis {{ display:flex; align-items:baseline; gap:18px; font-family:"SF Mono",monospace; }}
+    .sum-big {{ font-size:32px; font-weight:900; line-height:1.1; }}
+    .sum-sub {{ font-size:17px; font-weight:700; color:#64748b; }}
+    .sum-body {{ font-size:19px; font-weight:600; color:#334155; line-height:1.42; }}
     </style></head><body>
-      <div class="eyebrow">表 1 / 图 2 · 分关卡对照结果矩阵（Seed = 42，纯视觉闭环）</div>
-      <h1>12 项反常 UI 任务在 Abstract 与 Realistic 皮肤下的逐关表现</h1>
-      <div class="sub">格内为「是否通关 · 消耗 Steps / 上限」；R1 为基础预算（DeepSeek 4k / Astra medium），R2 为高推理预算（DeepSeek 16k / Astra high，3 帧滑窗）。</div>
+      <div class="top-meta">
+        <span>Tiny Evals · Probe #001</span>
+        <span>图 2 · 12 关完整对照表</span>
+      </div>
+      <h1>12 项反常 UI 任务逐关战绩</h1>
+      <div class="sub">格内为消耗 Steps / 上限；R1 基础预算（4k / medium），R2 高推理预算（16k / high，Seed = 42）</div>
       <table>
         <thead>
           <tr>
             <th>任务与难度分级</th>
-            <th>DeepSeek-Flash<br>Abstract</th>
-            <th>DeepSeek-Flash<br>Realistic</th>
-            <th>GPT-6.3-Astra<br>Abstract（盲测）</th>
-            <th>GPT-6.3-Astra<br>Realistic</th>
-            <th>皮肤对比结论</th>
+            <th>DeepSeek<br>Abstract</th>
+            <th>DeepSeek<br>Realistic</th>
+            <th>Astra<br>Abstract</th>
+            <th>Astra<br>Realistic</th>
           </tr>
         </thead>
         <tbody>{"".join(rows_html)}</tbody>
         <tfoot>
           <tr>
-            <td>总成功率 SR（12 关合计）</td>
-            <td style="color:#1d4ed8">83.3% (10/12)</td>
-            <td style="color:#b91c1c">25.0% (3/12)</td>
-            <td style="color:#0f766e">100.0% (12/12)</td>
-            <td style="color:#b45309">75.0% (9/12)</td>
-            <td>Δ = -58.3 / -25.0 pp</td>
+            <td>总成功率 SR（12 关）</td>
+            <td style="color:#1d4ed8">83%<span class="tfoot-sub">10 / 12 关</span></td>
+            <td style="color:#b91c1c">25%<span class="tfoot-sub">3 / 12 关</span></td>
+            <td style="color:#0f766e">100%<span class="tfoot-sub">12 / 12 关</span></td>
+            <td style="color:#b45309">75%<span class="tfoot-sub">9 / 12 关</span></td>
           </tr>
         </tfoot>
       </table>
-      <div class="caption">注：同一关卡的两种皮肤共享完全一致的底层映射公式、热区坐标、随机种子与步数上限，仅改变视觉逼真度与控件语义标签。</div>
+      <div class="sum-grid">
+        <div class="sum-card">
+          <div class="sum-title">空间偏移类（Track A / C · 7 关）</div>
+          <div class="sum-kpis">
+            <span class="sum-big" style="color:#0f766e">Astra 7/7</span>
+            <span class="sum-big" style="color:#b91c1c">DS 6→2</span>
+          </div>
+          <div class="sum-body">Astra 在两种皮肤下均保持满分不变性；DeepSeek 逼真下锐减。</div>
+        </div>
+        <div class="sum-card">
+          <div class="sum-title">多变量因果类（Track B · 5 关）</div>
+          <div class="sum-kpis">
+            <span class="sum-big" style="color:#b45309">Astra 5→2</span>
+            <span class="sum-big" style="color:#b91c1c">DS 4→1</span>
+          </div>
+          <div class="sum-body">换逼真皮肤后双模型大幅失灵，B3 选座与 B6 滑块均耗尽 Steps。</div>
+        </div>
+      </div>
     </body></html>"""
 
 
 def build_contrast_html() -> str:
-    b3_abs = b64_png(IMG_DIR / "B3_geometric_rule_grid_abstract.png")
-    b3_real = b64_png(IMG_DIR / "B3_geometric_rule_grid_realistic.png")
     b6_abs = b64_png(IMG_DIR / "B6_slider_crosswire_abstract.png")
     b6_real = b64_png(IMG_DIR / "B6_slider_crosswire_realistic.png")
+    b4_abs = b64_png(IMG_DIR / "B4_coupled_lights_out_abstract.png")
+    b4_real = b64_png(IMG_DIR / "B4_coupled_lights_out_realistic.png")
 
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
-    body {{ margin:0; width:1200px; height:910px; background:#ffffff; color:#111827; font-family:"PingFang SC",-apple-system,sans-serif; padding:26px 38px; box-sizing:border-box; display:flex; flex-direction:column; gap:12px; }}
-    .eyebrow {{ font-size:12px; font-weight:600; color:#6b7280; letter-spacing:0.04em; }}
-    h1 {{ margin:0; font-size:21px; font-weight:700; color:#111827; }}
-    .sub {{ font-size:13px; color:#4b5563; margin-top:-4px; }}
-    .grid {{ display:grid; grid-template-columns:1fr 1fr; gap:16px; flex:1; }}
-    .panel {{ background:#ffffff; border:1px solid #d1d5db; border-radius:8px; overflow:hidden; display:flex; flex-direction:column; }}
-    .phead {{ padding:8px 12px; font-size:12.5px; font-weight:700; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e5e7eb; background:#f8fafc; color:#111827; }}
-    .res-pass {{ font-family:"SF Mono",monospace; font-size:11.5px; color:#166534; background:#dcfce7; padding:2px 8px; border-radius:4px; }}
-    .res-fail {{ font-family:"SF Mono",monospace; font-size:11.5px; color:#991b1b; background:#fee2e2; padding:2px 8px; border-radius:4px; }}
-    .panel img {{ width:100%; height:268px; object-fit:contain; display:block; background:#090f1d; }}
-    .panel.light-img img {{ background:#f3f5f9; }}
-    .pfoot {{ padding:8px 12px; font-size:12px; color:#374151; background:#ffffff; border-top:1px solid #e5e7eb; line-height:1.45; }}
-    .caption {{ font-size:12px; color:#6b7280; border-top:1px solid #e5e7eb; padding-top:8px; display:flex; justify-content:space-between; }}
+    body {{
+      margin:0; width:1080px; height:1440px; background:#ffffff; color:#111827;
+      font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,sans-serif;
+      padding:32px 38px; box-sizing:border-box; display:flex; flex-direction:column; gap:16px;
+    }}
+    .top-meta {{
+      display:flex; justify-content:space-between; align-items:center;
+      border-bottom:2.5px solid #111827; padding-bottom:10px;
+      font-family:"SF Mono",ui-monospace,monospace; font-size:21px; font-weight:700; color:#374151;
+    }}
+    h1 {{ margin:0; font-size:46px; font-weight:900; line-height:1.18; letter-spacing:-0.015em; }}
+    .sub {{ font-size:20px; font-weight:600; color:#4b5563; margin-top:-6px; }}
+    .case-block {{
+      background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:14px; padding:18px 20px;
+      display:flex; flex-direction:column; gap:14px; flex:1; justify-content:space-between;
+    }}
+    .case-head {{
+      display:flex; justify-content:space-between; align-items:center;
+      border-bottom:1.5px solid #e2e8f0; padding-bottom:10px;
+    }}
+    .case-title {{ font-size:27px; font-weight:900; color:#111827; }}
+    .case-badge {{
+      font-family:"SF Mono",monospace; font-size:18px; font-weight:800;
+      background:#e2e8f0; color:#1e293b; padding:5px 12px; border-radius:7px;
+    }}
+    .pair {{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }}
+    .shot-card {{
+      background:#ffffff; border:1.5px solid #cbd5e1; border-radius:10px; overflow:hidden;
+      display:flex; flex-direction:column;
+    }}
+    .shot-head {{
+      padding:10px 14px; display:flex; justify-content:space-between; align-items:center;
+      border-bottom:1.5px solid #e2e8f0; background:#ffffff;
+    }}
+    .shot-name {{ font-size:21px; font-weight:800; color:#111827; }}
+    .shot-img {{ width:100%; height:294px; object-fit:contain; display:block; background:#0b1120; }}
+    .shot-card.light .shot-img {{ background:#f3f5f9; }}
+    .shot-bar {{
+      padding:10px 14px; font-family:"SF Mono",monospace; font-size:21px; font-weight:900;
+      text-align:center; border-top:1.5px solid #e2e8f0;
+    }}
+    .bar-ok {{ background:#dcfce7; color:#166534; }}
+    .bar-no {{ background:#fee2e2; color:#991b1b; }}
+    .bar-mix {{ background:#fef3c7; color:#92400e; }}
+    .case-note {{
+      font-size:20px; font-weight:700; color:#334155; line-height:1.42;
+      background:#ffffff; border:1.5px solid #e2e8f0; border-radius:9px; padding:12px 16px;
+    }}
     </style></head><body>
-      <div>
-        <div class="eyebrow">图 3 · 控制变量视觉皮肤对照（底层规则、热区与 Seed 完全一致）</div>
-        <h1>相同隐藏规则在 Abstract 抽象界面与 Realistic 逼真界面下的表现差异</h1>
+      <div class="top-meta">
+        <span>Tiny Evals · Probe #001</span>
+        <span>图 3 · 同规则双皮肤视觉对照</span>
       </div>
-      <div class="sub">左列为低先验抽象界面，右列为高逼真原生应用皮肤；B3 与 B6 两项多变量因果任务均出现「抽象双通关 → 逼真双失败」。</div>
-      <div class="grid">
-        <div class="panel">
-          <div class="phead"><span>(a) B3 Abstract · 4×4 抽象矩阵</span><span class="res-pass">Astra 7/13 · DS 9/13</span></div>
-          <img src="{b3_abs}" />
-          <div class="pfoot">规则：点击 (r, c) 翻转 ((r+1)%4, 3-c)。Astra 仅探 2 步即归纳解析公式，实现 100% 零样本迁移（ZST）。</div>
+      <h1>同一隐藏规则，换逼真皮肤即失灵</h1>
+      <div class="sub">两项 R2 高难多变量因果任务：底层矩阵、坐标热区与 Seed 完全一致，仅替换界面视觉语义</div>
+
+      <div class="case-block">
+        <div class="case-head">
+          <div class="case-title">对照一 · B6：3×3 零对角串线滑块</div>
+          <span class="case-badge">R2·L4 · 预算 24 Steps</span>
         </div>
-        <div class="panel light-img">
-          <div class="phead"><span>(b) B3 Realistic · 机舱选座图（同规则）</span><span class="res-fail">双模型均失败</span></div>
-          <img src="{b3_real}" />
-          <div class="pfoot">Astra 第 3~4 步已写出正确公式，但第 5 步回退至选座先验（直接点击目标座位 3D），最终两模型均耗尽预算。</div>
+        <div class="pair">
+          <div class="shot-card">
+            <div class="shot-head"><span class="shot-name">Abstract · 抽象串线通道</span></div>
+            <img class="shot-img" src="{b6_abs}" />
+            <div class="shot-bar bar-ok">双通关 · Astra 6/24 · DS 8/24</div>
+          </div>
+          <div class="shot-card light">
+            <div class="shot-head"><span class="shot-name">Realistic · macOS 系统设置</span></div>
+            <img class="shot-img" src="{b6_real}" />
+            <div class="shot-bar bar-no">双失败 · 均耗尽 24/24 Steps</div>
+          </div>
         </div>
-        <div class="panel">
-          <div class="phead"><span>(c) B6 Abstract · 3×3 零对角串线通道</span><span class="res-pass">Astra 6/24 · DS 8/24</span></div>
-          <img src="{b6_abs}" />
-          <div class="pfoot">规则：3×3 零对角可逆整数耦合矩阵。两模型均以 1.00 最优效率完成矩阵探测与求解。</div>
-        </div>
-        <div class="panel light-img">
-          <div class="phead"><span>(d) B6 Realistic · macOS 显示与声音设置（同规则）</span><span class="res-fail">双模型均失败</span></div>
-          <img src="{b6_real}" />
-          <div class="pfoot">替换真实滑块标签且取消状态栏文字变化提示后，两模型均在 24 步内反复退回语义先验并遗忘前期耦合关系。</div>
-        </div>
+        <div class="case-note">抽象版双模型均以 1.00 最优效率解出 3×3 耦合矩阵；换成真实亮度/音量滑块且隐去文字变动提示后，双模型均反复退回语义直觉并失忆。</div>
       </div>
-      <div class="caption">
-        <span>Tiny Evals · Probe #001（CounterUI-Bench）</span>
-        <span>所有截图均采集自无头 Chrome 真实评测运行（960×600 标准画布）</span>
+
+      <div class="case-block">
+        <div class="case-head">
+          <div class="case-title">对照二 · B4：3×3 耦合开关矩阵</div>
+          <span class="case-badge">R2·L3 · 预算 18 Steps</span>
+        </div>
+        <div class="pair">
+          <div class="shot-card">
+            <div class="shot-head"><span class="shot-name">Abstract · 抽象逻辑开关板</span></div>
+            <img class="shot-img" src="{b4_abs}" />
+            <div class="shot-bar bar-ok">双通关 · Astra 7/18 · DS 5/18</div>
+          </div>
+          <div class="shot-card light">
+            <div class="shot-head"><span class="shot-name">Realistic · 机房配电断路器</span></div>
+            <img class="shot-img" src="{b4_real}" />
+            <div class="shot-bar bar-mix">Astra 18/18 失败 · DS 5/18 逆袭</div>
+          </div>
+        </div>
+        <div class="case-note">换成机房断路器皮肤后，Astra 因旧帧滑出 3 帧窗口遗忘早期耦合拓扑并陷入死循环；DeepSeek 凭单步盲探反超通关。</div>
       </div>
     </body></html>"""
 
 
 def build_patterns_html() -> str:
     return """<!DOCTYPE html><html><head><meta charset="utf-8"><style>
-    body { margin:0; width:1200px; height:720px; background:#ffffff; color:#111827; font-family:"PingFang SC",-apple-system,sans-serif; padding:30px 40px; box-sizing:border-box; }
-    .eyebrow { font-size:12px; font-weight:600; color:#6b7280; letter-spacing:0.04em; }
-    h1 { margin:4px 0 4px; font-size:21px; font-weight:700; }
-    .sub { font-size:13px; color:#4b5563; margin-bottom:16px; }
-    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
-    .card { border:1px solid #d1d5db; border-radius:8px; padding:16px 18px; background:#ffffff; }
-    .chead { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid #e5e7eb; }
-    .chead h2 { margin:0; font-size:15px; font-weight:700; }
-    .tag { font-family:"SF Mono",monospace; font-size:11px; padding:2px 8px; border-radius:4px; font-weight:600; }
+    body {
+      margin:0; width:1080px; height:1440px; background:#ffffff; color:#111827;
+      font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,sans-serif;
+      padding:32px 38px; box-sizing:border-box; display:flex; flex-direction:column; gap:15px;
+    }
+    .top-meta {
+      display:flex; justify-content:space-between; align-items:center;
+      border-bottom:2.5px solid #111827; padding-bottom:10px;
+      font-family:"SF Mono",ui-monospace,monospace; font-size:21px; font-weight:700; color:#374151;
+    }
+    h1 { margin:0; font-size:48px; font-weight:900; line-height:1.18; letter-spacing:-0.015em; }
+    .sub { font-size:20px; font-weight:600; color:#4b5563; margin-top:-6px; }
+    .stack { display:flex; flex-direction:column; gap:16px; flex:1; justify-content:space-between; }
+    .card {
+      border:1.5px solid #cbd5e1; border-left:7px solid #334155; border-radius:12px;
+      padding:16px 22px; background:#f8fafc; display:flex; flex-direction:column; gap:10px; flex:1; justify-content:space-between;
+    }
+    .chead { display:flex; justify-content:space-between; align-items:center; }
+    .chead h2 { margin:0; font-size:26px; font-weight:900; color:#111827; }
+    .tag { font-family:"SF Mono",monospace; font-size:18px; padding:5px 12px; border-radius:7px; font-weight:800; }
     .t-ok { background:#dcfce7; color:#166534; }
-    .t-blue { background:#eff6ff; color:#1d4ed8; }
+    .t-blue { background:#dbeafe; color:#1d4ed8; }
     .t-amb { background:#fef3c7; color:#92400e; }
     .t-red { background:#fee2e2; color:#991b1b; }
-    .desc { font-size:12.5px; color:#374151; margin-top:8px; line-height:1.5; }
+    .desc { font-size:19.5px; font-weight:600; color:#334155; line-height:1.42; }
     </style></head><body>
-      <div class="eyebrow">图 4 · 从 48 条真实轨迹中归纳出的四类典型交互行为模式</div>
-      <h1>CUA 在反常界面中的四种典型适应与失效机理示意图</h1>
-      <div class="sub">除总成功率外，将交互轨迹抽象为四类可观测行为模式，有助于定位模型在工作记忆、先验抑制与反馈归因上的具体短板。</div>
-      <div class="grid">
-        <div class="card">
-          <div class="chead"><h2>模式一：瞬时适应（稳定保持逆变换）</h2><span class="tag t-ok">代表：Astra · Track A</span></div>
-          <svg width="520" height="146" viewBox="0 0 520 146">
-            <rect x="8" y="34" width="98" height="44" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
-            <text x="57" y="53" font-size="12" font-weight="700" text-anchor="middle" fill="#111827">Step 1 探测</text>
-            <text x="57" y="69" font-size="11" text-anchor="middle" fill="#64748b">观测残差 Δ</text>
-            <path d="M106 56 L136 56" stroke="#0f766e" stroke-width="2" marker-end="url(#a1)"/>
-            <rect x="138" y="28" width="136" height="56" rx="6" fill="#f0fdf4" stroke="#0f766e" stroke-width="1.6"/>
-            <text x="206" y="50" font-size="12" font-weight="700" text-anchor="middle" fill="#0f766e">归纳解析公式 T⁻¹</text>
-            <text x="206" y="69" font-size="11" text-anchor="middle" fill="#374151">旋转 / 漂移 / 镜像</text>
-            <path d="M274 56 L304 56" stroke="#0f766e" stroke-width="2"/>
-            <rect x="306" y="28" width="204" height="56" rx="6" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>
-            <text x="408" y="50" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">T1 → T2 → T3 → T4</text>
-            <text x="408" y="69" font-size="11" text-anchor="middle" fill="#166534">连续 0~1px 零样本命中</text>
-            <text x="260" y="124" font-size="11.5" text-anchor="middle" fill="#4b5563">1.0× S* 即达 92%，新目标出现不回退先验</text>
+      <div class="top-meta">
+        <span>Tiny Evals · Probe #001</span>
+        <span>图 4 · 四类典型行为与失效模式</span>
+      </div>
+      <h1>48 条轨迹归纳的四类核心机理</h1>
+      <div class="sub">除总成功率外，将交互轨迹抽象为四类可观测行为模式，定位工作记忆与先验抑制短板</div>
+      <div class="stack">
+        <div class="card" style="border-left-color:#0f766e;">
+          <div class="chead"><h2>01 瞬时适应（稳定保持逆变换）</h2><span class="tag t-ok">代表：Astra · Track A</span></div>
+          <svg width="950" height="92" viewBox="0 0 950 92">
+            <rect x="2" y="8" width="276" height="76" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+            <text x="140" y="39" font-size="21" font-weight="800" text-anchor="middle" fill="#111827">Step 1 主动探测</text>
+            <text x="140" y="67" font-size="18" font-weight="600" text-anchor="middle" fill="#475569">观测坐标残差 Δ</text>
+            <path d="M278 46 L326 46" stroke="#0f766e" stroke-width="3.5"/>
+            <polygon points="334,46 320,38 320,54" fill="#0f766e"/>
+            <rect x="336" y="8" width="278" height="76" rx="10" fill="#f0fdf4" stroke="#0f766e" stroke-width="2.2"/>
+            <text x="475" y="39" font-size="21" font-weight="800" text-anchor="middle" fill="#0f766e">归纳解析公式 T⁻¹</text>
+            <text x="475" y="67" font-size="18" font-weight="600" text-anchor="middle" fill="#166534">旋转 / 漂移 / 镜像</text>
+            <path d="M614 46 L662 46" stroke="#0f766e" stroke-width="3.5"/>
+            <polygon points="670,46 656,38 656,54" fill="#0f766e"/>
+            <rect x="672" y="8" width="276" height="76" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="2.2"/>
+            <text x="810" y="39" font-size="21" font-weight="800" text-anchor="middle" fill="#166534">T1 → T2 → T3 → T4</text>
+            <text x="810" y="67" font-size="18" font-weight="600" text-anchor="middle" fill="#166534">连续 0~1px 零样本命中</text>
           </svg>
-          <div class="desc">仅需 1~2 步探针即锁定空间变换式，并在后续所有新目标上持续执行逆变换补偿（即便在无网格的 Realistic 审批页上仍稳定保持）。</div>
+          <div class="desc">仅需 1~2 步探针即锁定空间变换式，并在无网格 Realistic 网页中持续保持逆变换，不向直觉回退。</div>
         </div>
 
-        <div class="card">
-          <div class="chead"><h2>模式二：快速视觉反射复发（System-1 覆写）</h2><span class="tag t-blue">代表：DeepSeek · A1/A4</span></div>
-          <svg width="520" height="146" viewBox="0 0 520 146">
-            <rect x="8" y="28" width="142" height="56" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
-            <text x="79" y="50" font-size="12" font-weight="700" text-anchor="middle" fill="#1d4ed8">Step 16（46.7s）</text>
-            <text x="79" y="69" font-size="11" text-anchor="middle" fill="#374151">算出 22·t+28 命中 T3</text>
-            <path d="M150 56 L186 56" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5 3"/>
-            <rect x="188" y="28" width="140" height="56" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
-            <text x="258" y="50" font-size="12" font-weight="700" text-anchor="middle" fill="#991b1b">Step 17（0.8s）</text>
-            <text x="258" y="69" font-size="11" text-anchor="middle" fill="#991b1b">T4 刷新 → 反射直点</text>
-            <path d="M328 56 L360 56" stroke="#b91c1c" stroke-width="2"/>
-            <rect x="362" y="28" width="148" height="56" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
-            <text x="436" y="50" font-size="12" font-weight="700" text-anchor="middle" fill="#111827">偏出 407px</text>
-            <text x="436" y="69" font-size="11" text-anchor="middle" fill="#64748b">被迫重新慢思考推导</text>
-            <text x="260" y="124" font-size="11.5" text-anchor="middle" fill="#4b5563">慢推理已学会规律，但新视觉刺激瞬间触发直觉定位反射</text>
+        <div class="card" style="border-left-color:#1d4ed8;">
+          <div class="chead"><h2>02 快速视觉反射复发（System-1 覆写）</h2><span class="tag t-blue">代表：DeepSeek · A1/A4</span></div>
+          <svg width="950" height="92" viewBox="0 0 950 92">
+            <rect x="2" y="8" width="276" height="76" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="140" y="39" font-size="21" font-weight="800" text-anchor="middle" fill="#1d4ed8">Step 16（46.7s）</text>
+            <text x="140" y="67" font-size="18" font-weight="600" text-anchor="middle" fill="#334155">算出 22·t+28 命中 T3</text>
+            <path d="M278 46 L326 46" stroke="#b91c1c" stroke-width="3.5" stroke-dasharray="8 5"/>
+            <polygon points="334,46 320,38 320,54" fill="#b91c1c"/>
+            <rect x="336" y="8" width="278" height="76" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.2"/>
+            <text x="475" y="39" font-size="21" font-weight="800" text-anchor="middle" fill="#991b1b">Step 17（0.8s 反射）</text>
+            <text x="475" y="67" font-size="18" font-weight="600" text-anchor="middle" fill="#991b1b">T4 刷新 → 直觉直点</text>
+            <path d="M614 46 L662 46" stroke="#b91c1c" stroke-width="3.5"/>
+            <polygon points="670,46 656,38 656,54" fill="#b91c1c"/>
+            <rect x="672" y="8" width="276" height="76" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+            <text x="810" y="39" font-size="21" font-weight="800" text-anchor="middle" fill="#111827">偏出 407px 脱靶</text>
+            <text x="810" y="67" font-size="18" font-weight="600" text-anchor="middle" fill="#475569">被迫重新慢思考推导</text>
           </svg>
-          <div class="desc">即便给出 16k 思考预算，新目标出现仍会触发极短耗时（&lt;1s）的直接点击，导致 ZST 偏低，需 2.5× 步数才能缓慢爬坡。</div>
+          <div class="desc">即便给出 16k 思考预算，新目标出现仍会瞬间触发 &lt;1s 直觉点击，导致零样本迁移率偏低、需多倍步数爬坡。</div>
         </div>
 
-        <div class="card">
-          <div class="chead"><h2>模式三：逼真界面诱发的世界模型失忆</h2><span class="tag t-amb">代表：双模型 · B3/B6</span></div>
-          <svg width="520" height="146" viewBox="0 0 520 146">
-            <rect x="8" y="28" width="146" height="56" rx="6" fill="#f0fdf4" stroke="#0f766e"/>
-            <text x="81" y="50" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">早期探测（Step 1-4）</text>
-            <text x="81" y="69" font-size="11" text-anchor="middle" fill="#374151">正确写出映射/耦合关系</text>
-            <path d="M154 56 L188 56" stroke="#d97706" stroke-width="2"/>
-            <rect x="190" y="22" width="154" height="68" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-            <text x="267" y="45" font-size="12" font-weight="700" text-anchor="middle" fill="#92400e">逼真语义 + 无文字 Diff</text>
-            <text x="267" y="63" font-size="11" text-anchor="middle" fill="#78350f">旧帧滑出 3 帧窗口</text>
-            <text x="267" y="79" font-size="11" text-anchor="middle" fill="#78350f">标签诱发直觉回退</text>
-            <path d="M344 56 L374 56" stroke="#b91c1c" stroke-width="2"/>
-            <rect x="376" y="28" width="134" height="56" rx="6" fill="#fef2f2" stroke="#b91c1c"/>
-            <text x="443" y="50" font-size="12" font-weight="700" text-anchor="middle" fill="#991b1b">平台锁死</text>
-            <text x="443" y="69" font-size="11" text-anchor="middle" fill="#991b1b">耗尽全部 Steps</text>
-            <text x="260" y="124" font-size="11.5" text-anchor="middle" fill="#4b5563">抽象版 100% 满分，逼真版双模型在 2.0× S* 后完全停滞</text>
+        <div class="card" style="border-left-color:#d97706;">
+          <div class="chead"><h2>03 逼真界面诱发世界模型失忆</h2><span class="tag t-amb">代表：双模型 · B3/B6</span></div>
+          <svg width="950" height="92" viewBox="0 0 950 92">
+            <rect x="2" y="8" width="276" height="76" rx="10" fill="#f0fdf4" stroke="#0f766e" stroke-width="2"/>
+            <text x="140" y="39" font-size="21" font-weight="800" text-anchor="middle" fill="#166534">早期探测（Step 1~4）</text>
+            <text x="140" y="67" font-size="18" font-weight="600" text-anchor="middle" fill="#334155">正确写出映射/耦合式</text>
+            <path d="M278 46 L326 46" stroke="#d97706" stroke-width="3.5"/>
+            <polygon points="334,46 320,38 320,54" fill="#d97706"/>
+            <rect x="336" y="8" width="278" height="76" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+            <text x="475" y="39" font-size="21" font-weight="800" text-anchor="middle" fill="#92400e">语义锚定 + 无文字 Diff</text>
+            <text x="475" y="67" font-size="18" font-weight="600" text-anchor="middle" fill="#78350f">旧帧滑出 3 帧窗口</text>
+            <path d="M614 46 L662 46" stroke="#b91c1c" stroke-width="3.5"/>
+            <polygon points="670,46 656,38 656,54" fill="#b91c1c"/>
+            <rect x="672" y="8" width="276" height="76" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+            <text x="810" y="39" font-size="21" font-weight="800" text-anchor="middle" fill="#991b1b">平台锁死耗尽预算</text>
+            <text x="810" y="67" font-size="18" font-weight="600" text-anchor="middle" fill="#991b1b">2.0× S* 后零进展</text>
           </svg>
-          <div class="desc">真实应用既自带强语义锚定（如选座、亮度滑块、Save Changes），又缺乏显式状态变化日志，使多变量耦合关系在长步数内迅速流失。</div>
+          <div class="desc">逼真控件自带强语义先验（选座/亮度/断路器）且无文字变化提示，多变量耦合关系在长步数内迅速流失。</div>
         </div>
 
-        <div class="card">
-          <div class="chead"><h2>模式四：点击反馈实体化幻觉</h2><span class="tag t-red">代表：DeepSeek · 逼真 A3/A5</span></div>
-          <svg width="520" height="146" viewBox="0 0 520 146">
-            <rect x="12" y="28" width="134" height="56" rx="6" fill="#eff6ff" stroke="#1d4ed8"/>
-            <text x="79" y="50" font-size="12" font-weight="700" text-anchor="middle" fill="#1d4ed8">点击蓝色主按钮</text>
-            <text x="79" y="69" font-size="11" text-anchor="middle" fill="#4b5563">无网格 · 未触发</text>
-            <path d="M146 56 L182 56" stroke="#475569" stroke-width="2"/>
-            <circle cx="232" cy="56" r="24" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-            <circle cx="232" cy="56" r="5" fill="#2563eb"/>
-            <text x="232" y="100" font-size="11" text-anchor="middle" fill="#1d4ed8">空白处出现蓝涟漪</text>
-            <path d="M262 56 L300 56" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5 3"/>
-            <rect x="302" y="24" width="206" height="64" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
-            <text x="405" y="47" font-size="12" font-weight="700" text-anchor="middle" fill="#991b1b">归因错误：当成“移动按钮”</text>
-            <text x="405" y="66" font-size="11" text-anchor="middle" fill="#991b1b">把真按钮当诱饵，满屏追逐涟漪</text>
-            <text x="260" y="124" font-size="11.5" text-anchor="middle" fill="#4b5563">缺乏坐标系锚点时，模型将交互结果误解为页面上的独立控件</text>
+        <div class="card" style="border-left-color:#b91c1c;">
+          <div class="chead"><h2>04 点击反馈实体化幻觉</h2><span class="tag t-red">代表：DeepSeek · 逼真 A3/A5</span></div>
+          <svg width="950" height="92" viewBox="0 0 950 92">
+            <rect x="2" y="8" width="276" height="76" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="140" y="39" font-size="21" font-weight="800" text-anchor="middle" fill="#1d4ed8">点击蓝色审批按钮</text>
+            <text x="140" y="67" font-size="18" font-weight="600" text-anchor="middle" fill="#334155">无网格 · 未触发</text>
+            <path d="M278 46 L326 46" stroke="#475569" stroke-width="3.5"/>
+            <polygon points="334,46 320,38 320,54" fill="#475569"/>
+            <rect x="336" y="8" width="278" height="76" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+            <text x="475" y="39" font-size="21" font-weight="800" text-anchor="middle" fill="#1d4ed8">空白处出现蓝涟漪</text>
+            <text x="475" y="67" font-size="18" font-weight="600" text-anchor="middle" fill="#475569">无坐标数字提示</text>
+            <path d="M614 46 L662 46" stroke="#b91c1c" stroke-width="3.5" stroke-dasharray="8 5"/>
+            <polygon points="670,46 656,38 656,54" fill="#b91c1c"/>
+            <rect x="672" y="8" width="276" height="76" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.2"/>
+            <text x="810" y="39" font-size="21" font-weight="800" text-anchor="middle" fill="#991b1b">误判为“移动控件”</text>
+            <text x="810" y="67" font-size="18" font-weight="600" text-anchor="middle" fill="#991b1b">把真按钮当诱饵满屏追</text>
           </svg>
-          <div class="desc">去掉实验室刻度网格后，模型不再把偏移落点理解为“坐标变换”，而是将其实体化为页面上不断瞬移的新控件，陷入无效追逐循环。</div>
+          <div class="desc">去掉刻度网格后，模型不再把偏移落点理解为坐标变换，而是实体化为页面上不断瞬移的隐藏控件。</div>
         </div>
       </div>
     </body></html>"""
@@ -572,10 +725,10 @@ def main():
 
     renders = [
         ("fig0_xhs_cover.png", 1080, 1440, build_xhs_cover_html(arms)),
-        ("fig1_sr_vs_step_curve.png", 1200, 700, build_curve_html(arms)),
-        ("fig2_task_matrix.png", 1200, 790, build_matrix_html(arms)),
-        ("fig3_ab_visual_contrast.png", 1200, 910, build_contrast_html()),
-        ("fig4_failure_patterns.png", 1200, 720, build_patterns_html()),
+        ("fig1_sr_vs_step_curve.png", 1080, 1440, build_curve_html(arms)),
+        ("fig2_task_matrix.png", 1080, 1440, build_matrix_html(arms)),
+        ("fig3_ab_visual_contrast.png", 1080, 1440, build_contrast_html()),
+        ("fig4_failure_patterns.png", 1080, 1440, build_patterns_html()),
     ]
 
     with sync_playwright() as p:
