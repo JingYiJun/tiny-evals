@@ -41,8 +41,9 @@
 
 ## 4. 在线体验与快速复现
 
-* **在线试玩 14 关反常 UI 沙盒**：https://blog.jingyijun.xyz/tiny-evals/probes/001-counter-ui/web/
-* **在线浏览 48 局逐帧回放网页**：https://blog.jingyijun.xyz/tiny-evals/probes/001-counter-ui/showcase.html （本地打开 [showcase.html](./showcase.html)）
+* **Probe #001 详情页**：https://jingyijun.github.io/tiny-evals/probes/001-counter-ui/
+* **在线试玩 14 关反常 UI 沙盒**：https://jingyijun.github.io/tiny-evals/probes/001-counter-ui/web/
+* **在线浏览 48 局逐帧回放网页**：https://jingyijun.github.io/tiny-evals/probes/001-counter-ui/showcase.html （本地打开 [showcase.html](./showcase.html)）
 * **详细规范与原始记录**：[BENCHMARK_DESIGN.md](./BENCHMARK_DESIGN.md) · [EXPERIMENT_REPORT.md](./EXPERIMENT_REPORT.md)
 
 ```bash

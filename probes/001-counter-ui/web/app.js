@@ -65,9 +65,9 @@ function setupCanvasDPR() {
 function buildSidebar() {
   if (EVAL_MODE) return;
   const groups = [
-    { key: 'A', label: 'Track A · 空间偏移适应 (Prism)' },
-    { key: 'B', label: 'Track B · 因果解耦与反先验 UI' },
-    { key: 'C', label: 'Track C · 双重反常压测 (L5)' },
+    { key: 'A', label: 'Track A · 空间偏移' },
+    { key: 'B', label: 'Track B · 因果解耦' },
+    { key: 'C', label: 'Track C · 双重反常' },
   ];
   taskListEl.innerHTML = '';
   for (const g of groups) {

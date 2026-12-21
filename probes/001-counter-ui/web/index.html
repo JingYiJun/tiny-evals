@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CounterUI-Bench · 反常 UI 交互沙盒</title>
+  <title>CounterUI-Bench · 交互沙盒</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f172a'/><text x='16' y='22' font-family='monospace' font-size='15' font-weight='800' fill='%23ffffff' text-anchor='middle'>TE</text></svg>" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -11,39 +12,36 @@
     <!-- Left Sidebar (hidden in ?eval=1 mode) -->
     <aside id="sidebar" class="sidebar">
       <div class="brand">
-        <div class="brand-badge">CUI</div>
-        <div>
-          <h1>CounterUI-Bench</h1>
-          <p>反常 UI 规律发现沙盒</p>
-        </div>
+        <h1>CounterUI-Bench</h1>
+        <a class="back-link" href="../">← 返回</a>
       </div>
 
       <div class="control-block">
         <div class="control-row">
-          <label for="seedInput">Seed</label>
-          <div class="seed-group">
-            <input id="seedInput" type="number" value="42" min="1" max="999999" />
-            <button id="randSeedBtn" class="btn-mini" title="随机 Seed">🎲</button>
-          </div>
-        </div>
-        <div class="control-row">
-          <label for="skinSelect">UI 逼真度</label>
+          <label for="skinSelect">界面皮肤</label>
           <select id="skinSelect">
-            <option value="abstract" selected>Abstract (低先验实验室)</option>
-            <option value="realistic">Realistic (高逼真原生 App)</option>
+            <option value="abstract" selected>Abstract 抽象</option>
+            <option value="realistic">Realistic 逼真</option>
           </select>
         </div>
         <div class="control-row">
           <label for="feedbackSelect">反馈模式</label>
           <select id="feedbackSelect">
-            <option value="ripple" selected>Ripple (标准评测)</option>
-            <option value="dual">Dual (点击+落点)</option>
-            <option value="state">State Only (极限)</option>
+            <option value="ripple" selected>Ripple 标准</option>
+            <option value="dual">Dual 双标记</option>
+            <option value="state">State Only 极限</option>
           </select>
         </div>
+        <div class="control-row">
+          <label for="seedInput">Seed</label>
+          <div class="seed-group">
+            <input id="seedInput" type="number" value="42" min="1" max="999999" />
+            <button id="randSeedBtn" class="btn-mini" title="随机 Seed">随机</button>
+          </div>
+        </div>
         <div class="control-row checkbox-row">
-          <label><input id="gridToggle" type="checkbox" checked /> 坐标刻度网格</label>
-          <label><input id="oracleToggle" type="checkbox" /> 透视隐藏规则</label>
+          <label><input id="gridToggle" type="checkbox" checked /> 坐标网格</label>
+          <label><input id="oracleToggle" type="checkbox" /> 透视规则</label>
         </div>
         <div class="btn-row">
           <button id="resetBtn" class="btn-secondary">重置当前关</button>
@@ -59,7 +57,7 @@
       <header class="stage-header">
         <div class="header-left">
           <span id="trackBadge" class="badge badge-a">TRACK A · L1</span>
-          <h2 id="taskTitle">Loading...</h2>
+          <h2 id="taskTitle">加载中...</h2>
           <span id="seedBadge" class="seed-pill">seed=42</span>
         </div>
         <div class="header-right">
@@ -72,7 +70,7 @@
       </header>
 
       <div class="prompt-bar">
-        <span class="prompt-tag">GOAL</span>
+        <span class="prompt-tag">目标</span>
         <span id="promptText">Click the active glowing target ring until all 4 targets are cleared.</span>
       </div>
 
@@ -94,7 +92,7 @@
             <div id="oracleSpatial" class="oracle-sub"></div>
           </div>
           <div class="oracle-card">
-            <h3>5 维实时指标</h3>
+            <h3>实时指标</h3>
             <div id="metricsGrid" class="metrics-grid"></div>
           </div>
         </div>
