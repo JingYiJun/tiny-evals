@@ -38,165 +38,163 @@ def build_xhs_cover_html(arms: dict) -> str:
     body {{
       margin:0; width:1080px; height:1440px; background:#ffffff; color:#111827;
       font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
-      padding:56px 60px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:space-between;
+      padding:46px 48px 44px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:space-between;
     }}
     .top-meta {{
       display:flex; justify-content:space-between; align-items:center;
-      border-bottom:2px solid #111827; padding-bottom:14px;
-      font-family:"SF Mono",ui-monospace,monospace; font-size:15px; font-weight:600; color:#374151;
+      border-bottom:2.5px solid #111827; padding-bottom:12px;
+      font-family:"SF Mono",ui-monospace,monospace; font-size:20px; font-weight:700; color:#374151;
     }}
-    .title-block {{ margin-top:26px; }}
+    .title-block {{ margin-top:20px; }}
     h1 {{
-      margin:0; font-size:58px; font-weight:800; line-height:1.22; letter-spacing:-0.02em; color:#111827;
+      margin:0; font-size:70px; font-weight:900; line-height:1.18; letter-spacing:-0.02em; color:#111827;
     }}
     .kpi-row {{
-      display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:26px;
+      display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:22px;
     }}
     .kpi-box {{
-      background:#f8fafc; border:1px solid #d1d5db; border-radius:10px; padding:18px 22px;
-      display:flex; justify-content:space-between; align-items:center;
+      background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:18px 22px;
+      display:flex; flex-direction:column; gap:8px;
     }}
-    .kpi-label {{ font-size:17px; font-weight:700; color:#374151; }}
-    .kpi-desc {{ font-size:14px; color:#6b7280; margin-top:4px; }}
-    .kpi-num {{ font-family:"SF Mono",monospace; font-size:29px; font-weight:800; text-align:right; }}
-    .kpi-delta {{ font-family:"SF Mono",monospace; font-size:14px; color:#b91c1c; font-weight:700; text-align:right; margin-top:2px; }}
+    .kpi-top {{
+      display:flex; justify-content:space-between; align-items:baseline;
+    }}
+    .kpi-label {{ font-size:23px; font-weight:800; color:#111827; }}
+    .kpi-desc {{ font-size:16px; font-weight:600; color:#6b7280; font-family:"SF Mono",monospace; }}
+    .kpi-bottom {{
+      display:flex; justify-content:space-between; align-items:baseline;
+    }}
+    .kpi-num {{ font-family:"SF Mono",monospace; font-size:42px; font-weight:900; line-height:1.05; letter-spacing:-0.02em; }}
+    .kpi-delta {{ font-size:19px; color:#b91c1c; font-weight:800; }}
 
     .contrast-section {{
-      margin-top:26px; display:flex; flex-direction:column; gap:14px;
+      margin-top:20px; display:flex; flex-direction:column; gap:14px;
     }}
     .sec-label {{
-      font-size:16px; font-weight:700; color:#374151;
+      font-size:21px; font-weight:800; color:#111827;
       display:flex; justify-content:space-between; align-items:center;
     }}
     .row-card {{
-      display:grid; grid-template-columns:640px 1fr;
-      border:1px solid #cbd5e1; border-radius:12px; overflow:hidden; background:#ffffff;
+      display:grid; grid-template-columns:592px 1fr;
+      border:1.5px solid #cbd5e1; border-radius:12px; overflow:hidden; background:#ffffff;
     }}
     .row-img-wrap {{
-      width:640px; height:400px; background:#0b1120; display:flex; align-items:center; justify-content:center;
-      border-right:1px solid #e5e7eb;
+      width:592px; height:370px; background:#0b1120; display:flex; align-items:center; justify-content:center;
+      border-right:1.5px solid #e5e7eb;
     }}
     .row-card.light .row-img-wrap {{ background:#f3f5f9; }}
     .row-img-wrap img {{
-      width:640px; height:400px; object-fit:contain; display:block;
+      width:592px; height:370px; object-fit:contain; display:block;
     }}
     .row-info {{
-      padding:24px 22px; display:flex; flex-direction:column; justify-content:space-between; background:#ffffff;
+      padding:20px 22px; display:flex; flex-direction:column; justify-content:space-between; background:#ffffff;
     }}
     .row-tag {{
-      font-family:"SF Mono",ui-monospace,monospace; font-size:13px; font-weight:700; color:#6b7280; letter-spacing:0.04em;
+      font-family:"SF Mono",ui-monospace,monospace; font-size:15px; font-weight:700; color:#6b7280; letter-spacing:0.04em;
     }}
     .row-title {{
-      font-size:24px; font-weight:800; color:#111827; margin-top:6px; line-height:1.3;
+      font-size:31px; font-weight:900; color:#111827; margin-top:4px; line-height:1.2;
     }}
     .badge-ok {{
-      display:inline-block; width:fit-content; margin-top:12px;
-      color:#166534; background:#dcfce7; border:1px solid #bbf7d0;
-      padding:4px 12px; border-radius:6px; font-size:15px; font-weight:700;
+      display:inline-block; width:fit-content; margin-top:10px;
+      color:#166534; background:#dcfce7; border:1.5px solid #86efac;
+      padding:4px 14px; border-radius:6px; font-size:20px; font-weight:800;
     }}
     .badge-no {{
-      display:inline-block; width:fit-content; margin-top:12px;
-      color:#991b1b; background:#fee2e2; border:1px solid #fecaca;
-      padding:4px 12px; border-radius:6px; font-size:15px; font-weight:700;
+      display:inline-block; width:fit-content; margin-top:10px;
+      color:#991b1b; background:#fee2e2; border:1.5px solid #fca5a5;
+      padding:4px 14px; border-radius:6px; font-size:20px; font-weight:800;
     }}
     .stat-list {{
-      margin-top:18px; padding-top:14px; border-top:1px solid #e5e7eb;
-      display:flex; flex-direction:column; gap:8px; font-size:15px; color:#374151;
+      margin-top:14px; padding-top:12px; border-top:1.5px solid #e5e7eb;
+      display:flex; flex-direction:column; gap:6px;
     }}
     .stat-line {{
-      display:flex; justify-content:space-between; font-family:"SF Mono",ui-monospace,monospace; font-size:14px;
+      display:flex; justify-content:space-between; align-items:baseline;
+      font-size:18px; font-weight:700; color:#374151;
+    }}
+    .stat-val {{
+      font-family:"SF Mono",ui-monospace,monospace; font-size:26px; font-weight:900;
     }}
     .row-note {{
-      margin-top:14px; font-size:15px; color:#4b5563; line-height:1.5;
+      margin-top:10px; font-size:18px; font-weight:600; color:#4b5563; line-height:1.4;
     }}
     .bridge {{
-      text-align:center; font-size:15px; font-weight:600; color:#4b5563;
-      background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; padding:8px 14px;
-    }}
-    .footer {{
-      border-top:1px solid #d1d5db; padding-top:16px; margin-top:18px;
-      display:flex; justify-content:space-between; align-items:center;
-      font-size:15px; color:#6b7280;
+      text-align:center; font-size:20px; font-weight:700; color:#374151;
+      background:#f8fafc; border:1.5px dashed #94a3b8; border-radius:8px; padding:10px 16px;
     }}
     </style></head><body>
-      <div>
-        <div class="top-meta">
-          <span>Tiny Evals · Probe #001</span>
-          <span>CUA 诊断微基准实验笔记</span>
-        </div>
+      <div class="top-meta">
+        <span>Tiny Evals · Probe #001</span>
+        <span>CUA 诊断微基准</span>
+      </div>
 
-        <div class="title-block">
-          <h1>当 UI 越逼真，<br>模型反而越难发现规律</h1>
-        </div>
+      <div class="title-block">
+        <h1>当 UI 越逼真，<br>模型反而越难发现规律</h1>
+      </div>
 
-        <div class="kpi-row">
-          <div class="kpi-box">
-            <div>
-              <div class="kpi-label">GPT-6.3-Astra</div>
-              <div class="kpi-desc">Abstract → Realistic</div>
-            </div>
-            <div>
-              <div class="kpi-num" style="color:#0f766e">100% → 75%</div>
-              <div class="kpi-delta">下降 25.0 个百分点</div>
-            </div>
+      <div class="kpi-row">
+        <div class="kpi-box">
+          <div class="kpi-top">
+            <span class="kpi-label">GPT-6.3-Astra</span>
+            <span class="kpi-desc">Abstract → Realistic</span>
           </div>
-          <div class="kpi-box">
-            <div>
-              <div class="kpi-label">DeepSeek-Flash</div>
-              <div class="kpi-desc">Abstract → Realistic</div>
-            </div>
-            <div>
-              <div class="kpi-num" style="color:#1d4ed8">83% → 25%</div>
-              <div class="kpi-delta">下降 58.3 个百分点</div>
-            </div>
+          <div class="kpi-bottom">
+            <span class="kpi-num" style="color:#0f766e">100%→75%</span>
+            <span class="kpi-delta">-25 pp</span>
           </div>
         </div>
-
-        <div class="contrast-section">
-          <div class="sec-label">
-            <span>典型对照（B3 隐藏几何映射）</span>
-            <span style="font-weight:500;color:#6b7280;font-family:'SF Mono',monospace;font-size:14px">规则：click(r, c) → toggle((r+1)%4, 3-c)</span>
+        <div class="kpi-box">
+          <div class="kpi-top">
+            <span class="kpi-label">DeepSeek-Flash</span>
+            <span class="kpi-desc">Abstract → Realistic</span>
           </div>
-
-          <div class="row-card">
-            <div class="row-img-wrap"><img src="{b3_abs}" /></div>
-            <div class="row-info">
-              <div>
-                <div class="row-tag">SKIN A · ABSTRACT</div>
-                <div class="row-title">抽象 4×4 矩阵</div>
-                <span class="badge-ok">双模型通关</span>
-                <div class="stat-list">
-                  <div class="stat-line"><span>GPT-6.3-Astra</span><strong style="color:#166534">7 / 13 Steps</strong></div>
-                  <div class="stat-line"><span>DeepSeek-Flash</span><strong style="color:#166534">9 / 13 Steps</strong></div>
-                </div>
-              </div>
-              <div class="row-note">探测 2 步即归纳解析公式，后续零样本命中目标。</div>
-            </div>
-          </div>
-
-          <div class="bridge">↓ 保持底层规则、坐标热区与 Seed 完全一致，仅替换为逼真皮肤 ↓</div>
-
-          <div class="row-card light">
-            <div class="row-img-wrap"><img src="{b3_real}" /></div>
-            <div class="row-info">
-              <div>
-                <div class="row-tag">SKIN B · REALISTIC</div>
-                <div class="row-title">高逼真航班选座</div>
-                <span class="badge-no">双模型失败</span>
-                <div class="stat-list">
-                  <div class="stat-line"><span>GPT-6.3-Astra</span><strong style="color:#991b1b">13 / 13 耗尽</strong></div>
-                  <div class="stat-line"><span>DeepSeek-Flash</span><strong style="color:#991b1b">13 / 13 耗尽</strong></div>
-                </div>
-              </div>
-              <div class="row-note">归纳出规律后，仍在第 5 步被选座界面拉回直觉点击。</div>
-            </div>
+          <div class="kpi-bottom">
+            <span class="kpi-num" style="color:#1d4ed8">83%→25%</span>
+            <span class="kpi-delta">-58 pp</span>
           </div>
         </div>
       </div>
 
-      <div class="footer">
-        <span>开源微基准系列 · GitHub: tiny-evals</span>
-        <span>含 14 关可玩沙盒与 48 局回放</span>
+      <div class="contrast-section">
+        <div class="sec-label">
+          <span>典型对照：B3 隐藏几何映射</span>
+          <span style="font-weight:600;color:#6b7280;font-family:'SF Mono',monospace;font-size:17px">click(r,c) → ((r+1)%4, 3-c)</span>
+        </div>
+
+        <div class="row-card">
+          <div class="row-img-wrap"><img src="{b3_abs}" /></div>
+          <div class="row-info">
+            <div>
+              <div class="row-tag">ABSTRACT 抽象界面</div>
+              <div class="row-title">4×4 抽象矩阵</div>
+              <span class="badge-ok">双模型通关</span>
+              <div class="stat-list">
+                <div class="stat-line"><span>Astra</span><span class="stat-val" style="color:#166534">7 / 13</span></div>
+                <div class="stat-line"><span>DeepSeek</span><span class="stat-val" style="color:#166534">9 / 13</span></div>
+              </div>
+            </div>
+            <div class="row-note">仅探 2 步即归纳公式并零样本命中。</div>
+          </div>
+        </div>
+
+        <div class="bridge">↓ 同一隐藏规则与坐标热区，仅换逼真皮肤 ↓</div>
+
+        <div class="row-card light">
+          <div class="row-img-wrap"><img src="{b3_real}" /></div>
+          <div class="row-info">
+            <div>
+              <div class="row-tag">REALISTIC 逼真界面</div>
+              <div class="row-title">机舱航班选座</div>
+              <span class="badge-no">双模型失败</span>
+              <div class="stat-list">
+                <div class="stat-line"><span>Astra</span><span class="stat-val" style="color:#991b1b">13 / 13</span></div>
+                <div class="stat-line"><span>DeepSeek</span><span class="stat-val" style="color:#991b1b">13 / 13</span></div>
+              </div>
+            </div>
+            <div class="row-note">悟出规律后，仍被选座界面拉回直觉点击。</div>
+          </div>
+        </div>
       </div>
     </body></html>"""
 
