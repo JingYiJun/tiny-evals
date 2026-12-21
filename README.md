@@ -2,9 +2,9 @@
 
 一个长期维护的**轻量诊断微基准系列**，用于以低成本、可控变量、可复现的小实验，探测前沿模型在推理、多模态感知与 Agent 交互中的细分能力边界与失效模式。
 
-- **项目主页（GitHub Pages）**：https://jingyijun.github.io/tiny-evals/
-- **Probe #001 在线试玩沙盒**：https://jingyijun.github.io/tiny-evals/probes/001-counter-ui/web/
-- **Probe #001 48 局逐帧回放**：https://jingyijun.github.io/tiny-evals/probes/001-counter-ui/showcase.html
+- **项目主页（GitHub Pages）**：https://blog.jingyijun.xyz/tiny-evals/
+- **Probe #001 在线试玩沙盒**：https://blog.jingyijun.xyz/tiny-evals/probes/001-counter-ui/web/
+- **Probe #001 48 局逐帧回放**：https://blog.jingyijun.xyz/tiny-evals/probes/001-counter-ui/showcase.html
 
 ---
 
@@ -12,7 +12,7 @@
 
 | 编号 | 探针名称 | 考察能力 | 对照变量 | 核心观察 | 入口 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **#001** | **CounterUI-Bench** | CUA 在线规律发现与抗先验适应 | `Abstract` 抽象界面 vs. `Realistic` 逼真原生界面 | 同规则换皮后，两款前沿视觉模型成功率分别下降 25.0 与 58.3 个百分点 | [报告与代码](./probes/001-counter-ui/README.md) · [在线沙盒](https://jingyijun.github.io/tiny-evals/probes/001-counter-ui/web/) · [回放](https://jingyijun.github.io/tiny-evals/probes/001-counter-ui/showcase.html) |
+| **#001** | **CounterUI-Bench** | CUA 在线规律发现与抗先验适应 | `Abstract` 抽象界面 vs. `Realistic` 逼真原生界面 | 同规则换皮后，两款前沿视觉模型成功率分别下降 25.0 与 58.3 个百分点 | [报告与代码](./probes/001-counter-ui/README.md) · [在线沙盒](https://blog.jingyijun.xyz/tiny-evals/probes/001-counter-ui/web/) · [回放](https://blog.jingyijun.xyz/tiny-evals/probes/001-counter-ui/showcase.html) |
 | **#002** | *待新增* | — | — | — | [使用模板创建](./template/000-probe-template/README.md) |
 
 ---
