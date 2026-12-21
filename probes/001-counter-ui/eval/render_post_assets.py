@@ -34,48 +34,11 @@ def build_xhs_cover_html(arms: dict) -> str:
     b3_abs = b64_png(IMG_DIR / "B3_geometric_rule_grid_abstract.png")
     b3_real = b64_png(IMG_DIR / "B3_geometric_rule_grid_realistic.png")
 
-    # Mini SR-vs-Steps sparkline SVG (width 940, height 220)
-    mults = [1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 3.5]
-    x0, x1, y0, y1 = 64, 900, 20, 178
-    sx = lambda m: x0 + ((m - 1.0) / 2.5) * (x1 - x0)
-    sy = lambda pct: y1 - (pct / 100.0) * (y1 - y0)
-
-    spark_svg = [
-        f'<line x1="{x0}" y1="{y1}" x2="{x1}" y2="{y1}" stroke="#374151" stroke-width="1.2"/>',
-        f'<line x1="{x0}" y1="{y0}" x2="{x0}" y2="{y1}" stroke="#374151" stroke-width="1.2"/>',
-    ]
-    for pct in [0, 50, 100]:
-        yy = sy(pct)
-        if pct > 0:
-            spark_svg.append(f'<line x1="{x0}" y1="{yy:.1f}" x2="{x1}" y2="{yy:.1f}" stroke="#e5e7eb" stroke-width="1"/>')
-        spark_svg.append(f'<text x="{x0-10}" y="{yy+4:.1f}" fill="#4b5563" font-size="13" font-family="SF Mono,monospace" text-anchor="end">{pct}%</text>')
-    for m in [1.0, 1.5, 2.0, 2.5, 3.5]:
-        xx = sx(m)
-        spark_svg.append(f'<text x="{xx:.1f}" y="{y1+22}" fill="#4b5563" font-size="13" font-family="SF Mono,monospace" text-anchor="middle">{m:g}×S*</text>')
-
-    series = [
-        ("Astra_Abstract", "#0f766e", False),
-        ("Astra_Realistic", "#d97706", True),
-        ("DeepSeek_Abstract", "#1d4ed8", False),
-        ("DeepSeek_Realistic", "#b91c1c", True),
-    ]
-    for key, col, dashed in series:
-        eps = arms[key]
-        pts = []
-        for m in mults:
-            ok = sum(1 for e in eps if e["metrics"]["success"] and e["metrics"]["steps"] <= e["metrics"]["optimalSteps"] * m + 1e-9)
-            pct = ok / len(eps) * 100.0
-            pts.append(f"{sx(m):.1f},{sy(pct):.1f}")
-        dash = 'stroke-dasharray="7 5"' if dashed else ""
-        spark_svg.append(f'<polyline points="{" ".join(pts)}" fill="none" stroke="{col}" stroke-width="3" {dash} stroke-linecap="round" stroke-linejoin="round"/>')
-        last_x, last_y = pts[-1].split(",")
-        spark_svg.append(f'<circle cx="{last_x}" cy="{last_y}" r="4.5" fill="#ffffff" stroke="{col}" stroke-width="2.5"/>')
-
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
     body {{
       margin:0; width:1080px; height:1440px; background:#ffffff; color:#111827;
       font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
-      padding:62px 64px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:space-between;
+      padding:56px 60px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:space-between;
     }}
     .top-meta {{
       display:flex; justify-content:space-between; align-items:center;
@@ -83,57 +46,75 @@ def build_xhs_cover_html(arms: dict) -> str:
       font-family:"SF Mono",ui-monospace,monospace; font-size:15px; font-weight:600; color:#374151;
     }}
     .title-block {{ margin-top:26px; }}
-    .kicker {{
-      font-size:17px; font-weight:600; color:#1d4ed8; letter-spacing:0.04em; margin-bottom:12px;
-    }}
     h1 {{
-      margin:0; font-size:50px; font-weight:800; line-height:1.22; letter-spacing:-0.02em; color:#111827;
-    }}
-    .subtitle {{
-      margin-top:16px; font-size:21px; color:#4b5563; line-height:1.5;
+      margin:0; font-size:58px; font-weight:800; line-height:1.22; letter-spacing:-0.02em; color:#111827;
     }}
     .kpi-row {{
-      display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:28px;
+      display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:26px;
     }}
     .kpi-box {{
       background:#f8fafc; border:1px solid #d1d5db; border-radius:10px; padding:18px 22px;
       display:flex; justify-content:space-between; align-items:center;
     }}
-    .kpi-label {{ font-size:16px; font-weight:700; color:#374151; }}
+    .kpi-label {{ font-size:17px; font-weight:700; color:#374151; }}
     .kpi-desc {{ font-size:14px; color:#6b7280; margin-top:4px; }}
-    .kpi-num {{ font-family:"SF Mono",monospace; font-size:28px; font-weight:800; text-align:right; }}
+    .kpi-num {{ font-family:"SF Mono",monospace; font-size:29px; font-weight:800; text-align:right; }}
     .kpi-delta {{ font-family:"SF Mono",monospace; font-size:14px; color:#b91c1c; font-weight:700; text-align:right; margin-top:2px; }}
 
-    .visual-section {{ margin-top:26px; }}
+    .contrast-section {{
+      margin-top:26px; display:flex; flex-direction:column; gap:14px;
+    }}
     .sec-label {{
-      font-size:15px; font-weight:700; color:#374151; margin-bottom:10px;
+      font-size:16px; font-weight:700; color:#374151;
       display:flex; justify-content:space-between; align-items:center;
     }}
-    .ab-grid {{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }}
-    .ab-card {{
-      border:1px solid #cbd5e1; border-radius:10px; overflow:hidden; background:#ffffff;
+    .row-card {{
+      display:grid; grid-template-columns:640px 1fr;
+      border:1px solid #cbd5e1; border-radius:12px; overflow:hidden; background:#ffffff;
     }}
-    .ab-head {{
-      padding:9px 14px; font-size:14.5px; font-weight:700; background:#f8fafc;
-      border-bottom:1px solid #e5e7eb; display:flex; justify-content:space-between; align-items:center;
+    .row-img-wrap {{
+      width:640px; height:400px; background:#0b1120; display:flex; align-items:center; justify-content:center;
+      border-right:1px solid #e5e7eb;
     }}
-    .badge-ok {{ color:#166534; background:#dcfce7; padding:2px 8px; border-radius:4px; font-size:13px; }}
-    .badge-no {{ color:#991b1b; background:#fee2e2; padding:2px 8px; border-radius:4px; font-size:13px; }}
-    .ab-card img {{ width:100%; height:270px; object-fit:contain; display:block; background:#0b1120; }}
-    .ab-card.light img {{ background:#f3f5f9; }}
-    .ab-cap {{ padding:9px 14px; font-size:14px; color:#4b5563; border-top:1px solid #e5e7eb; }}
-
-    .curve-card {{
-      margin-top:22px; border:1px solid #d1d5db; border-radius:10px; padding:16px 18px 10px; background:#ffffff;
+    .row-card.light .row-img-wrap {{ background:#f3f5f9; }}
+    .row-img-wrap img {{
+      width:640px; height:400px; object-fit:contain; display:block;
     }}
-    .mini-leg {{
-      display:flex; gap:18px; font-size:13.5px; color:#374151; margin-bottom:6px; flex-wrap:wrap;
+    .row-info {{
+      padding:24px 22px; display:flex; flex-direction:column; justify-content:space-between; background:#ffffff;
     }}
-    .dot {{ display:inline-block; width:16px; height:3px; vertical-align:middle; margin-right:6px; }}
-    .dot.d {{ background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 9px); }}
-
+    .row-tag {{
+      font-family:"SF Mono",ui-monospace,monospace; font-size:13px; font-weight:700; color:#6b7280; letter-spacing:0.04em;
+    }}
+    .row-title {{
+      font-size:24px; font-weight:800; color:#111827; margin-top:6px; line-height:1.3;
+    }}
+    .badge-ok {{
+      display:inline-block; width:fit-content; margin-top:12px;
+      color:#166534; background:#dcfce7; border:1px solid #bbf7d0;
+      padding:4px 12px; border-radius:6px; font-size:15px; font-weight:700;
+    }}
+    .badge-no {{
+      display:inline-block; width:fit-content; margin-top:12px;
+      color:#991b1b; background:#fee2e2; border:1px solid #fecaca;
+      padding:4px 12px; border-radius:6px; font-size:15px; font-weight:700;
+    }}
+    .stat-list {{
+      margin-top:18px; padding-top:14px; border-top:1px solid #e5e7eb;
+      display:flex; flex-direction:column; gap:8px; font-size:15px; color:#374151;
+    }}
+    .stat-line {{
+      display:flex; justify-content:space-between; font-family:"SF Mono",ui-monospace,monospace; font-size:14px;
+    }}
+    .row-note {{
+      margin-top:14px; font-size:15px; color:#4b5563; line-height:1.5;
+    }}
+    .bridge {{
+      text-align:center; font-size:15px; font-weight:600; color:#4b5563;
+      background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; padding:8px 14px;
+    }}
     .footer {{
-      border-top:1px solid #d1d5db; padding-top:16px; margin-top:20px;
+      border-top:1px solid #d1d5db; padding-top:16px; margin-top:18px;
       display:flex; justify-content:space-between; align-items:center;
       font-size:15px; color:#6b7280;
     }}
@@ -145,9 +126,7 @@ def build_xhs_cover_html(arms: dict) -> str:
         </div>
 
         <div class="title-block">
-          <div class="kicker">反常界面规律发现与先验干扰实证</div>
           <h1>当 UI 越逼真，<br>模型反而越难发现规律</h1>
-          <div class="subtitle">同一套隐藏交互规则，仅替换视觉皮肤（Abstract 与 Realistic），在 12 关 × 48 局真实浏览器闭环中的对照结果。</div>
         </div>
 
         <div class="kpi-row">
@@ -173,36 +152,45 @@ def build_xhs_cover_html(arms: dict) -> str:
           </div>
         </div>
 
-        <div class="visual-section">
+        <div class="contrast-section">
           <div class="sec-label">
-            <span>典型对照（B3 隐藏几何映射：同一规则与热区）</span>
-            <span style="font-weight:500;color:#6b7280">左：抽象矩阵双通关 · 右：航班选座双失败</span>
+            <span>典型对照（B3 隐藏几何映射）</span>
+            <span style="font-weight:500;color:#6b7280;font-family:'SF Mono',monospace;font-size:14px">规则：click(r, c) → toggle((r+1)%4, 3-c)</span>
           </div>
-          <div class="ab-grid">
-            <div class="ab-card">
-              <div class="ab-head"><span>Abstract 抽象矩阵</span><span class="badge-ok">双模型通关</span></div>
-              <img src="{b3_abs}" />
-              <div class="ab-cap">GPT-6.3-Astra 仅探 2 步即归纳公式</div>
-            </div>
-            <div class="ab-card light">
-              <div class="ab-head"><span>Realistic 航班选座</span><span class="badge-no">双模型失败</span></div>
-              <img src="{b3_real}" />
-              <div class="ab-cap">归纳规则后仍被逼真界面拉回直觉点击</div>
-            </div>
-          </div>
-        </div>
 
-        <div class="curve-card">
-          <div class="sec-label" style="margin-bottom:6px">
-            <span>成功率随归一化 Steps 检查点（k × S*）变化曲线</span>
+          <div class="row-card">
+            <div class="row-img-wrap"><img src="{b3_abs}" /></div>
+            <div class="row-info">
+              <div>
+                <div class="row-tag">SKIN A · ABSTRACT</div>
+                <div class="row-title">抽象 4×4 矩阵</div>
+                <span class="badge-ok">双模型通关</span>
+                <div class="stat-list">
+                  <div class="stat-line"><span>GPT-6.3-Astra</span><strong style="color:#166534">7 / 13 Steps</strong></div>
+                  <div class="stat-line"><span>DeepSeek-Flash</span><strong style="color:#166534">9 / 13 Steps</strong></div>
+                </div>
+              </div>
+              <div class="row-note">探测 2 步即归纳解析公式，后续零样本命中目标。</div>
+            </div>
           </div>
-          <div class="mini-leg">
-            <span><i class="dot" style="background:#0f766e"></i>Astra Abstract</span>
-            <span><i class="dot d" style="color:#d97706"></i>Astra Realistic</span>
-            <span><i class="dot" style="background:#1d4ed8"></i>DeepSeek Abstract</span>
-            <span><i class="dot d" style="color:#b91c1c"></i>DeepSeek Realistic</span>
+
+          <div class="bridge">↓ 保持底层规则、坐标热区与 Seed 完全一致，仅替换为逼真皮肤 ↓</div>
+
+          <div class="row-card light">
+            <div class="row-img-wrap"><img src="{b3_real}" /></div>
+            <div class="row-info">
+              <div>
+                <div class="row-tag">SKIN B · REALISTIC</div>
+                <div class="row-title">高逼真航班选座</div>
+                <span class="badge-no">双模型失败</span>
+                <div class="stat-list">
+                  <div class="stat-line"><span>GPT-6.3-Astra</span><strong style="color:#991b1b">13 / 13 耗尽</strong></div>
+                  <div class="stat-line"><span>DeepSeek-Flash</span><strong style="color:#991b1b">13 / 13 耗尽</strong></div>
+                </div>
+              </div>
+              <div class="row-note">归纳出规律后，仍在第 5 步被选座界面拉回直觉点击。</div>
+            </div>
           </div>
-          <svg width="950" height="212" viewBox="0 0 950 212">{"".join(spark_svg)}</svg>
         </div>
       </div>
 
